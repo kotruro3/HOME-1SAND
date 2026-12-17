@@ -739,14 +739,41 @@
       line-height: 1.5;
     }
 
+    .picker-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.35fr) minmax(290px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .picker-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .picker-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #b6d8e4;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
     .picker-map-wrap {
       position: relative;
       width: 100%;
-      height: 360px;
+      height: 500px;
       border: 1.5px solid #94a3b8;
       border-radius: 8px;
       background: #edf3eb;
       overflow: hidden;
+    }
+
+    .locate-canvas-box {
+      min-height: 440px;
     }
 
     #pickerMapCanvas {
@@ -1470,30 +1497,55 @@
           <strong>เลือกจุดด้วย Google Maps (ไม่ต้องใช้ key):</strong> เปิด Google Maps บนมือถือหรือเบราว์เซอร์ → กดค้างที่ตำแหน่งจนมีหมุดแดง → แตะตัวเลขพิกัดเพื่อคัดลอก → กลับมาวางในช่องพิกัดด้านบน (ระบบจะแยกพิกัดจากตัวเลขหรือลิงก์และตั้งจุดให้อัตโนมัติตามโหมดที่เลือก)
         </div>
 
-        <div class="picker-map-wrap">
-          <canvas id="pickerMapCanvas" aria-label="แผนที่โต้ตอบสำหรับเลือกศูนย์กลางบริเวณและจุดที่ตั้งก่อสร้าง"></canvas>
-          <div class="picker-zoom-btns" aria-label="ซูมแผนที่">
-            <button type="button" id="btnPickerZoomIn" title="ซูมเข้า">+</button>
-            <button type="button" id="btnPickerZoomOut" title="ซูมออก">−</button>
-          </div>
+        <div class="picker-row" style="justify-content:space-between;">
+          <label class="loc-field">ผู้ให้บริการแผนที่:
+            <select id="pickerBasemap" style="min-width:220px;">
+              <option value="esri_img">Esri ภาพถ่ายดาวเทียม</option>
+              <option value="esri_street">Esri แผนที่ถนน</option>
+              <option value="esri_topo">Esri ภูมิประเทศ</option>
+              <option value="osm" selected>OpenStreetMap ถนนมาตรฐาน</option>
+              <option value="osm_hot">OpenStreetMap HOT</option>
+              <option value="opentopo">OpenTopoMap</option>
+              <option value="carto_light">CARTO Positron (สีอ่อน)</option>
+              <option value="carto_voyager">CARTO Voyager</option>
+              <option value="google_hybrid">Google Satellite Hybrid</option>
+              <option value="google_road">Google Roadmap (ไทย)</option>
+              <option value="google_terrain">Google Terrain</option>
+              <option value="sentinel2">Sentinel-2 Cloudless</option>
+              <option value="vector">ออฟไลน์ (เวกเตอร์)</option>
+            </select>
+          </label>
+          <span id="pickerTileStatus" style="font-size:12.5px;color:#334155;"></span>
         </div>
 
-        <div class="picker-readout" id="pickerReadout">
-          <div><strong>ศูนย์กลางบริเวณ:</strong> <span id="pickerCenterTxt">14.732500, 102.164000 · UTM 48N E 194503 N 1630519</span></div>
-          <div><strong>รัศมี</strong> <span id="pickerRadiusTxt">400 ม. (กว้างประมาณ 800 ม.)</span></div>
-          <div class="muted">มุมกรอบบริเวณ: <span id="pickerBboxTxt">เหนือ-ตะวันตก — · ใต้-ตะวันออก —</span></div>
-          <div style="margin-top:6px;">
-            <button type="button" class="loc-btn" id="btnPickerClearCenter">↺ ล้างศูนย์กลางบริเวณ (เลือกใหม่)</button>
+        <div class="picker-layout-grid">
+          <div class="picker-map-wrap">
+            <canvas id="pickerMapCanvas" aria-label="แผนที่โต้ตอบสำหรับเลือกศูนย์กลางบริเวณและจุดที่ตั้งก่อสร้าง"></canvas>
+            <div class="picker-zoom-btns" aria-label="ซูมแผนที่">
+              <button type="button" id="btnPickerZoomIn" title="ซูมเข้า">+</button>
+              <button type="button" id="btnPickerZoomOut" title="ซูมออก">−</button>
+            </div>
           </div>
-        </div>
 
-        <div style="border-top:1px solid #b6d8e4;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
-          <div style="font-size:14.5px;font-weight:700;color:#0f172a;">จุดที่ตั้งสถานที่ก่อสร้าง (<span id="pickerPtsCount">0</span> จุด)</div>
-          <div class="picker-pts-list" id="pickerPtsList">
-            <div style="font-size:13px;color:#475569;">ยังไม่มีจุดที่ตั้ง — เลือกโหมด "เพิ่มจุดที่ตั้งก่อสร้าง" แล้วแตะแผนที่/วางพิกัด</div>
-          </div>
-          <div>
-            <button type="button" class="loc-btn danger" id="btnPickerClearPoints">🗑️ ล้างจุดที่ตั้งทั้งหมด</button>
+          <div class="picker-side-panel">
+            <div class="picker-readout" id="pickerReadout">
+              <div><strong>ศูนย์กลางบริเวณ:</strong> <span id="pickerCenterTxt">14.732500, 102.164000 · UTM 48N E 194503 N 1630519</span></div>
+              <div><strong>รัศมี</strong> <span id="pickerRadiusTxt">400 ม. (กว้างประมาณ 800 ม.)</span></div>
+              <div class="muted">มุมกรอบบริเวณ: <span id="pickerBboxTxt">เหนือ-ตะวันตก — · ใต้-ตะวันออก —</span></div>
+              <div style="margin-top:6px;">
+                <button type="button" class="loc-btn" id="btnPickerClearCenter">↺ ล้างศูนย์กลางบริเวณ (เลือกใหม่)</button>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid #b6d8e4;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:14.5px;font-weight:700;color:#0f172a;">จุดที่ตั้งสถานที่ก่อสร้าง (<span id="pickerPtsCount">0</span> จุด)</div>
+              <div class="picker-pts-list" id="pickerPtsList" style="max-height:230px;overflow-y:auto;">
+                <div style="font-size:13px;color:#475569;">ยังไม่มีจุดที่ตั้ง — เลือกโหมด "เพิ่มจุดที่ตั้งก่อสร้าง" แล้วแตะแผนที่/วางพิกัด</div>
+              </div>
+              <div>
+                <button type="button" class="loc-btn danger" id="btnPickerClearPoints">🗑️ ล้างจุดที่ตั้งทั้งหมด</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1517,6 +1569,7 @@
           <button type="button" class="loc-btn" id="btnLocExportSvg">↓ SVG (แผ่น L-01)</button>
           <button type="button" class="loc-btn" id="btnLocPrintPdf">🖨️ พิมพ์ / PDF (เฉพาะ L-01)</button>
           <button type="button" class="loc-btn" id="btnLocExportDxf">↓ DXF (AutoCAD L-01)</button>
+          <button type="button" class="loc-btn" id="btnLocExportHtml" style="background:#eff6ff;border-color:#93c5fd;color:#1e3a8a;">🌐 Export HTML (แผ่น L-01)</button>
           <label class="loc-btn" style="cursor:pointer;" title="อัปโหลดภาพถ่ายดาวเทียมหรือภาพแผนที่จากเครื่องเป็นพื้นหลัง">
             🖼️ นำเข้าภาพแผนที่จากเครื่อง
             <input type="file" id="locCustomImgInput" accept="image/*" style="display:none;">
@@ -1556,11 +1609,18 @@
               <option value="esri_img" selected>Esri ภาพถ่ายดาวเทียม (World Imagery)</option>
               <option value="esri_street">Esri แผนที่ถนน (World Street Map)</option>
               <option value="esri_topo">Esri แผนที่ภูมิประเทศ (World Topo)</option>
+              <option value="esri_gray">Esri สีเทาอ่อน (Light Gray — พิมพ์แบบสวย)</option>
               <option value="osm">OpenStreetMap แผนที่ถนนมาตรฐาน</option>
+              <option value="osm_hot">OpenStreetMap HOT (เน้นอาคาร/ชุมชน)</option>
               <option value="opentopo">OpenTopoMap ภูมิประเทศ + เส้นชั้นความสูง</option>
-              <option value="carto_light">CARTO Positron (สีอ่อนเรียบง่าย เหมาะพิมพ์แบบ)</option>
+              <option value="cyclosm">CyclOSM (ทางสัญจร/ภูมิประเทศ)</option>
+              <option value="carto_light">CARTO Positron (สีอ่อนเรียบง่าย)</option>
+              <option value="carto_voyager">CARTO Voyager (สีนุ่ม อ่านง่าย)</option>
+              <option value="carto_dark">CARTO Dark Matter (โทนเข้ม)</option>
               <option value="google_hybrid">Google Satellite Hybrid (ดาวเทียม + ชื่อถนน)</option>
-              <option value="google_road">Google Roadmap (แผนที่ถนน)</option>
+              <option value="google_sat">Google Satellite (ดาวเทียมล้วน)</option>
+              <option value="google_road">Google Roadmap (แผนที่ถนนภาษาไทย)</option>
+              <option value="google_terrain">Google Terrain (ภูมิประเทศ)</option>
               <option value="sentinel2">Sentinel-2 Cloudless EOX (ดาวเทียมไร้เมฆ)</option>
               <option value="custom">ภาพแผนที่ที่นำเข้าจากเครื่อง</option>
               <option value="vector">แผนที่สังเขปเวกเตอร์ (โหมดออฟไลน์)</option>
@@ -1661,7 +1721,10 @@
             </div>
           </div>
           <div class="loc-export-meta" id="expImgMeta">ขนาดไฟล์ภาพ: 1754 × 1240 พิกเซล · ประมาณ 2.2 ล้านพิกเซล</div>
-          <button type="button" class="loc-export-btn" id="btnExpSiteImg">↓ ดาวน์โหลดรูปภาพ</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="loc-export-btn" id="btnExpSiteImg">↓ ดาวน์โหลดรูปภาพ</button>
+            <button type="button" class="loc-export-btn" id="btnExpSiteHtml" style="background:#1d4ed8;">🌐 ส่งออกแผ่นงานแผนที่สังเขป (.html)</button>
+          </div>
         </div>
 
         <hr class="loc-export-divider">
@@ -2783,58 +2846,100 @@
     // =========================================================================
     const FREE_MAP_PROVIDERS = {
       esri_img: {
-        name: 'Esri World Imagery',
+        name: 'Esri ภาพถ่ายดาวเทียม (World Imagery)',
         credit: '© Esri, Maxar, Earthstar Geographics',
-        maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        maxZoom: 19,
+        url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`
       },
       esri_street: {
-        name: 'Esri World Street Map',
+        name: 'Esri แผนที่ถนน (World Street Map)',
         credit: '© Esri, HERE, Garmin, OpenStreetMap',
-        maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        maxZoom: 19,
+        url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`
       },
       esri_topo: {
-        name: 'Esri World Topographic',
+        name: 'Esri แผนที่ภูมิประเทศ (World Topo)',
         credit: '© Esri, USGS, NOAA, OpenStreetMap',
-        maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        maxZoom: 19,
+        url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${x}`
+      },
+      esri_gray: {
+        name: 'Esri สีเทาอ่อน (Light Gray — เหมาะพิมพ์แบบ)',
+        credit: '© Esri, HERE, Garmin, OpenStreetMap',
+        maxZoom: 16,
+        url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${z}/${y}/${x}`
       },
       osm: {
-        name: 'OpenStreetMap Standard',
+        name: 'OpenStreetMap แผนที่ถนนมาตรฐาน',
         credit: '© OpenStreetMap contributors (ODbL)',
-        maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        maxZoom: 19,
+        url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`
+      },
+      osm_hot: {
+        name: 'OpenStreetMap HOT (เน้นอาคารและทางเท้า)',
+        credit: '© OpenStreetMap contributors, Humanitarian OSM Team',
+        maxZoom: 19,
+        url: (z, x, y) => `https://a.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png`
       },
       opentopo: {
-        name: 'OpenTopoMap',
+        name: 'OpenTopoMap ภูมิประเทศ + เส้นชั้นความสูง',
         credit: '© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)',
-        maxZoom: 16,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        maxZoom: 17,
+        url: (z, x, y) => `https://a.tile.opentopomap.org/${z}/${x}/${y}.png`
+      },
+      cyclosm: {
+        name: 'CyclOSM (ทางสัญจร/ชุมชน/ภูมิประเทศ)',
+        credit: '© OpenStreetMap contributors | CyclOSM',
+        maxZoom: 19,
+        url: (z, x, y) => `https://a.tile-cyclosm.openstreetmap.fr/cyclosm/${z}/${x}/${y}.png`
       },
       carto_light: {
-        name: 'CARTO Positron Light',
+        name: 'CARTO Positron (สีอ่อนเรียบง่าย เหมาะพิมพ์แบบ)',
         credit: '© OpenStreetMap contributors | © CARTO',
-        maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        maxZoom: 19,
+        url: (z, x, y) => `https://basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`
+      },
+      carto_voyager: {
+        name: 'CARTO Voyager (แผนที่ถนนสีนุ่ม อ่านง่าย)',
+        credit: '© OpenStreetMap contributors | © CARTO',
+        maxZoom: 19,
+        url: (z, x, y) => `https://basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}.png`
+      },
+      carto_dark: {
+        name: 'CARTO Dark Matter (พื้นหลังโทนเข้ม)',
+        credit: '© OpenStreetMap contributors | © CARTO',
+        maxZoom: 19,
+        url: (z, x, y) => `https://basemaps.cartocdn.com/dark_all/${z}/${x}/${y}.png`
       },
       google_hybrid: {
-        name: 'Google Satellite Hybrid',
+        name: 'Google Satellite Hybrid (ดาวเทียม + ชื่อถนน)',
         credit: 'Map data © Google',
-        maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        maxZoom: 20,
+        url: (z, x, y) => `https://mt1.google.com/vt/lyrs=y&x=${x}&y=${y}&z=${z}`
+      },
+      google_sat: {
+        name: 'Google Satellite (ภาพถ่ายดาวเทียมอย่างเดียว)',
+        credit: 'Map data © Google',
+        maxZoom: 20,
+        url: (z, x, y) => `https://mt1.google.com/vt/lyrs=s&x=${x}&y=${y}&z=${z}`
       },
       google_road: {
-        name: 'Google Roadmap',
+        name: 'Google Roadmap (แผนที่ถนนภาษาไทย)',
+        credit: 'Map data © Google',
+        maxZoom: 20,
+        url: (z, x, y) => `https://mt1.google.com/vt/lyrs=m&x=${x}&y=${y}&z=${z}`
+      },
+      google_terrain: {
+        name: 'Google Terrain (แผนที่ภูมิประเทศ)',
         credit: 'Map data © Google',
         maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        url: (z, x, y) => `https://mt1.google.com/vt/lyrs=p&x=${x}&y=${y}&z=${z}`
       },
       sentinel2: {
-        name: 'Sentinel-2 Cloudless (EOX)',
+        name: 'Sentinel-2 Cloudless EOX (ดาวเทียมไร้เมฆ)',
         credit: 'Sentinel-2 cloudless by EOX (CC BY 4.0)',
         maxZoom: 14,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
+        url: (z, x, y) => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/${z}/${y}/${x}.jpg`
       }
     };
 
@@ -4785,6 +4890,75 @@
         }
       }
 
+      const pickerTileCache = {};
+      const selPickerBasemap = document.getElementById('pickerBasemap');
+      const pickerTileStatus = document.getElementById('pickerTileStatus');
+
+      function drawPickerTiles(ctx, W, H) {
+        const provKey = selPickerBasemap ? selPickerBasemap.value : 'osm';
+        if (locateState.basemap === 'custom' && locateState.customImage && provKey === 'custom') {
+          const img = locateState.customImage;
+          const scFit = Math.max(W / img.width, H / img.height);
+          ctx.drawImage(img, (W - img.width * scFit) / 2, (H - img.height * scFit) / 2, img.width * scFit, img.height * scFit);
+          return true;
+        }
+        const prov = FREE_MAP_PROVIDERS[provKey];
+        if (!prov) return false;
+
+        const z = Math.min(pickerState.zoom, prov.maxZoom || 18);
+        const center = latLngToTileXY(pickerState.viewLat, pickerState.viewLng, z);
+        const cx = Math.floor(center.x);
+        const cy = Math.floor(center.y);
+        const offX = (center.x - cx) * 256;
+        const offY = (center.y - cy) * 256;
+        const maxTile = Math.pow(2, z);
+        const halfCols = Math.ceil(W / 512) + 1;
+        const halfRows = Math.ceil(H / 512) + 1;
+        let drewAny = false;
+
+        for (let dx = -halfCols; dx <= halfCols; dx++) {
+          for (let dy = -halfRows; dy <= halfRows; dy++) {
+            const tx = (cx + dx + maxTile) % maxTile;
+            const ty = cy + dy;
+            if (ty < 0 || ty >= maxTile) continue;
+            const key = `${provKey}_${z}_${tx}_${ty}`;
+            let img = pickerTileCache[key];
+            if (!img) {
+              img = new Image();
+              img.crossOrigin = 'anonymous';
+              img.onload = () => {
+                if (pickerTileStatus) pickerTileStatus.textContent = `โหลดแผนที่ ${prov.name} แล้ว`;
+                renderPickerMap();
+              };
+              img.onerror = () => {
+                if (pickerTileStatus) pickerTileStatus.textContent = `ไม่สามารถโหลด ${prov.name} ได้ชั่วคราว (ลองเปลี่ยนผู้ให้บริการ)`;
+              };
+              img.src = prov.url(z, tx, ty);
+              pickerTileCache[key] = img;
+            }
+            if (img.complete && img.naturalWidth > 0) {
+              const px = W / 2 - offX + dx * 256;
+              const py = H / 2 - offY + dy * 256;
+              ctx.drawImage(img, px, py, 256, 256);
+              drewAny = true;
+            }
+          }
+        }
+        return drewAny;
+      }
+
+      if (selPickerBasemap) {
+        selPickerBasemap.addEventListener('change', () => {
+          if (selPickerBasemap.value !== 'vector') {
+            locateState.basemap = selPickerBasemap.value;
+            const mainSel = document.getElementById('locBasemap');
+            if (mainSel) mainSel.value = selPickerBasemap.value;
+            loadLocateTiles();
+          }
+          renderPickerMap();
+        });
+      }
+
       function renderPickerMap() {
         const rect = pickerCanvas.getBoundingClientRect();
         if (rect.width < 10 || rect.height < 10) return;
@@ -4796,32 +4970,10 @@
         ctx.scale(dpr, dpr);
         const W = rect.width, H = rect.height;
 
-        // Background: Custom uploaded map if present, otherwise clean schematic topographic map
-        if (locateState.basemap === 'custom' && locateState.customImage) {
-          const img = locateState.customImage;
-          const scFit = Math.max(W / img.width, H / img.height);
-          const dw = img.width * scFit, dh = img.height * scFit;
-          ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        } else {
-          ctx.fillStyle = '#f2f5ee';
-          ctx.fillRect(0, 0, W, H);
-          // Subtle topographic context blocks & schematic roads
-          ctx.fillStyle = '#e4ede0';
-          ctx.fillRect(W * 0.04, H * 0.06, W * 0.30, H * 0.40);
-          ctx.fillRect(W * 0.62, H * 0.50, W * 0.33, H * 0.42);
-          ctx.strokeStyle = '#93c5fd';
-          ctx.lineWidth = 7;
-          ctx.beginPath();
-          ctx.moveTo(0, H * 0.72);
-          ctx.bezierCurveTo(W * 0.35, H * 0.65, W * 0.68, H * 0.85, W, H * 0.68);
-          ctx.stroke();
-          ctx.strokeStyle = '#facc15';
-          ctx.lineWidth = 5;
-          ctx.beginPath();
-          ctx.moveTo(0, H * 0.28);
-          ctx.lineTo(W * 0.76, H * 0.24);
-          ctx.lineTo(W, H * 0.34);
-          ctx.stroke();
+        // Background: Real Free Map Tiles (fallback to clean schematic if offline)
+        const drewTiles = drawPickerTiles(ctx, W, H);
+        if (!drewTiles) {
+          drawVectorFallbackMap(ctx, W, H);
         }
 
         const mpp = metersPerPixel(pickerState.viewLat, pickerState.zoom);
@@ -5103,6 +5255,129 @@
 
       updatePickerReadout();
     })();
+
+    // =========================================================================
+    // 8. EXPORT STANDALONE SITE MAP SHEET (L-01) AS DOWNLOADABLE HTML
+    // =========================================================================
+    function exportSiteMapHtml() {
+      const mapEl = document.getElementById('locateCanvas');
+      const mapW = 1400, mapH = 920;
+      const tmp = document.createElement('canvas');
+      tmp.width = mapW;
+      tmp.height = mapH;
+      let mapDataUrl = '';
+      try {
+        renderLocateMap(tmp);
+        mapDataUrl = tmp.toDataURL('image/png');
+      } catch (err) {
+        const prev = locateState.basemap;
+        locateState.basemap = 'vector';
+        renderLocateMap(tmp);
+        locateState.basemap = prev;
+        mapDataUrl = tmp.toDataURL('image/png');
+      }
+
+      const ptsRows = (locateState.sitePoints && locateState.sitePoints.length > 0)
+        ? locateState.sitePoints.map((pt, i) => `
+            <tr>
+              <td style="text-align:center;font-weight:700;">${i + 1}</td>
+              <td>${escapeHtml(pt.label || 'จุดก่อสร้าง')}</td>
+              <td style="text-align:center;">${pt.lat.toFixed(6)}, ${pt.lng.toFixed(6)}</td>
+            </tr>`).join('')
+        : `<tr><td colspan="3" style="text-align:center;color:#64748b;">ใช้พิกัดศูนย์กลางบริเวณ (${locateState.lat.toFixed(6)}, ${locateState.lng.toFixed(6)})</td></tr>`;
+
+      const prov = FREE_MAP_PROVIDERS[locateState.basemap];
+      const provName = prov ? prov.name : (locateState.basemap === 'custom' ? 'ภาพนำเข้าจากผู้ใช้' : 'แผนที่เวกเตอร์ (ออฟไลน์)');
+
+      const standaloneHtml = `<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แผ่นงานแผนที่สังเขป (L-01) — ${escapeHtml(projectData.projectName)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: #e5e9f0; font-family: 'Sarabun', Tahoma, sans-serif; color: #0f172a; }
+    .bar { max-width: 1200px; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .btn { font-family: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; }
+    .sheet { max-width: 1200px; margin: 0 auto; background: #fff; border: 2px solid #111827; padding: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+    .inner { border: 1px solid #111827; display: grid; grid-template-columns: 1fr 270px; min-height: 700px; }
+    .map-col { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .map-col img { width: 100%; height: auto; border: 1.5px solid #111827; display: block; }
+    .tb { border-left: 2px solid #111827; display: flex; flex-direction: column; font-size: 13px; }
+    .tb > div { border-bottom: 1px solid #111827; padding: 8px 10px; }
+    .tb > div:last-child { border-bottom: none; }
+    .tb-head { background: #f1f5f9; text-align: center; }
+    .tb-lbl { font-size: 11px; font-weight: 700; color: #475569; }
+    .tb-val { font-size: 13.5px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #94a3b8; padding: 5px 8px; }
+    th { background: #f1f5f9; }
+    @media print {
+      @page { size: A3 landscape; margin: 6mm; }
+      body { background: #fff; padding: 0; }
+      .bar { display: none; }
+      .sheet { box-shadow: none; max-width: none; }
+    }
+    @media (max-width: 860px) {
+      .inner { grid-template-columns: 1fr; }
+      .tb { border-left: none; border-top: 2px solid #111827; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div><strong>แผ่นงานแผนที่สังเขป (L-01)</strong> · แหล่งข้อมูล: ${escapeHtml(provName)}</div>
+    <button class="btn" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+  </div>
+  <div class="sheet">
+    <div class="inner">
+      <div class="map-col">
+        <img src="${mapDataUrl}" alt="แผนที่สังเขปบริเวณก่อสร้าง L-01">
+        <table>
+          <thead><tr><th style="width:60px;">จุดที่</th><th>รายละเอียดจุดที่ตั้ง</th><th style="width:220px;">พิกัด (Lat, Lng)</th></tr></thead>
+          <tbody>${ptsRows}</tbody>
+        </table>
+      </div>
+      <aside class="tb">
+        <div class="tb-head">
+          <div style="font-size:16px;font-weight:700;">${escapeHtml(projectData.dept)}</div>
+          <div style="font-size:12px;color:#334155;">${escapeHtml(projectData.headerSub)}</div>
+        </div>
+        <div><div class="tb-lbl">โครงการ / ชื่องาน</div><div class="tb-val">${escapeHtml(projectData.projectName)}</div><div style="font-size:12px;margin-top:4px;"><strong>ที่ตั้ง:</strong> ${escapeHtml(projectData.location)}</div></div>
+        <div><div class="tb-lbl">เขียนแบบ / สำรวจ</div><div>${escapeHtml(projectData.drafterName || '..............................')}</div><div style="font-size:12px;color:#475569;">${escapeHtml(projectData.drafterPos || '')}</div></div>
+        <div><div class="tb-lbl">วิศวกรโครงสร้าง</div><div>${escapeHtml(projectData.engName || '..............................')}</div><div style="font-size:12px;color:#475569;">${escapeHtml(projectData.engPos || '')}</div></div>
+        <div><div class="tb-lbl">ตรวจสอบ / เห็นชอบ</div><div>ตรวจ: ${escapeHtml(projectData.checkerName || '.......................')}</div><div>เห็นชอบ: ${escapeHtml(projectData.endorseName || '.......................')}</div></div>
+        <div><div class="tb-lbl">อนุมัติ</div><div>${escapeHtml(projectData.approveName || '..............................')}</div><div style="font-size:12px;color:#475569;">${escapeHtml(projectData.approvePos || '')}</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#f8fafc;">
+          <div class="tb-lbl">ชื่อแบบก่อสร้าง</div>
+          <div class="tb-val">ผังบริเวณและแผนที่สังเขปสถานที่ก่อสร้าง</div>
+        </div>
+        <div><div class="tb-val">มาตราส่วน: ${escapeHtml(locateState.scale)}</div><div style="font-size:12px;color:#475569;">พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | รัศมี ${locateState.radiusM} ม.</div></div>
+        <div style="text-align:center;background:#f1f5f9;"><div class="tb-lbl">แผ่นที่ (SHEET NO.)</div><div style="font-size:24px;font-weight:700;">L-01 / 08</div></div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Site_Map_L01.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    const btnLocHtml = document.getElementById('btnLocExportHtml');
+    if (btnLocHtml) btnLocHtml.addEventListener('click', exportSiteMapHtml);
+    const btnExpHtml = document.getElementById('btnExpSiteHtml');
+    if (btnExpHtml) btnExpHtml.addEventListener('click', exportSiteMapHtml);
   </script>
+
 </body>
 </html>
