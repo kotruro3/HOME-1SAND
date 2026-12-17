@@ -541,6 +541,307 @@
       color: #475569;
     }
 
+    /* Dedicated Export Site Map Panel (below Sheet L-01) */
+    .loc-export-wrap {
+      max-width: 1360px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+    }
+
+    .loc-export-card {
+      background: #fffdf5;
+      border: 1.5px solid #d6c89e;
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .loc-export-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .loc-export-head p {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .loc-export-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .loc-export-sec-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .loc-export-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .loc-export-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .loc-exp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .loc-exp-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .loc-exp-field select,
+    .loc-exp-field input {
+      font-family: var(--font-th);
+      font-size: 14.5px;
+      padding: 8px 11px;
+      border: 1.5px solid #9ca3af;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+    }
+
+    .loc-exp-field select:focus,
+    .loc-exp-field input:focus {
+      outline: 2px solid #86efac;
+      border-color: #14532d;
+    }
+
+    .loc-export-meta {
+      font-size: 13.5px;
+      color: #475569;
+      margin: -2px 0 2px;
+    }
+
+    .loc-export-btn {
+      font-family: var(--font-th);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background: #14532d;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      align-self: flex-start;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .loc-export-btn:hover {
+      background: #166534;
+    }
+
+    .loc-export-btn:active {
+      transform: translateY(1px);
+    }
+
+    .loc-export-divider {
+      border: none;
+      border-top: 1px solid #e5dec9;
+      margin: 4px 0;
+    }
+
+    .loc-export-note {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Interactive Site Area & Multi-Point Coordinate Picker (Matching User's Reference) */
+    .site-picker-wrap {
+      max-width: 1360px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .site-picker-card {
+      background: #e6f4f8;
+      border: 1.5px solid #93c5d8;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .site-picker-card.collapsed {
+      display: none;
+    }
+
+    .picker-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .picker-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .picker-btn-gps {
+      font-family: var(--font-th);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #d97706;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .picker-btn-gps:hover {
+      background: #b45309;
+    }
+
+    .picker-tip {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px dashed #64748b;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.8px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .picker-map-wrap {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      background: #edf3eb;
+      overflow: hidden;
+    }
+
+    #pickerMapCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .picker-zoom-btns {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    }
+
+    .picker-zoom-btns button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .picker-zoom-btns button:first-child {
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .picker-zoom-btns button:hover {
+      background: #f1f5f9;
+    }
+
+    .picker-readout {
+      font-size: 13.5px;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .picker-readout .muted {
+      color: #475569;
+      font-size: 13px;
+    }
+
+    .picker-pts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .picker-pt-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+    }
+
+    .picker-pt-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .picker-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
     /* Sheets Container */
     .sheets-workspace {
       max-width: 1440px;
@@ -950,6 +1251,8 @@
       .sub-toolbar,
       #panel-data-project,
       .locate-controls-wrap,
+      .site-picker-wrap,
+      .loc-export-wrap,
       .model3d-controls,
       .model3d-hint {
         display: none !important;
@@ -1131,6 +1434,76 @@
   <!-- TAB 2: LOCATE (ผังบริเวณ / แผนที่สังเขปสถานที่ก่อสร้างด้วยพิกัด)           -->
   <!-- ======================================================================= -->
   <section class="app-panel" id="panel-locate">
+    <!-- Top Quick Trigger + Interactive Site Area & Multi-Point Picker -->
+    <div class="site-picker-wrap">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+        <button type="button" class="picker-btn-gps" id="btnToggleSitePicker">🗺️ กำหนดบริเวณและจุดที่ตั้งก่อสร้าง</button>
+        <span style="font-size:13px;color:#475569;">กำหนดศูนย์กลางบริเวณ + รัศมี และเพิ่มจุดที่ตั้งก่อสร้างหลายจุดพร้อมพิกัด Lat/Lng และ UTM ได้ที่นี่</span>
+      </div>
+
+      <div class="site-picker-card" id="sitePickerCard">
+        <div>
+          <h2 class="picker-title">🗺️ กำหนดบริเวณและจุดที่ตั้งสถานที่ก่อสร้าง</h2>
+          <p class="picker-sub">1) กำหนดศูนย์กลางบริเวณ + รัศมี (กรอบแผนที่สังเขป) · 2) เพิ่มจุดที่ตั้งก่อสร้างได้กี่จุดก็ได้ (แสดงหมายเลข+พิกัดบนแผนที่สังเขป) · 3) ผิดพลาดกดล้าง/ลบแล้วเลือกใหม่ได้</p>
+        </div>
+
+        <div class="picker-row">
+          <label class="loc-field">แตะแผนที่/วางพิกัด เพื่อ
+            <select id="pickerMode">
+              <option value="center">กำหนดศูนย์กลางบริเวณก่อสร้าง</option>
+              <option value="point" selected>เพิ่มจุดที่ตั้งก่อสร้าง</option>
+            </select>
+          </label>
+          <button type="button" class="picker-btn-gps" id="btnPickerUseGps">📍 ใช้ตำแหน่งฉัน</button>
+          <span id="pickerGpsStatus" style="font-size:12.5px;color:#334155;"></span>
+        </div>
+
+        <div class="picker-row">
+          <input type="text" id="pickerCoordInput" placeholder="วางพิกัด/ลิงก์จาก Google Maps เช่น 14.679959, 102.147660" style="font-family:var(--font-th);font-size:14px;padding:7px 11px;border:1.5px solid #94a3b8;border-radius:8px;min-width:290px;flex:1;max-width:460px;background:#ffffff;">
+          <button type="button" class="loc-btn" id="btnPickerApplyCoord">ตั้งตามโหมดที่เลือก</button>
+          <label class="loc-field">รัศมีบริเวณ (ม.):
+            <input type="number" id="pickerRadius" min="20" max="5000" step="20" value="400" style="width:92px;">
+          </label>
+        </div>
+
+        <div class="picker-tip">
+          <strong>เลือกจุดด้วย Google Maps (ไม่ต้องใช้ key):</strong> เปิด Google Maps บนมือถือหรือเบราว์เซอร์ → กดค้างที่ตำแหน่งจนมีหมุดแดง → แตะตัวเลขพิกัดเพื่อคัดลอก → กลับมาวางในช่องพิกัดด้านบน (ระบบจะแยกพิกัดจากตัวเลขหรือลิงก์และตั้งจุดให้อัตโนมัติตามโหมดที่เลือก)
+        </div>
+
+        <div class="picker-map-wrap">
+          <canvas id="pickerMapCanvas" aria-label="แผนที่โต้ตอบสำหรับเลือกศูนย์กลางบริเวณและจุดที่ตั้งก่อสร้าง"></canvas>
+          <div class="picker-zoom-btns" aria-label="ซูมแผนที่">
+            <button type="button" id="btnPickerZoomIn" title="ซูมเข้า">+</button>
+            <button type="button" id="btnPickerZoomOut" title="ซูมออก">−</button>
+          </div>
+        </div>
+
+        <div class="picker-readout" id="pickerReadout">
+          <div><strong>ศูนย์กลางบริเวณ:</strong> <span id="pickerCenterTxt">14.732500, 102.164000 · UTM 48N E 194503 N 1630519</span></div>
+          <div><strong>รัศมี</strong> <span id="pickerRadiusTxt">400 ม. (กว้างประมาณ 800 ม.)</span></div>
+          <div class="muted">มุมกรอบบริเวณ: <span id="pickerBboxTxt">เหนือ-ตะวันตก — · ใต้-ตะวันออก —</span></div>
+          <div style="margin-top:6px;">
+            <button type="button" class="loc-btn" id="btnPickerClearCenter">↺ ล้างศูนย์กลางบริเวณ (เลือกใหม่)</button>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #b6d8e4;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:14.5px;font-weight:700;color:#0f172a;">จุดที่ตั้งสถานที่ก่อสร้าง (<span id="pickerPtsCount">0</span> จุด)</div>
+          <div class="picker-pts-list" id="pickerPtsList">
+            <div style="font-size:13px;color:#475569;">ยังไม่มีจุดที่ตั้ง — เลือกโหมด "เพิ่มจุดที่ตั้งก่อสร้าง" แล้วแตะแผนที่/วางพิกัด</div>
+          </div>
+          <div>
+            <button type="button" class="loc-btn danger" id="btnPickerClearPoints">🗑️ ล้างจุดที่ตั้งทั้งหมด</button>
+          </div>
+        </div>
+
+        <div class="picker-actions">
+          <button type="button" class="loc-export-btn" id="btnPickerSave">✓ บันทึกและสร้างแผนที่สังเขป</button>
+          <button type="button" class="loc-btn" id="btnPickerCancel">ยกเลิก</button>
+        </div>
+      </div>
+    </div>
+
     <div class="locate-controls-wrap">
       <div class="locate-panel">
         <div>
@@ -1240,6 +1613,84 @@
           </div>
         </div>
       </section>
+    </div>
+
+    <!-- Dedicated Export Site Map Panel (Matching User's Reference Layout) -->
+    <div class="loc-export-wrap">
+      <div class="loc-export-card">
+        <div class="loc-export-head">
+          <h3>📤 ส่งออกแผนที่สังเขป</h3>
+          <p>ส่งออกจากแผ่นแผนที่สังเขปด้านบน (รวมสิ่งที่คุณวาด หมุด จุดที่ตั้ง และสีที่ปรับไว้)</p>
+        </div>
+
+        <!-- 1) Image Export Section -->
+        <div class="loc-export-sec">
+          <div class="loc-export-sec-title">🖼️ 1) ไฟล์รูปภาพ (นำไปทำ Presentation / เอกสาร)</div>
+          <div class="loc-export-grid-4">
+            <div class="loc-exp-field">
+              <label for="expImgPaper">ขนาดกระดาษ / สไลด์</label>
+              <select id="expImgPaper">
+                <option value="a4" selected>A4 (297×210 มม.)</option>
+                <option value="a3">A3 (420×297 มม.)</option>
+                <option value="16:9">16:9 สไลด์ (PowerPoint / Presentation)</option>
+                <option value="4:3">4:3 สไลด์มาตรฐาน</option>
+              </select>
+            </div>
+            <div class="loc-exp-field">
+              <label for="expImgDpi">ความละเอียด</label>
+              <select id="expImgDpi">
+                <option value="96">ประหยัด (96 DPI / 1280 px)</option>
+                <option value="150" selected>ปกติ (150 DPI / 1920 px)</option>
+                <option value="300">คมชัดสูง (300 DPI / 3840 px)</option>
+              </select>
+            </div>
+            <div class="loc-exp-field">
+              <label for="expImgScope">ส่วนที่ใช้</label>
+              <select id="expImgScope">
+                <option value="full" selected>ทั้งแผ่น (รวมแผงข้อมูล/Title block)</option>
+                <option value="map_only">เฉพาะแผนที่ (ไม่รวม Title block)</option>
+              </select>
+            </div>
+            <div class="loc-exp-field">
+              <label for="expImgFormat">ชนิดไฟล์</label>
+              <select id="expImgFormat">
+                <option value="png" selected>PNG (คมชัด)</option>
+                <option value="jpeg">JPEG (ไฟล์เล็ก 92%)</option>
+                <option value="webp">WebP (ขนาดเล็ก คมชัด)</option>
+              </select>
+            </div>
+          </div>
+          <div class="loc-export-meta" id="expImgMeta">ขนาดไฟล์ภาพ: 1754 × 1240 พิกเซล · ประมาณ 2.2 ล้านพิกเซล</div>
+          <button type="button" class="loc-export-btn" id="btnExpSiteImg">↓ ดาวน์โหลดรูปภาพ</button>
+        </div>
+
+        <hr class="loc-export-divider">
+
+        <!-- 2) DXF Export Section -->
+        <div class="loc-export-sec">
+          <div class="loc-export-sec-title">📐 2) ไฟล์ DXF (เปิดใน AutoCAD / BricsCAD / DraftSight / QGIS / SketchUp Pro)</div>
+          <div class="loc-export-grid-2">
+            <div class="loc-exp-field">
+              <label for="expDxfCrs">ระบบพิกัด</label>
+              <select id="expDxfCrs">
+                <option value="utm" selected>UTM จริง (WGS84 หน่วยเมตร)</option>
+                <option value="local">พิกัดท้องถิ่น (ศูนย์กลาง 0,0 หน่วยเมตร)</option>
+                <option value="paper_a3">พิกัดกระดาษ A3 แนวนอน (หน่วย มม. พร้อม Title Block)</option>
+              </select>
+            </div>
+            <div class="loc-exp-field">
+              <label for="expDxfScale">ขนาดตัวอักษรตามมาตราส่วนพิมพ์ 1: (เว้นว่าง = ตามแผ่น)</label>
+              <input type="number" id="expDxfScale" min="100" step="100" placeholder="เช่น 5000">
+            </div>
+          </div>
+          <div class="loc-checks">
+            <label><input type="checkbox" id="chkExpDxfContext" checked> รวมข้อมูลสภาพแวดล้อม / เส้นกริดและขอบเขตอ้างอิง (OSM_*)</label>
+            <label><input type="checkbox" id="chkExpDxfDrawings" checked> รวมสิ่งที่วาดเอง (เส้น รูปทรง ข้อความ หมุด — ANN_*)</label>
+          </div>
+          <button type="button" class="loc-export-btn" id="btnExpSiteDxf">↓ ดาวน์โหลด .dxf</button>
+          <p class="loc-export-note" id="expDxfMeta">ไฟล์เป็น 2 มิติ แยกเลเยอร์ (บริเวณ PL_BOUNDARY, จุดที่ตั้ง PL_CENTER, แนวทาง/กริด OSM_*, สิ่งที่วาด ANN_*) · พื้นหลังภาพถ่าย/แผนที่ในรูปเป็นภาพ ไม่ใช่เส้น จึงไม่อยู่ใน DXF · SketchUp ฟรีรุ่นเว็บนำเข้า DXF ไม่ได้ ต้องเป็น SketchUp Pro หรือเปิดใน AutoCAD แล้วบันทึกเป็น DWG</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2402,6 +2853,7 @@
       tool: 'select',
       color: '#ef4444',
       shapes: [],
+      sitePoints: [],
       draftShape: null,
       draggingIdx: -1,
       dragLast: null,
@@ -2705,9 +3157,45 @@
         ctx.restore();
       }
 
-      // 5. User-Drawn Shapes
+      // 5. User-Drawn Shapes & Numbered Construction Site Points (from Site Picker)
       locateState.shapes.forEach((s) => drawLocateShape(ctx, s, cw, ch));
       if (locateState.draftShape) drawLocateShape(ctx, locateState.draftShape, cw, ch);
+
+      if (locateState.sitePoints && locateState.sitePoints.length > 0) {
+        const mPerDegLat = 111320;
+        const mPerDegLng = 111320 * Math.cos((locateState.lat * Math.PI) / 180);
+        locateState.sitePoints.forEach((pt, idx) => {
+          const dxM = (pt.lng - locateState.lng) * mPerDegLng;
+          const dyM = (pt.lat - locateState.lat) * mPerDegLat;
+          const px = cw / 2 + dxM / mpp;
+          const py = ch / 2 - dyM / mpp;
+          ctx.save();
+          // Pin shadow & circle badge
+          ctx.beginPath();
+          ctx.arc(px, py, 13, 0, Math.PI * 2);
+          ctx.fillStyle = '#dc2626';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 13px Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(idx + 1), px, py + 0.5);
+
+          // Coordinate & label tag
+          const tag = `#${idx + 1} ${pt.label || 'จุดก่อสร้าง'} (${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)})`;
+          ctx.font = '700 12px Sarabun, sans-serif';
+          const tw = ctx.measureText(tag).width;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.fillRect(px + 16, py - 11, tw + 12, 22);
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'left';
+          ctx.fillText(tag, px + 22, py + 0.5);
+          ctx.restore();
+        });
+      }
 
       // 6. North Compass Rose (Top-Right)
       if (locateState.showCompass) {
@@ -3762,6 +4250,858 @@
 
       window.addEventListener('resize', render3DModel);
       requestAnimationFrame(render3DModel);
+    })();
+
+    // =========================================================================
+    // 6. DEDICATED SITE MAP EXPORT PANEL (IMAGE: PNG/JPEG/WebP + DXF: UTM/LOCAL/A3)
+    // =========================================================================
+    (function initSiteMapExportPanel() {
+      const selPaper = document.getElementById('expImgPaper');
+      const selDpi = document.getElementById('expImgDpi');
+      const selScope = document.getElementById('expImgScope');
+      const selFmt = document.getElementById('expImgFormat');
+      const metaEl = document.getElementById('expImgMeta');
+      const btnImg = document.getElementById('btnExpSiteImg');
+
+      const selCrs = document.getElementById('expDxfCrs');
+      const inpScale = document.getElementById('expDxfScale');
+      const chkCtx = document.getElementById('chkExpDxfContext');
+      const chkDraw = document.getElementById('chkExpDxfDrawings');
+      const btnDxf = document.getElementById('btnExpSiteDxf');
+      const dxfMetaEl = document.getElementById('expDxfMeta');
+
+      if (!selPaper || !btnImg || !btnDxf) return;
+
+      function computeExportPixels() {
+        const paper = selPaper.value;
+        const dpi = parseInt(selDpi.value, 10) || 150;
+        let w = 1754, h = 1240;
+        if (paper === 'a4') {
+          w = Math.round((297 / 25.4) * dpi);
+          h = Math.round((210 / 25.4) * dpi);
+        } else if (paper === 'a3') {
+          w = Math.round((420 / 25.4) * dpi);
+          h = Math.round((297 / 25.4) * dpi);
+        } else if (paper === '16:9') {
+          w = dpi === 96 ? 1280 : (dpi === 300 ? 3840 : 1920);
+          h = Math.round((w * 9) / 16);
+        } else if (paper === '4:3') {
+          w = dpi === 96 ? 1280 : (dpi === 300 ? 3200 : 1920);
+          h = Math.round((w * 3) / 4);
+        }
+        return { w, h };
+      }
+
+      function updateImgMeta() {
+        const { w, h } = computeExportPixels();
+        const mp = ((w * h) / 1e6).toFixed(1);
+        metaEl.textContent = `ขนาดไฟล์ภาพ: ${w.toLocaleString()} × ${h.toLocaleString()} พิกเซล · ประมาณ ${mp} ล้านพิกเซล`;
+      }
+
+      // Accurate WGS84 -> UTM Transverse Mercator Conversion (meters)
+      function latLngToUtm(lat, lng) {
+        const a = 6378137.0;
+        const f = 1 / 298.257223563;
+        const e2 = 2 * f - f * f;
+        const ep2 = e2 / (1 - e2);
+        const k0 = 0.9996;
+        const zone = Math.floor((lng + 180) / 6) + 1;
+        const lon0 = ((zone - 1) * 6 - 180 + 3) * (Math.PI / 180);
+        const phi = lat * (Math.PI / 180);
+        const lam = lng * (Math.PI / 180);
+        const N = a / Math.sqrt(1 - e2 * Math.sin(phi) * Math.sin(phi));
+        const T = Math.tan(phi) * Math.tan(phi);
+        const C = ep2 * Math.cos(phi) * Math.cos(phi);
+        const A = Math.cos(phi) * (lam - lon0);
+        const M = a * (
+          (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 * e2 * e2) / 256) * phi
+          - ((3 * e2) / 8 + (3 * e2 * e2) / 32 + (45 * e2 * e2 * e2) / 1024) * Math.sin(2 * phi)
+          + ((15 * e2 * e2) / 256 + (45 * e2 * e2 * e2) / 1024) * Math.sin(4 * phi)
+          - ((35 * e2 * e2 * e2) / 3072) * Math.sin(6 * phi)
+        );
+        const easting = 500000 + k0 * N * (
+          A + ((1 - T + C) * Math.pow(A, 3)) / 6
+          + ((5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(A, 5)) / 120
+        );
+        let northing = k0 * (
+          M + N * Math.tan(phi) * (
+            (A * A) / 2
+            + ((5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4)) / 24
+            + ((61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(A, 6)) / 720
+          )
+        );
+        const hemi = lat >= 0 ? 'N' : 'S';
+        if (lat < 0) northing += 10000000;
+        return { zone, hemi, easting, northing };
+      }
+
+      function updateDxfMeta() {
+        const utm = latLngToUtm(locateState.lat, locateState.lng);
+        const crsLabel = selCrs.value === 'utm'
+          ? `UTM Zone ${utm.zone}${utm.hemi} (E: ${utm.easting.toFixed(2)} ม., N: ${utm.northing.toFixed(2)} ม.)`
+          : (selCrs.value === 'local' ? 'พิกัดท้องถิ่นศูนย์กลาง (0, 0) หน่วยเมตร' : 'พิกัดกระดาษ A3 แนวนอน (420×297 มม.)');
+        dxfMetaEl.textContent = `พิกัดส่งออก: ${crsLabel} · แยกเลเยอร์ 2 มิติ (PL_BOUNDARY, PL_CENTER, OSM_*, ANN_*) · พื้นหลังภาพถ่ายเป็นราสเตอร์จึงไม่อยู่ใน DXF · SketchUp ฟรีรุ่นเว็บนำเข้า DXF ไม่ได้ ต้องใช้ SketchUp Pro, AutoCAD, BricsCAD หรือ QGIS`;
+      }
+
+      [selPaper, selDpi, selScope, selFmt].forEach((el) => el.addEventListener('change', updateImgMeta));
+      selCrs.addEventListener('change', updateDxfMeta);
+      ['locLat', 'locLng'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateDxfMeta);
+      });
+      updateImgMeta();
+      updateDxfMeta();
+
+      // 1) High-Res Image Export (PNG / JPEG / WebP — Full Sheet or Map Only)
+      btnImg.addEventListener('click', () => {
+        const { w: outW, h: outH } = computeExportPixels();
+        const scope = selScope.value;
+        const fmt = selFmt.value;
+
+        const off = document.createElement('canvas');
+        off.width = outW;
+        off.height = outH;
+        const ctx = off.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+
+        if (scope === 'map_only') {
+          const mapCanvas = document.createElement('canvas');
+          mapCanvas.width = outW;
+          mapCanvas.height = outH;
+          renderLocateMap(mapCanvas);
+          ctx.drawImage(mapCanvas, 0, 0, outW, outH);
+        } else {
+          // Full Sheet with proportional A4/A3/Slide Frame + Title Block
+          const padL = Math.round(outW * 0.028);
+          const pad = Math.round(outW * 0.018);
+          const frameW = outW - padL - pad;
+          const frameH = outH - pad * 2;
+          const tbW = Math.round(frameW * 0.195);
+          const gap = Math.round(outW * 0.006);
+          const mapX = padL + gap;
+          const mapY = pad + gap;
+          const mapW = frameW - tbW - gap * 3;
+          const mapH = frameH - gap * 2;
+          const tbX = padL + frameW - tbW - gap;
+
+          // Double engineering border
+          ctx.strokeStyle = '#111827';
+          ctx.lineWidth = Math.max(2, Math.round(outW / 420));
+          ctx.strokeRect(padL, pad, frameW, frameH);
+          ctx.lineWidth = Math.max(1, Math.round(outW / 1100));
+          ctx.strokeRect(padL + 4, pad + 4, frameW - 8, frameH - 8);
+
+          // Render crisp high-res map into map box
+          const mapCanvas = document.createElement('canvas');
+          mapCanvas.width = Math.max(300, mapW);
+          mapCanvas.height = Math.max(200, mapH);
+          renderLocateMap(mapCanvas);
+          ctx.drawImage(mapCanvas, mapX, mapY, mapW, mapH);
+          ctx.strokeStyle = '#111827';
+          ctx.lineWidth = Math.max(1.5, Math.round(outW / 900));
+          ctx.strokeRect(mapX, mapY, mapW, mapH);
+
+          // Draw Title Block scaled proportionally
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(tbX, mapY, tbW, mapH);
+          ctx.strokeStyle = '#111827';
+          ctx.lineWidth = Math.max(2, Math.round(outW / 700));
+          ctx.strokeRect(tbX, mapY, tbW, mapH);
+
+          const fs = (ratio) => Math.max(10, Math.round(outH * ratio));
+          const tx = tbX + Math.round(tbW * 0.055);
+          const divs = [0.11, 0.25, 0.39, 0.53, 0.65, 0.77, 0.87, 0.93];
+          ctx.lineWidth = Math.max(1, Math.round(outW / 1200));
+          divs.forEach((d) => {
+            const yy = mapY + Math.round(mapH * d);
+            ctx.beginPath(); ctx.moveTo(tbX, yy); ctx.lineTo(tbX + tbW, yy); ctx.stroke();
+          });
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `700 ${fs(0.019)}px Sarabun, sans-serif`;
+          ctx.fillText((projectData.dept || 'กองช่าง').slice(0, 22), tx, mapY + Math.round(mapH * 0.055));
+          ctx.font = `600 ${fs(0.0125)}px Sarabun, sans-serif`;
+          ctx.fillStyle = '#334155';
+          ctx.fillText('พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522', tx, mapY + Math.round(mapH * 0.09));
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `700 ${fs(0.013)}px Sarabun, sans-serif`;
+          ctx.fillText('โครงการ / ชื่องาน:', tx, mapY + Math.round(mapH * 0.145));
+          ctx.font = `600 ${fs(0.013)}px Sarabun, sans-serif`;
+          ctx.fillText((projectData.projectName || '').slice(0, 28), tx, mapY + Math.round(mapH * 0.18));
+          ctx.font = `500 ${fs(0.0115)}px Sarabun, sans-serif`;
+          ctx.fillText((projectData.location || '').slice(0, 30), tx, mapY + Math.round(mapH * 0.22));
+
+          const sigRows = [
+            ['เขียนแบบ/สำรวจ:', projectData.drafterName, 0.295],
+            ['วิศวกรโครงสร้าง:', projectData.engName, 0.435],
+            ['ตรวจสอบ:', projectData.checkerName, 0.575],
+            ['เห็นชอบ:', projectData.endorseName, 0.695],
+            ['อนุมัติ:', projectData.approveName, 0.810]
+          ];
+          sigRows.forEach(([lbl, name, yr]) => {
+            ctx.font = `700 ${fs(0.0125)}px Sarabun, sans-serif`;
+            ctx.fillText(lbl, tx, mapY + Math.round(mapH * yr));
+            ctx.font = `500 ${fs(0.0125)}px Sarabun, sans-serif`;
+            ctx.fillText('ชื่อ: ' + (name || '..........................'), tx, mapY + Math.round(mapH * (yr + 0.04)));
+          });
+
+          ctx.font = `700 ${fs(0.0135)}px Sarabun, sans-serif`;
+          ctx.fillText('ผังบริเวณ / แผนที่สังเขป', tx, mapY + Math.round(mapH * 0.905));
+          ctx.font = `600 ${fs(0.012)}px Sarabun, sans-serif`;
+          ctx.fillText(`มาตราส่วน ${locateState.scale} | L-01 / 08`, tx, mapY + Math.round(mapH * 0.968));
+        }
+
+        const mime = fmt === 'jpeg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
+        const ext = fmt === 'jpeg' ? 'jpg' : fmt;
+        let dataUrl;
+        try {
+          dataUrl = off.toDataURL(mime, 0.92);
+        } catch (err) {
+          // Graceful fallback if an external tile taints canvas
+          const prev = locateState.basemap;
+          locateState.basemap = 'vector';
+          const fallback = document.createElement('canvas');
+          fallback.width = outW;
+          fallback.height = outH;
+          renderLocateMap(fallback);
+          locateState.basemap = prev;
+          dataUrl = fallback.toDataURL(mime, 0.92);
+        }
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `Site_Map_L01_${selPaper.value}_${selDpi.value}dpi.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      // 2) Professional 2D CAD DXF Export (UTM WGS84 / Local Meters / A3 Paper mm)
+      btnDxf.addEventListener('click', () => {
+        const crs = selCrs.value;
+        const includeContext = chkCtx.checked;
+        const includeDrawings = chkDraw.checked;
+        const scaleFromSheet = parseInt(locateState.scale.split(':')[1], 10) || 5000;
+        const printScale = parseInt(inpScale.value, 10) || scaleFromSheet;
+
+        const utm = latLngToUtm(locateState.lat, locateState.lng);
+        const z = scaleToZoom(locateState.scale, locateState.basemap);
+        const mpp = metersPerPixel(locateState.lat, z);
+        const mapEl = document.getElementById('locateCanvas');
+        const viewW = mapEl ? Math.max(400, mapEl.clientWidth) : 960;
+        const viewH = mapEl ? Math.max(300, mapEl.clientHeight) : 640;
+        const spanXm = viewW * mpp;
+        const spanYm = viewH * mpp;
+
+        // Coordinate mapper: normalized canvas (0..1, 0..1 top-down) -> CAD (X, Y bottom-up)
+        let originX = 0, originY = 0;
+        let toX, toY, toR, txtH;
+
+        if (crs === 'utm') {
+          originX = utm.easting;
+          originY = utm.northing;
+          toX = (nx) => originX + (nx - 0.5) * spanXm;
+          toY = (ny) => originY + (0.5 - ny) * spanYm;
+          toR = (nDist) => nDist * spanXm;
+          txtH = Math.max(1.5, 0.0025 * printScale); // 2.5mm at print scale in meters
+        } else if (crs === 'local') {
+          toX = (nx) => (nx - 0.5) * spanXm;
+          toY = (ny) => (0.5 - ny) * spanYm;
+          toR = (nDist) => nDist * spanXm;
+          txtH = Math.max(1.5, 0.0025 * printScale);
+        } else {
+          // Paper A3 mm (map frame x=28..328, y=22..277)
+          toX = (nx) => 28 + nx * 300;
+          toY = (ny) => 22 + (1 - ny) * 255;
+          toR = (nDist) => nDist * 300;
+          txtH = 3.5;
+        }
+
+        const entities = [];
+        const addLine = (x1, y1, x2, y2, layer) => {
+          entities.push(`0\nLINE\n8\n${layer}\n10\n${x1.toFixed(3)}\n20\n${y1.toFixed(3)}\n30\n0.0\n11\n${x2.toFixed(3)}\n21\n${y2.toFixed(3)}\n31\n0.0\n`);
+        };
+        const addRect = (x, y, w, h, layer) => {
+          addLine(x, y, x + w, y, layer); addLine(x + w, y, x + w, y + h, layer);
+          addLine(x + w, y + h, x, y + h, layer); addLine(x, y + h, x, y, layer);
+        };
+        const addCircle = (cx, cy, r, layer) => {
+          entities.push(`0\nCIRCLE\n8\n${layer}\n10\n${cx.toFixed(3)}\n20\n${cy.toFixed(3)}\n30\n0.0\n40\n${r.toFixed(3)}\n`);
+        };
+        const addText = (x, y, str, h, layer) => {
+          String(str).split('\n').forEach((ln, idx) => {
+            entities.push(`0\nTEXT\n8\n${layer}\n7\nTHAI_STYLE\n10\n${x.toFixed(3)}\n20\n${(y - idx * h * 1.45).toFixed(3)}\n30\n0.0\n40\n${h.toFixed(3)}\n1\n${ln}\n`);
+          });
+        };
+
+        // 1. Site Boundary Circle (PL_BOUNDARY) & Site Center Crosshair (PL_CENTER)
+        const cx0 = toX(0.5), cy0 = toY(0.5);
+        const radCad = crs === 'paper_a3' ? Math.min(110, Math.max(25, (locateState.radiusM / spanXm) * 300)) : locateState.radiusM;
+        if (locateState.showCircle) {
+          addCircle(cx0, cy0, radCad, 'PL_BOUNDARY');
+        }
+        const chSize = radCad * 0.12;
+        addLine(cx0 - chSize, cy0, cx0 + chSize, cy0, 'PL_CENTER');
+        addLine(cx0, cy0 - chSize, cx0, cy0 + chSize, 'PL_CENTER');
+        addCircle(cx0, cy0, chSize * 0.35, 'PL_CENTER');
+        if (locateState.showLabel && locateState.siteLabel) {
+          addText(cx0 - radCad * 0.45, cy0 + radCad + txtH * 0.8, locateState.siteLabel, txtH * 1.15, 'PL_BOUNDARY');
+        }
+        addText(toX(0.02), toY(0.96), `พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} (UTM ${utm.zone}${utm.hemi} E:${utm.easting.toFixed(1)} N:${utm.northing.toFixed(1)}) | รัศมี ${locateState.radiusM} ม.`, txtH * 0.9, 'PL_CENTER');
+
+        // 2. Context / Grid / Map Frame (OSM_GRID & OSM_FRAME)
+        if (includeContext) {
+          const xMin = toX(0), xMax = toX(1), yMin = toY(1), yMax = toY(0);
+          addRect(xMin, yMin, xMax - xMin, yMax - yMin, 'OSM_FRAME');
+          if (locateState.showGrid) {
+            for (let i = 1; i <= 5; i++) {
+              const t = i / 6;
+              addLine(toX(t), yMin, toX(t), yMax, 'OSM_GRID');
+              addLine(xMin, toY(t), xMax, toY(t), 'OSM_GRID');
+            }
+          }
+          // North arrow in top-right corner
+          if (locateState.showCompass) {
+            const nx = toX(0.92), ny = toY(0.12), nr = radCad * 0.14;
+            addCircle(nx, ny, nr, 'OSM_FRAME');
+            addLine(nx, ny - nr * 0.8, nx, ny + nr * 0.8, 'OSM_FRAME');
+            addLine(nx, ny + nr * 0.8, nx - nr * 0.35, ny + nr * 0.2, 'OSM_FRAME');
+            addLine(nx, ny + nr * 0.8, nx + nr * 0.35, ny + nr * 0.2, 'OSM_FRAME');
+            addText(nx - txtH * 0.3, ny + nr + txtH * 0.4, 'N', txtH * 1.1, 'OSM_FRAME');
+          }
+        }
+
+        // 3. A3 Title Block if Paper A3 mode
+        if (crs === 'paper_a3') {
+          addRect(20, 10, 390, 277, 'TITLEBLOCK');
+          addRect(22, 12, 386, 273, 'TITLEBLOCK');
+          addRect(334, 12, 74, 273, 'TITLEBLOCK');
+          [260, 230, 200, 165, 130, 95, 60, 35].forEach((yd) => addLine(334, yd, 408, yd, 'TITLEBLOCK'));
+          addText(337, 275, projectData.dept || 'กองช่าง', 3.6, 'TITLEBLOCK');
+          addText(337, 252, (projectData.projectName || '').slice(0, 28), 2.8, 'TITLEBLOCK');
+          addText(337, 222, 'เขียนแบบ: ' + (projectData.drafterName || '___________'), 2.7, 'TITLEBLOCK');
+          addText(337, 190, 'วิศวกร: ' + (projectData.engName || '___________'), 2.7, 'TITLEBLOCK');
+          addText(337, 155, 'ตรวจสอบ: ' + (projectData.checkerName || '___________'), 2.7, 'TITLEBLOCK');
+          addText(337, 120, 'อนุมัติ: ' + (projectData.approveName || '___________'), 2.7, 'TITLEBLOCK');
+          addText(337, 84, 'ผังบริเวณและแผนที่สังเขป', 3.4, 'TITLEBLOCK');
+          addText(337, 50, `มาตราส่วน: 1:${printScale}`, 3.1, 'TITLEBLOCK');
+          addText(344, 20, 'แผ่นที่ L-01 / 08', 5.0, 'TITLEBLOCK');
+        }
+
+        // 4. User-Drawn Annotations (ANN_LINE, ANN_POLY, ANN_TEXT, ANN_PIN) & Site Points (PL_CENTER)
+        if (locateState.sitePoints && locateState.sitePoints.length > 0) {
+          const mPerDegLat = 111320;
+          const mPerDegLng = 111320 * Math.cos((locateState.lat * Math.PI) / 180);
+          locateState.sitePoints.forEach((pt, idx) => {
+            const ptUtm = latLngToUtm(pt.lat, pt.lng);
+            let px, py;
+            if (crs === 'utm') {
+              px = ptUtm.easting;
+              py = ptUtm.northing;
+            } else if (crs === 'local') {
+              px = (pt.lng - locateState.lng) * mPerDegLng;
+              py = (pt.lat - locateState.lat) * mPerDegLat;
+            } else {
+              const dxM = (pt.lng - locateState.lng) * mPerDegLng;
+              const dyM = (pt.lat - locateState.lat) * mPerDegLat;
+              px = toX(0.5 + dxM / spanXm);
+              py = toY(0.5 - dyM / spanYm);
+            }
+            addCircle(px, py, txtH * 0.75, 'PL_CENTER');
+            addText(px + txtH, py, `#${idx + 1} ${pt.label || 'จุดก่อสร้าง'} (${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)})`, txtH, 'PL_CENTER');
+          });
+        }
+
+        if (includeDrawings) {
+          locateState.shapes.forEach((s) => {
+            if (s.type === 'line') {
+              addLine(toX(s.x1), toY(s.y1), toX(s.x2), toY(s.y2), 'ANN_LINE');
+            } else if (s.type === 'rect') {
+              const rx1 = toX(Math.min(s.x1, s.x2)), rx2 = toX(Math.max(s.x1, s.x2));
+              const ry1 = toY(Math.max(s.y1, s.y2)), ry2 = toY(Math.min(s.y1, s.y2));
+              addRect(rx1, ry1, rx2 - rx1, ry2 - ry1, 'ANN_POLY');
+            } else if (s.type === 'circle') {
+              const r = Math.hypot(toX(s.x2) - toX(s.x1), toY(s.y2) - toY(s.y1));
+              addCircle(toX(s.x1), toY(s.y1), r, 'ANN_POLY');
+            } else if (s.type === 'polygon' && s.pts && s.pts.length > 1) {
+              for (let i = 0; i < s.pts.length - 1; i++) {
+                addLine(toX(s.pts[i].x), toY(s.pts[i].y), toX(s.pts[i + 1].x), toY(s.pts[i + 1].y), 'ANN_POLY');
+              }
+              if (s.closed) {
+                addLine(toX(s.pts[s.pts.length - 1].x), toY(s.pts[s.pts.length - 1].y), toX(s.pts[0].x), toY(s.pts[0].y), 'ANN_POLY');
+              }
+            } else if (s.type === 'text') {
+              addText(toX(s.x), toY(s.y), s.text || '', txtH, 'ANN_TEXT');
+            } else if (s.type === 'pin') {
+              const px = toX(s.x), py = toY(s.y);
+              addCircle(px, py, txtH * 0.55, 'ANN_PIN');
+              addText(px + txtH * 0.8, py, s.text || 'หมุด', txtH, 'ANN_PIN');
+            }
+          });
+        }
+
+        const dxfLayers = {
+          PL_BOUNDARY: 1,
+          PL_CENTER: 1,
+          OSM_FRAME: 7,
+          OSM_GRID: 8,
+          ANN_LINE: 3,
+          ANN_POLY: 5,
+          ANN_TEXT: 2,
+          ANN_PIN: 6,
+          TITLEBLOCK: 7
+        };
+
+        let out = '0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$DWGCODEPAGE\n3\nANSI_874\n0\nENDSEC\n';
+        out += '0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nTHAI_STYLE\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n3.5\n3\ntahoma.ttf\n4\n\n0\nENDTAB\n';
+        out += `0\nTABLE\n2\nLAYER\n70\n${Object.keys(dxfLayers).length}\n`;
+        Object.entries(dxfLayers).forEach(([k, c]) => {
+          out += `0\nLAYER\n2\n${k}\n70\n0\n62\n${c}\n6\nCONTINUOUS\n`;
+        });
+        out += '0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n' + entities.join('') + '0\nENDSEC\n0\nEOF\n';
+
+        const blob = new Blob([out], { type: 'application/dxf;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Site_Map_L01_${crs}_1to${printScale}.dxf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // =======================================================================
+      // 7. INTERACTIVE SITE AREA & MULTI-POINT COORDINATE PICKER ENGINE
+      // =======================================================================
+      const pickerCard = document.getElementById('sitePickerCard');
+      const btnToggle = document.getElementById('btnToggleSitePicker');
+      const pickerCanvas = document.getElementById('pickerMapCanvas');
+      const selMode = document.getElementById('pickerMode');
+      const inpCoord = document.getElementById('pickerCoordInput');
+      const btnApplyCoord = document.getElementById('btnPickerApplyCoord');
+      const inpRadius = document.getElementById('pickerRadius');
+      const btnGps = document.getElementById('btnPickerUseGps');
+      const gpsStatus = document.getElementById('pickerGpsStatus');
+      const centerTxt = document.getElementById('pickerCenterTxt');
+      const radiusTxt = document.getElementById('pickerRadiusTxt');
+      const bboxTxt = document.getElementById('pickerBboxTxt');
+      const ptsCountEl = document.getElementById('pickerPtsCount');
+      const ptsListEl = document.getElementById('pickerPtsList');
+
+      if (!pickerCanvas || !pickerCard) return;
+
+      const pickerState = {
+        viewLat: locateState.lat,
+        viewLng: locateState.lng,
+        zoom: 15,
+        centerLat: locateState.lat,
+        centerLng: locateState.lng,
+        hasCenter: true,
+        radiusM: 400,
+        points: [],
+        dragging: false,
+        moved: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      function parseCoordText(raw) {
+        if (!raw) return null;
+        const s = raw.trim();
+        // Match @lat,lng or q=lat,lng or !3dlat!4dlng or plain "lat, lng"
+        const patterns = [
+          /@(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/,
+          /[?&]q=(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/,
+          /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/,
+          /(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)/
+        ];
+        for (const re of patterns) {
+          const m = s.match(re);
+          if (m) {
+            const lat = parseFloat(m[1]);
+            const lng = parseFloat(m[2]);
+            if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+              return { lat, lng };
+            }
+          }
+        }
+        return null;
+      }
+
+      function updatePickerReadout() {
+        const r = Math.max(20, parseFloat(inpRadius.value) || 400);
+        pickerState.radiusM = r;
+        radiusTxt.textContent = `${r.toLocaleString()} ม. (กว้างประมาณ ${(r * 2).toLocaleString()} ม.)`;
+
+        if (pickerState.hasCenter) {
+          const utm = latLngToUtm(pickerState.centerLat, pickerState.centerLng);
+          centerTxt.textContent = `${pickerState.centerLat.toFixed(6)}, ${pickerState.centerLng.toFixed(6)} · UTM ${utm.zone}${utm.hemi} E ${Math.round(utm.easting)} N ${Math.round(utm.northing)}`;
+          const dLat = r / 111320;
+          const dLng = r / (111320 * Math.cos((pickerState.centerLat * Math.PI) / 180));
+          const nwLat = pickerState.centerLat + dLat;
+          const nwLng = pickerState.centerLng - dLng;
+          const seLat = pickerState.centerLat - dLat;
+          const seLng = pickerState.centerLng + dLng;
+          bboxTxt.textContent = `เหนือ-ตะวันตก ${nwLat.toFixed(6)}, ${nwLng.toFixed(6)} · ใต้-ตะวันออก ${seLat.toFixed(6)}, ${seLng.toFixed(6)}`;
+        } else {
+          centerTxt.textContent = 'ยังไม่ได้กำหนด — เลือกโหมด "กำหนดศูนย์กลางบริเวณก่อสร้าง" แล้วแตะแผนที่/วางพิกัด';
+          bboxTxt.textContent = 'เหนือ-ตะวันตก — · ใต้-ตะวันออก —';
+        }
+
+        ptsCountEl.textContent = String(pickerState.points.length);
+        if (pickerState.points.length === 0) {
+          ptsListEl.innerHTML = '<div style="font-size:13px;color:#475569;">ยังไม่มีจุดที่ตั้ง — เลือกโหมด "เพิ่มจุดที่ตั้งก่อสร้าง" แล้วแตะแผนที่/วางพิกัด</div>';
+        } else {
+          ptsListEl.innerHTML = pickerState.points.map((pt, idx) => {
+            const u = latLngToUtm(pt.lat, pt.lng);
+            return `
+              <div class="picker-pt-item">
+                <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:220px;">
+                  <span class="picker-pt-badge">${idx + 1}</span>
+                  <input type="text" data-pt-label="${idx}" value="${escapeHtml(pt.label)}" style="font-family:var(--font-th);font-size:13.5px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:5px;width:150px;">
+                  <span style="color:#334155;font-size:12.8px;">${pt.lat.toFixed(6)}, ${pt.lng.toFixed(6)} · UTM ${u.zone}${u.hemi} E ${Math.round(u.easting)} N ${Math.round(u.northing)}</span>
+                </div>
+                <button type="button" class="loc-btn danger" data-pt-del="${idx}" style="padding:4px 10px;font-size:12.5px;">ลบ</button>
+              </div>
+            `;
+          }).join('');
+
+          ptsListEl.querySelectorAll('[data-pt-label]').forEach((el) => {
+            el.addEventListener('input', (e) => {
+              const i = parseInt(e.target.dataset.ptLabel, 10);
+              if (pickerState.points[i]) pickerState.points[i].label = e.target.value;
+            });
+          });
+          ptsListEl.querySelectorAll('[data-pt-del]').forEach((el) => {
+            el.addEventListener('click', (e) => {
+              const i = parseInt(e.target.dataset.ptDel, 10);
+              pickerState.points.splice(i, 1);
+              updatePickerReadout();
+              renderPickerMap();
+            });
+          });
+        }
+      }
+
+      function renderPickerMap() {
+        const rect = pickerCanvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        pickerCanvas.width = Math.round(rect.width * dpr);
+        pickerCanvas.height = Math.round(rect.height * dpr);
+        const ctx = pickerCanvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const W = rect.width, H = rect.height;
+
+        // Background: Custom uploaded map if present, otherwise clean schematic topographic map
+        if (locateState.basemap === 'custom' && locateState.customImage) {
+          const img = locateState.customImage;
+          const scFit = Math.max(W / img.width, H / img.height);
+          const dw = img.width * scFit, dh = img.height * scFit;
+          ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        } else {
+          ctx.fillStyle = '#f2f5ee';
+          ctx.fillRect(0, 0, W, H);
+          // Subtle topographic context blocks & schematic roads
+          ctx.fillStyle = '#e4ede0';
+          ctx.fillRect(W * 0.04, H * 0.06, W * 0.30, H * 0.40);
+          ctx.fillRect(W * 0.62, H * 0.50, W * 0.33, H * 0.42);
+          ctx.strokeStyle = '#93c5fd';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(0, H * 0.72);
+          ctx.bezierCurveTo(W * 0.35, H * 0.65, W * 0.68, H * 0.85, W, H * 0.68);
+          ctx.stroke();
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(0, H * 0.28);
+          ctx.lineTo(W * 0.76, H * 0.24);
+          ctx.lineTo(W, H * 0.34);
+          ctx.stroke();
+        }
+
+        const mpp = metersPerPixel(pickerState.viewLat, pickerState.zoom);
+        const mPerDegLat = 111320;
+        const mPerDegLng = 111320 * Math.cos((pickerState.viewLat * Math.PI) / 180);
+
+        const latLngToPx = (lat, lng) => ({
+          x: W / 2 + ((lng - pickerState.viewLng) * mPerDegLng) / mpp,
+          y: H / 2 - ((lat - pickerState.viewLat) * mPerDegLat) / mpp
+        });
+
+        // Coordinate grid + Lat/Lng edge labels
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+        ctx.lineWidth = 1;
+        for (let gx = 90; gx < W; gx += 90) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 72; gy < H; gy += 72) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Draw Site Center + Dashed Red Area Circle
+        if (pickerState.hasCenter) {
+          const cp = latLngToPx(pickerState.centerLat, pickerState.centerLng);
+          const radPx = Math.max(14, pickerState.radiusM / mpp);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y, radPx, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+          ctx.fill();
+          ctx.setLineDash([8, 5]);
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Blue map teardrop pin at center
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y - 16, 10, Math.PI, 0, false);
+          ctx.lineTo(cp.x, cp.y);
+          ctx.closePath();
+          ctx.fillStyle = '#2563eb';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y - 16, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw Numbered Construction Site Points
+        pickerState.points.forEach((pt, idx) => {
+          const p = latLngToPx(pt.lat, pt.lng);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+          ctx.fillStyle = '#dc2626';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 12.5px Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(idx + 1), p.x, p.y + 0.5);
+          ctx.restore();
+        });
+
+        // Bottom-right Zoom & Mode Indicator
+        const badge = `ซูม Z${pickerState.zoom} · โหมด: ${selMode.value === 'center' ? 'กำหนดศูนย์กลางบริเวณ' : 'เพิ่มจุดที่ตั้งก่อสร้าง'} (ลากเพื่อเลื่อน, แตะเพื่อปักจุด)`;
+        ctx.font = '600 12px Sarabun, sans-serif';
+        const bw = ctx.measureText(badge).width;
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillRect(W - bw - 18, H - 28, bw + 12, 20);
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'right';
+        ctx.fillText(badge, W - 12, H - 14);
+
+        ctx.restore();
+      }
+
+      function applyPointByMode(lat, lng) {
+        if (selMode.value === 'center') {
+          pickerState.centerLat = lat;
+          pickerState.centerLng = lng;
+          pickerState.viewLat = lat;
+          pickerState.viewLng = lng;
+          pickerState.hasCenter = true;
+        } else {
+          pickerState.points.push({
+            lat,
+            lng,
+            label: `จุดก่อสร้าง ${pickerState.points.length + 1}`
+          });
+          if (!pickerState.hasCenter) {
+            pickerState.centerLat = lat;
+            pickerState.centerLng = lng;
+            pickerState.hasCenter = true;
+          }
+          pickerState.viewLat = lat;
+          pickerState.viewLng = lng;
+        }
+        updatePickerReadout();
+        renderPickerMap();
+      }
+
+      // Toggle picker visibility
+      if (btnToggle) {
+        btnToggle.addEventListener('click', () => {
+          pickerCard.classList.toggle('collapsed');
+          if (!pickerCard.classList.contains('collapsed')) {
+            requestAnimationFrame(renderPickerMap);
+          }
+        });
+      }
+
+      document.getElementById('btnPickerCancel').addEventListener('click', () => {
+        pickerCard.classList.add('collapsed');
+      });
+
+      // Zoom controls
+      document.getElementById('btnPickerZoomIn').addEventListener('click', () => {
+        pickerState.zoom = Math.min(19, pickerState.zoom + 1);
+        renderPickerMap();
+      });
+      document.getElementById('btnPickerZoomOut').addEventListener('click', () => {
+        pickerState.zoom = Math.max(11, pickerState.zoom - 1);
+        renderPickerMap();
+      });
+
+      // Coordinate / Google Maps link input
+      function handleCoordApply() {
+        const parsed = parseCoordText(inpCoord.value);
+        if (!parsed) {
+          gpsStatus.textContent = 'ไม่พบพิกัดที่ถูกต้อง กรุณาวางรูปแบบ เช่น 14.679959, 102.147660 หรือลิงก์ Google Maps';
+          return;
+        }
+        gpsStatus.textContent = `ตั้งพิกัด ${parsed.lat.toFixed(6)}, ${parsed.lng.toFixed(6)} เรียบร้อย`;
+        applyPointByMode(parsed.lat, parsed.lng);
+        inpCoord.value = '';
+      }
+
+      btnApplyCoord.addEventListener('click', handleCoordApply);
+      inpCoord.addEventListener('paste', () => setTimeout(handleCoordApply, 40));
+      inpCoord.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handleCoordApply(); }
+      });
+
+      inpRadius.addEventListener('input', () => {
+        updatePickerReadout();
+        renderPickerMap();
+      });
+
+      selMode.addEventListener('change', renderPickerMap);
+
+      // GPS Location Button
+      btnGps.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          gpsStatus.textContent = 'เบราว์เซอร์นี้ไม่รองรับการอ่านพิกัด GPS';
+          return;
+        }
+        gpsStatus.textContent = 'กำลังอ่านพิกัดตำแหน่งปัจจุบัน...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const { latitude, longitude } = pos.coords;
+            gpsStatus.textContent = `พบตำแหน่งปัจจุบัน: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+            applyPointByMode(latitude, longitude);
+          },
+          () => {
+            gpsStatus.textContent = 'ไม่สามารถเข้าถึง GPS ได้ (อาจถูกบล็อกในโหมดพรีวิว — สามารถวางพิกัดจาก Google Maps ด้านล่างแทนได้)';
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+
+      // Clear Center / Clear All Points
+      document.getElementById('btnPickerClearCenter').addEventListener('click', () => {
+        pickerState.hasCenter = false;
+        selMode.value = 'center';
+        updatePickerReadout();
+        renderPickerMap();
+      });
+
+      document.getElementById('btnPickerClearPoints').addEventListener('click', () => {
+        pickerState.points = [];
+        updatePickerReadout();
+        renderPickerMap();
+      });
+
+      // Interactive Pan & Click on Picker Map Canvas
+      pickerCanvas.addEventListener('mousedown', (e) => {
+        pickerState.dragging = true;
+        pickerState.moved = false;
+        pickerState.lastX = e.clientX;
+        pickerState.lastY = e.clientY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!pickerState.dragging) return;
+        const dx = e.clientX - pickerState.lastX;
+        const dy = e.clientY - pickerState.lastY;
+        if (Math.hypot(dx, dy) > 4) pickerState.moved = true;
+        pickerState.lastX = e.clientX;
+        pickerState.lastY = e.clientY;
+        const mpp = metersPerPixel(pickerState.viewLat, pickerState.zoom);
+        const mPerDegLat = 111320;
+        const mPerDegLng = 111320 * Math.cos((pickerState.viewLat * Math.PI) / 180);
+        pickerState.viewLng -= (dx * mpp) / mPerDegLng;
+        pickerState.viewLat += (dy * mpp) / mPerDegLat;
+        renderPickerMap();
+      });
+
+      window.addEventListener('mouseup', () => {
+        pickerState.dragging = false;
+      });
+
+      pickerCanvas.addEventListener('click', (e) => {
+        if (pickerState.moved) return;
+        const rect = pickerCanvas.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        const mpp = metersPerPixel(pickerState.viewLat, pickerState.zoom);
+        const mPerDegLat = 111320;
+        const mPerDegLng = 111320 * Math.cos((pickerState.viewLat * Math.PI) / 180);
+        const lng = pickerState.viewLng + ((cx - rect.width / 2) * mpp) / mPerDegLng;
+        const lat = pickerState.viewLat - ((cy - rect.height / 2) * mpp) / mPerDegLat;
+        applyPointByMode(lat, lng);
+      });
+
+      pickerCanvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        pickerState.zoom = Math.max(11, Math.min(19, pickerState.zoom + (e.deltaY < 0 ? 1 : -1)));
+        renderPickerMap();
+      }, { passive: false });
+
+      // Save & Build Site Map Sheet L-01
+      document.getElementById('btnPickerSave').addEventListener('click', () => {
+        if (pickerState.hasCenter) {
+          locateState.lat = pickerState.centerLat;
+          locateState.lng = pickerState.centerLng;
+          document.getElementById('locLat').value = pickerState.centerLat.toFixed(6);
+          document.getElementById('locLng').value = pickerState.centerLng.toFixed(6);
+        }
+        locateState.radiusM = pickerState.radiusM;
+        document.getElementById('locRadius').value = String(pickerState.radiusM);
+        locateState.sitePoints = pickerState.points.map((pt) => ({ ...pt }));
+
+        updateDxfMeta();
+        renderLocateMap();
+        const statusEl = document.getElementById('locateStatus');
+        if (statusEl) {
+          statusEl.textContent = `บันทึกบริเวณก่อสร้าง (${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} รัศมี ${locateState.radiusM} ม.) และจุดที่ตั้ง ${locateState.sitePoints.length} จุด ลงบนแผ่น L-01 เรียบร้อยแล้ว`;
+        }
+        const sheetL01 = document.getElementById('sheet-l01');
+        if (sheetL01) sheetL01.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Re-render picker map when switching to Tab LOCATE
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.tab === 'panel-locate') {
+            requestAnimationFrame(() => {
+              updatePickerReadout();
+              renderPickerMap();
+            });
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (activeMainTab === 'panel-locate' && !pickerCard.classList.contains('collapsed')) {
+          renderPickerMap();
+        }
+      });
+
+      updatePickerReadout();
     })();
   </script>
 </body>
