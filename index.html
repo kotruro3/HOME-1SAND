@@ -1,0 +1,3470 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบสร้างแบบก่อสร้าง & ผังบริเวณ — บ้านพักอาศัย 6.00×6.00 ม. (PNG / PDF / DXF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --app-bg: #e5e9f0;
+      --toolbar-bg: #0f172a;
+      --toolbar-ink: #f8fafc;
+      --toolbar-muted: #94a3b8;
+      --brand: #1d4ed8;
+      --brand-hover: #1e40af;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --sheet-bg: #ffffff;
+      --ink: #0f172a;
+      --line-dark: #111827;
+      --line-mid: #475569;
+      --line-light: #cbd5e1;
+      --grid-color: #64748b;
+      --font-th: 'Sarabun', 'TH Sarabun New', 'Tahoma', 'Leelawadee UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--app-bg);
+      color: var(--ink);
+      font-family: var(--font-th);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Control Bar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--toolbar-bg);
+      color: var(--toolbar-ink);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toolbar-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .toolbar-sub {
+      font-size: 13px;
+      color: var(--toolbar-muted);
+    }
+
+    .sheet-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      font-family: var(--font-th);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: var(--brand);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .nav-btn:focus-visible,
+    .action-btn:focus-visible {
+      outline: 2px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: var(--font-th);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .action-btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-pdf {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-pdf:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-dxf {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-dxf:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-png {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-png:hover {
+      background: #b45309;
+    }
+
+    /* Main Mode Tabs Bar */
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #1e293b;
+      padding: 8px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-btn {
+      font-family: var(--font-th);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: #f59e0b;
+      border-color: #fbbf24;
+      color: #0f172a;
+    }
+
+    .app-panel {
+      display: none;
+    }
+
+    .app-panel.active {
+      display: block;
+    }
+
+    /* Sub-bar for Drawings Sheet Selection */
+    .sub-toolbar {
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sub-toolbar .nav-btn {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+    }
+
+    .sub-toolbar .nav-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .sub-toolbar .nav-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* TAB 1: DATA PROJECT Panel */
+    .data-project-wrap {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .dp-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+    }
+
+    .dp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .dp-header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #0f172a;
+    }
+
+    .dp-header p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .dp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .dp-section {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dp-section h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 6px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      font-family: var(--font-th);
+      font-size: 14.5px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--brand);
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .logo-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-preview-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      border: 1px dashed #94a3b8;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .logo-preview-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .tb-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tb-logo-img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    /* TAB 2: LOCATE Site Map Control Bar */
+    .locate-controls-wrap {
+      max-width: 1360px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .locate-panel {
+      background: #fffbeb;
+      border: 1.5px solid #d6c89e;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .locate-panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .locate-panel-sub {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 2px 0 0;
+    }
+
+    .locate-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .loc-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .loc-field input[type="number"],
+    .loc-field input[type="text"],
+    .loc-field select {
+      font-family: var(--font-th);
+      font-size: 14px;
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .loc-btn {
+      font-family: var(--font-th);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .loc-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .loc-btn.primary {
+      background: #14532d;
+      border-color: #14532d;
+      color: #ffffff;
+    }
+
+    .loc-btn.primary:hover {
+      background: #166534;
+    }
+
+    .loc-btn.danger {
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .loc-tool-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 1px solid #d6c89e;
+      border-radius: 8px;
+    }
+
+    .tool-btn {
+      font-family: var(--font-th);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .tool-btn.active {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .loc-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .loc-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .locate-canvas-box {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      border: 1.5px solid #111827;
+      background: #eef2f6;
+      overflow: hidden;
+    }
+
+    #locateCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .locate-status {
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    /* Sheets Container */
+    .sheets-workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* A3 Landscape Sheet Wrapper (420mm x 297mm => aspect ratio 420 / 297) */
+    .sheet {
+      width: 100%;
+      max-width: 1360px;
+      aspect-ratio: 420 / 297;
+      background: var(--sheet-bg);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+      padding: 1.8% 1.6% 1.8% 3.2%; /* Extra left binding margin like A3 permit set */
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sheet.hidden {
+      display: none;
+    }
+
+    /* Double A3 Frame */
+    .sheet-frame {
+      flex: 1;
+      border: 2.5px solid var(--line-dark);
+      padding: 3px;
+      display: flex;
+      min-height: 0;
+    }
+
+    .sheet-inner {
+      flex: 1;
+      border: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: 1fr 228px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Drawing Main Canvas Area */
+    .draw-area {
+      position: relative;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .draw-area svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Right-side Thai Building Permit Title Block */
+    .title-block {
+      border-left: 2px solid var(--line-dark);
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    .tb-cell {
+      border-bottom: 1.2px solid var(--line-dark);
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tb-cell:last-child {
+      border-bottom: none;
+    }
+
+    .tb-header {
+      background: #f1f5f9;
+      text-align: center;
+      padding: 10px 8px;
+    }
+
+    .tb-header .main-t {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--line-dark);
+      line-height: 1.25;
+    }
+
+    .tb-header .sub-t {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .tb-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 2px;
+    }
+
+    .tb-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--line-dark);
+      line-height: 1.3;
+    }
+
+    .tb-sign-line {
+      font-size: 12.5px;
+      color: #1e293b;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .tb-sign-line .dots {
+      flex: 1;
+      border-bottom: 1px dotted #475569;
+      margin-bottom: 3px;
+    }
+
+    .tb-sheet-title {
+      flex: 1;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .tb-sheet-title .tb-val {
+      font-size: 15.5px;
+      color: #0f172a;
+    }
+
+    .tb-sheet-no {
+      text-align: center;
+      padding: 8px 10px;
+      background: #f1f5f9;
+    }
+
+    .tb-sheet-no .no-big {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--line-dark);
+      line-height: 1.1;
+    }
+
+    /* BOQ Table Styling inside Q-01 & Q-02 */
+    .boq-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .boq-head-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--line-dark);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .boq-head-note {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      margin: 2px 0 4px;
+    }
+
+    .boq-table-scroll {
+      flex: 1;
+      overflow: auto;
+    }
+
+    table.boq-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.boq-table th,
+    table.boq-table td {
+      border: 1px solid #334155;
+      padding: 4.5px 7px;
+      vertical-align: middle;
+    }
+
+    table.boq-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    table.boq-table tr.sec-row td {
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0f172a;
+      padding: 5.5px 8px;
+    }
+
+    table.boq-table td.c-center {
+      text-align: center;
+    }
+
+    table.boq-table td.c-num {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding-right: 10px;
+    }
+
+    .compliance-box {
+      border: 1.5px solid #334155;
+      background: #f8fafc;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .compliance-box h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .compliance-box ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    /* 3D Model Sheet Styling */
+    .model3d-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .model3d-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .model3d-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .m3d-btn {
+      font-family: var(--font-th);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .m3d-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .m3d-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .model3d-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 230px;
+      gap: 12px;
+    }
+
+    .model3d-stage {
+      position: relative;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    #model3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #model3dCanvas:active {
+      cursor: grabbing;
+    }
+
+    .model3d-hint {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .model3d-legend {
+      border: 1.5px solid #334155;
+      background: #f8fafc;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      overflow-y: auto;
+    }
+
+    .model3d-legend h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid #334155;
+      flex-shrink: 0;
+    }
+
+    /* Responsive adjustments for narrower preview screens */
+    @media (max-width: 1050px) {
+      .sheet {
+        aspect-ratio: auto;
+        min-height: 680px;
+        padding: 12px;
+      }
+      .sheet-inner {
+        grid-template-columns: 1fr;
+      }
+      .model3d-body {
+        grid-template-columns: 1fr;
+      }
+      .title-block {
+        border-left: none;
+        border-top: 2px solid var(--line-dark);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .tb-cell {
+        border-right: 1px solid var(--line-dark);
+      }
+      .draw-area svg {
+        min-height: 460px;
+      }
+    }
+
+    /* Print / Save as PDF: Exact A3 Landscape 1 Sheet Per Page */
+    @media print {
+      @page {
+        size: A3 landscape;
+        margin: 0;
+      }
+      body {
+        background: #ffffff;
+      }
+      .toolbar,
+      .main-tabs,
+      .sub-toolbar,
+      #panel-data-project,
+      .locate-controls-wrap,
+      .model3d-controls,
+      .model3d-hint {
+        display: none !important;
+      }
+      .app-panel,
+      .app-panel.active {
+        display: block !important;
+      }
+      .sheets-workspace {
+        max-width: none;
+        padding: 0;
+        gap: 0;
+      }
+      .sheet,
+      .sheet.hidden {
+        display: flex !important;
+        width: 420mm;
+        height: 297mm;
+        max-width: none;
+        aspect-ratio: auto;
+        box-shadow: none;
+        padding: 8mm 8mm 8mm 16mm;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .sheet-inner {
+        grid-template-columns: 1fr 68mm;
+      }
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <!-- Top Navigation & Export Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <div class="toolbar-title">ระบบสร้างแบบก่อสร้าง &amp; ผังบริเวณ (ขนาด A3 แนวนอน — ภาษาไทยครบชุด 8 แผ่น)</div>
+      <div class="toolbar-sub">บ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย 6.00 × 6.00 ม. (36.00 ตร.ม. | ช่วงเสา 3.00 ม. ≤ 3.50 ม.)</div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="action-btn btn-png" id="btnExportPng" title="ส่งออกแผ่นแบบที่กำลังแสดงเป็นไฟล์ภาพ PNG">
+        🖼️ Export PNG
+      </button>
+      <button class="action-btn btn-pdf" id="btnPrintPdf" title="พิมพ์หรือบันทึกเป็น PDF ขนาด A3 แนวนอน">
+        🖨️ พิมพ์ / บันทึก PDF (A3)
+      </button>
+      <button class="action-btn btn-dxf" id="btnDownloadDxf" title="ดาวน์โหลดไฟล์ CAD นามสกุล DXF ภาษาไทย">
+        📐 Export DXF (AutoCAD)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Mode Tabs -->
+  <nav class="main-tabs" aria-label="เลือกแท็บการทำงานหลัก">
+    <button class="tab-btn" data-tab="panel-data-project">① DATA PROJECT (ข้อมูลโครงการ / Title Block)</button>
+    <button class="tab-btn" data-tab="panel-locate">② LOCATE (ผังบริเวณ / แผนที่สังเขป)</button>
+    <button class="tab-btn active" data-tab="panel-drawings">③ แบบก่อสร้าง (A-01 – 3D-01)</button>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 1: DATA PROJECT (ข้อมูลโครงการ โลโก้ และผู้ลงนามใน Title Block)        -->
+  <!-- ======================================================================= -->
+  <section class="app-panel" id="panel-data-project">
+    <div class="data-project-wrap">
+      <div class="dp-card">
+        <div class="dp-header">
+          <div>
+            <h1>① DATA PROJECT — ข้อมูลโครงการและตารางรายการแบบ (Title Block)</h1>
+            <p>ข้อมูลที่กรอกในหน้านี้จะเชื่อมโยงและอัปเดตลงในกรอบแบบ (Title Block) ของทุกแผ่น (L-01, A-01 ถึง 3D-01) และไฟล์ส่งออก DXF/PNG/PDF โดยอัตโนมัติ</p>
+          </div>
+          <button class="action-btn btn-pdf" id="btnApplyProjectData">✓ อัปเดตกรอบแบบทุกแผ่น</button>
+        </div>
+
+        <div class="dp-grid">
+          <!-- Column 1: Agency & Project Info -->
+          <div class="dp-section">
+            <h2>ข้อมูลหน่วยงานและโครงการ</h2>
+            <div class="field-group">
+              <label>โลโก้หน่วยงาน (แสดงบนหัว Title Block)</label>
+              <div class="logo-upload-row">
+                <div class="logo-preview-box" id="dpLogoPreview">ยังไม่มีโลโก้</div>
+                <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                  <input type="file" id="dpLogoInput" accept="image/*">
+                  <button type="button" class="loc-btn danger" id="dpLogoClear" style="align-self:flex-start;">ล้างโลโก้</button>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="dpDept">หน่วยงาน / กองช่าง</label>
+              <input type="text" id="dpDept" value="กองช่าง / โครงการสร้างบ้านจิตอาสา">
+            </div>
+            <div class="field-group">
+              <label for="dpHeaderSub">หัวข้อชุดแบบ</label>
+              <input type="text" id="dpHeaderSub" value="แบบยื่นขออนุญาตก่อสร้าง (พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)">
+            </div>
+            <div class="field-group">
+              <label for="dpProjectName">ชื่อโครงการ / ชื่องาน</label>
+              <textarea id="dpProjectName" rows="2">บ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย ชั้นเดียว 6.00 × 6.00 ม. (พื้นที่ใช้สอย 36.00 ตร.ม.)</textarea>
+            </div>
+            <div class="field-group">
+              <label for="dpLocation">ที่ตั้งสถานที่ก่อสร้าง</label>
+              <textarea id="dpLocation" rows="2">หมู่ที่ ...... บ้าน .................... ต. .................... อ. .................... จ. ....................</textarea>
+            </div>
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="dpOwner">เจ้าของโครงการ / ผู้ขออนุญาต</label>
+                <input type="text" id="dpOwner" value="โครงการสร้างบ้านจิตอาสา">
+              </div>
+              <div class="field-group">
+                <label for="dpRev">วันที่ / ฉบับปรับปรุง (Rev.)</label>
+                <input type="text" id="dpRev" value="Rev. 03 | หน่วย: เมตร (ม.)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Signatories (Designer & Engineer) -->
+          <div class="dp-section">
+            <h2>ผู้เขียนแบบและวิศวกรโครงสร้าง</h2>
+            <div class="field-group">
+              <label for="dpDrafterName">เขียนแบบ / สำรวจ / สถาปนิก (ชื่อ-สกุล)</label>
+              <input type="text" id="dpDrafterName" placeholder="เช่น นายสมชาย ใจดี">
+            </div>
+            <div class="field-group">
+              <label for="dpDrafterPos">ตำแหน่ง / เลขที่ใบอนุญาต (เขียนแบบ)</label>
+              <input type="text" id="dpDrafterPos" placeholder="เช่น นายช่างโยธาชำนาญงาน / ภ-สถ. ...">
+            </div>
+            <div class="field-group">
+              <label for="dpEngName">วิศวกรโครงสร้าง (ชื่อ-สกุล)</label>
+              <input type="text" id="dpEngName" placeholder="เช่น นายวิศวะ มั่นคง">
+            </div>
+            <div class="field-group">
+              <label for="dpEngPos">ตำแหน่ง / เลขที่ใบอนุญาต (วิศวกร)</label>
+              <input type="text" id="dpEngPos" placeholder="เช่น วิศวกรโยธาปฏิบัติการ / ภย. ...">
+            </div>
+          </div>
+
+          <!-- Column 3: Signatories (Review & Approval) -->
+          <div class="dp-section">
+            <h2>ผู้ตรวจสอบ เห็นชอบ และอนุมัติ</h2>
+            <div class="field-group">
+              <label for="dpCheckerName">ตรวจสอบ (ชื่อ-สกุล)</label>
+              <input type="text" id="dpCheckerName" placeholder="ระบุชื่อผู้ตรวจสอบ (ถ้ามี)">
+            </div>
+            <div class="field-group">
+              <label for="dpCheckerPos">ตำแหน่ง (ผู้ตรวจสอบ)</label>
+              <input type="text" id="dpCheckerPos" placeholder="เช่น หัวหน้าฝ่ายแบบแผนและก่อสร้าง">
+            </div>
+            <div class="field-group">
+              <label for="dpEndorseName">เห็นชอบ (ชื่อ-สกุล)</label>
+              <input type="text" id="dpEndorseName" placeholder="ระบุชื่อผู้เห็นชอบ (ถ้ามี)">
+            </div>
+            <div class="field-group">
+              <label for="dpEndorsePos">ตำแหน่ง (ผู้เห็นชอบ)</label>
+              <input type="text" id="dpEndorsePos" placeholder="เช่น ผู้อำนวยการกองช่าง / ปลัด อปท.">
+            </div>
+            <div class="field-group">
+              <label for="dpApproveName">อนุมัติ / เจ้าพนักงานท้องถิ่น (ชื่อ-สกุล)</label>
+              <input type="text" id="dpApproveName" placeholder="ระบุชื่อผู้อนุมัติ (ถ้ามี)">
+            </div>
+            <div class="field-group">
+              <label for="dpApprovePos">ตำแหน่ง (ผู้อนุมัติ)</label>
+              <input type="text" id="dpApprovePos" placeholder="เช่น นายก อบต. / นายกเทศมนตรี">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 2: LOCATE (ผังบริเวณ / แผนที่สังเขปสถานที่ก่อสร้างด้วยพิกัด)           -->
+  <!-- ======================================================================= -->
+  <section class="app-panel" id="panel-locate">
+    <div class="locate-controls-wrap">
+      <div class="locate-panel">
+        <div>
+          <h2 class="locate-panel-title">🗺️ แผนที่สังเขปบริเวณก่อสร้าง (แผ่น L-01) — กำหนดพิกัดและวาดเส้นทาง/หมุด/ข้อความได้เอง</h2>
+          <p class="locate-panel-sub">ระบุพิกัดศูนย์กลาง (ละติจูด, ลองจิจูด) และรัศมีบริเวณก่อสร้าง เลือกภาพถ่ายดาวเทียมหรือแผนที่ถนน แล้วใช้เครื่องมือวาดเส้นทาง หมุด หรือข้อความทับบนแผนที่ได้ทันที</p>
+        </div>
+
+        <!-- Coordinate & Scale Row -->
+        <div class="locate-row">
+          <label class="loc-field">ละติจูด (Lat):
+            <input type="number" id="locLat" step="0.0001" value="14.7325" style="width:118px;">
+          </label>
+          <label class="loc-field">ลองจิจูด (Lng):
+            <input type="number" id="locLng" step="0.0001" value="102.1640" style="width:118px;">
+          </label>
+          <label class="loc-field">รัศมี (ม.):
+            <input type="number" id="locRadius" step="10" min="10" max="2000" value="120" style="width:82px;">
+          </label>
+          <label class="loc-field">ป้ายชื่อบริเวณ:
+            <input type="text" id="locSiteLabel" value="บริเวณสถานที่ก่อสร้าง (โดยสังเขป)" style="width:230px;">
+          </label>
+          <button type="button" class="loc-btn primary" id="btnLocUpdate">↻ อัปเดตแผนที่ตามพิกัด</button>
+          <button type="button" class="loc-btn" id="btnLocResetCenter">⌖ รีเซ็ตจุดตั้ง</button>
+        </div>
+
+        <!-- Basemap, Scale, Opacity & Layers Row -->
+        <div class="locate-row">
+          <label class="loc-field">มาตราส่วน:
+            <select id="locScale">
+              <option value="1:1000">1 : 1,000</option>
+              <option value="1:2500">1 : 2,500</option>
+              <option value="1:5000" selected>1 : 5,000 (พอดีกระดาษ)</option>
+              <option value="1:10000">1 : 10,000</option>
+            </select>
+          </label>
+          <label class="loc-field">ภาพพื้นหลังแผนที่:
+            <select id="locBasemap">
+              <option value="esri" selected>Esri ภาพถ่ายดาวเทียม</option>
+              <option value="osm">OpenStreetMap แผนที่ถนน</option>
+              <option value="vector">แผนที่สังเขปเวกเตอร์ (โหมดออฟไลน์)</option>
+            </select>
+          </label>
+          <label class="loc-field">ความเข้มภาพ:
+            <input type="range" id="locOpacity" min="15" max="100" value="100" style="width:110px;">
+            <span id="locOpacityVal">100%</span>
+          </label>
+          <div class="loc-checks">
+            <label><input type="checkbox" id="chkLocCircle" checked> บริเวณก่อสร้าง (วงประ)</label>
+            <label><input type="checkbox" id="chkLocCompass" checked> เข็มทิศ (N)</label>
+            <label><input type="checkbox" id="chkLocGrid" checked> เส้นกริดพิกัด</label>
+            <label><input type="checkbox" id="chkLocLabel" checked> ป้ายชื่อบริเวณ</label>
+          </div>
+        </div>
+
+        <!-- Drawing Tools Row -->
+        <div class="loc-tool-bar" aria-label="เครื่องมือวาดบนแผนที่สังเขป">
+          <button type="button" class="tool-btn active" data-tool="select">👆 เลือก/ย้าย</button>
+          <button type="button" class="tool-btn" data-tool="line">➖ เส้น</button>
+          <button type="button" class="tool-btn" data-tool="polygon">⬠ หลายเหลี่ยม</button>
+          <button type="button" class="tool-btn" data-tool="rect">▭ สี่เหลี่ยม</button>
+          <button type="button" class="tool-btn" data-tool="circle">◯ วงกลม</button>
+          <button type="button" class="tool-btn" data-tool="text">● ข้อความ</button>
+          <button type="button" class="tool-btn" data-tool="pin">📍 หมุด/สัญลักษณ์</button>
+          <label class="loc-field" style="margin-left:6px;">สี:
+            <input type="color" id="locDrawColor" value="#ef4444" style="width:32px;height:28px;padding:1px;border:1px solid #cbd5e1;border-radius:4px;">
+          </label>
+          <input type="text" id="locTextInput" placeholder="พิมพ์ข้อความ/ชื่อหมุดที่นี่..." value="จุดตั้งอาคาร 6×6 ม." style="font-family:var(--font-th);font-size:13.5px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;width:165px;">
+          <button type="button" class="loc-btn" id="btnLocUndo">↶ ย้อนกลับ</button>
+          <button type="button" class="loc-btn danger" id="btnLocClearDraw">ล้างที่วาดทั้งหมด</button>
+        </div>
+
+        <div class="locate-status" id="locateStatus">พร้อมใช้งาน — คลิกหรือลากบนแผนที่ด้านล่างเพื่อวาดวัตถุตามเครื่องมือที่เลือก (ข้อมูล Title Block ด้านขวาดึงอัตโนมัติจากแท็บ ① DATA PROJECT)</div>
+      </div>
+    </div>
+
+    <!-- Sheet L-01: Site Map / Location Plan inside A3 Permit Frame -->
+    <div class="sheets-workspace" style="padding-top:16px;">
+      <section class="sheet" id="sheet-l01" data-sheet="L-01">
+        <div class="sheet-frame">
+          <div class="sheet-inner">
+            <div class="draw-area" style="padding:10px;">
+              <div class="locate-canvas-box">
+                <canvas id="locateCanvas" aria-label="แผนที่สังเขปบริเวณก่อสร้าง"></canvas>
+              </div>
+            </div>
+            <aside class="title-block" data-tb-no="L-01" data-tb-title="ผังบริเวณ และแผนที่สังเขปสถานที่ก่อสร้าง" data-tb-scale="1 : 5,000"></aside>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 3: CONSTRUCTION DRAWINGS (A-01 ถึง 3D-01)                            -->
+  <!-- ======================================================================= -->
+  <section class="app-panel active" id="panel-drawings">
+    <div class="sub-toolbar">
+      <nav class="sheet-nav" aria-label="เลือกแผ่นแบบก่อสร้าง">
+        <button class="nav-btn active" data-target="all">แสดงทุกแผ่น (7)</button>
+        <button class="nav-btn" data-target="sheet-a01">A-01 แปลนพื้น</button>
+        <button class="nav-btn" data-target="sheet-a02">A-02 รูปด้าน/รูปตัด</button>
+        <button class="nav-btn" data-target="sheet-s01">S-01 โครงสร้าง คสล.</button>
+        <button class="nav-btn" data-target="sheet-s02">S-02 โครงหลังคาเหล็ก</button>
+        <button class="nav-btn" data-target="sheet-q01">Q-01 วัสดุ (STR/ARC)</button>
+        <button class="nav-btn" data-target="sheet-q02">Q-02 วัสดุ (ระบบ/สรุป)</button>
+        <button class="nav-btn" data-target="sheet-3d01">3D-01 โมเดล 3 มิติ</button>
+      </nav>
+    </div>
+
+    <main class="sheets-workspace" id="sheetsWorkspace">
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 1: A-01 ARCHITECTURAL FLOOR PLAN                                -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-a01" data-sheet="A-01">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แปลนพื้นงานสถาปัตยกรรม มาตราส่วน 1:50">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+                </marker>
+              </defs>
+
+              <!-- Plan Origin: ox=140, oy=130, 1m = 68px (6m = 408px) -->
+              <!-- Grid Lines & Bubbles -->
+              <!-- Vertical Grids A(140), B(344), C(548) -->
+              <g stroke="#64748b" stroke-width="1.2" stroke-dasharray="10,4,2,4">
+                <line x1="140" y1="70" x2="140" y2="610"/>
+                <line x1="344" y1="70" x2="344" y2="610"/>
+                <line x1="548" y1="70" x2="548" y2="610"/>
+                <!-- Horizontal Grids 1(130=Rear), 2(334=Mid), 3(538=Front) -->
+                <line x1="75" y1="130" x2="615" y2="130"/>
+                <line x1="75" y1="334" x2="615" y2="334"/>
+                <line x1="75" y1="538" x2="615" y2="538"/>
+              </g>
+
+              <!-- Grid Bubbles -->
+              <g font-family="Sarabun, sans-serif" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <!-- Top A B C -->
+                <circle cx="140" cy="48" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="140" y="48">A</text>
+                <circle cx="344" cy="48" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="344" y="48">B</text>
+                <circle cx="548" cy="48" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="548" y="48">C</text>
+                <!-- Bottom A B C -->
+                <circle cx="140" cy="632" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="140" y="632">A</text>
+                <circle cx="344" cy="632" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="344" y="632">B</text>
+                <circle cx="548" cy="632" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="548" y="632">C</text>
+                <!-- Left 1 2 3 -->
+                <circle cx="53" cy="130" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="53" y="130">1</text>
+                <circle cx="53" cy="334" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="53" y="334">2</text>
+                <circle cx="53" cy="538" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="53" y="538">3</text>
+                <!-- Right 1 2 3 -->
+                <circle cx="637" cy="130" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="637" y="130">1</text>
+                <circle cx="637" cy="334" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="637" y="334">2</text>
+                <circle cx="637" cy="538" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="637" y="538">3</text>
+              </g>
+
+              <!-- Roof Eaves Overhang 0.80m (54.4px) -->
+              <rect x="85.6" y="75.6" width="516.8" height="516.8" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="8,5"/>
+              <text x="598" y="96" font-size="14" font-weight="600" fill="#475569" text-anchor="end">แนวชายคายื่นรอบด้าน 0.80 ม.</text>
+
+              <!-- Zone Fills -->
+              <!-- Terrace (A-B, 2-3): x=140..344, y=334..538 -->
+              <rect x="140" y="334" width="204" height="204" fill="#f8fafc"/>
+              <!-- Living Hall (B-C, 2-3): x=344..548, y=334..538 -->
+              <rect x="344" y="334" width="204" height="204" fill="#ffffff"/>
+              <!-- Master Bedroom (B-C, 1-2): x=344..548, y=130..334 -->
+              <rect x="344" y="130" width="204" height="204" fill="#ffffff"/>
+              <!-- Utility (A-B, 1-2): x=140..344, y=130..334 -->
+              <rect x="140" y="130" width="204" height="204" fill="#f1f5f9"/>
+              <!-- Bathroom (top-left 1.80m x 2.00m => 122.4px x 136px) -->
+              <rect x="140" y="130" width="122.4" height="136" fill="#e0f2fe"/>
+
+              <!-- Solid Brick Walls (stroke 6px) -->
+              <g stroke="#111827" stroke-width="6" stroke-linecap="square">
+                <line x1="344" y1="538" x2="548" y2="538"/> <!-- Front Living -->
+                <line x1="548" y1="130" x2="548" y2="538"/> <!-- Right Exterior -->
+                <line x1="140" y1="130" x2="548" y2="130"/> <!-- Rear Exterior -->
+                <line x1="140" y1="130" x2="140" y2="266"/> <!-- Bath Left -->
+                <line x1="344" y1="130" x2="344" y2="538"/> <!-- Grid B Wall -->
+                <line x1="344" y1="334" x2="548" y2="334"/> <!-- Bedroom/Living Wall -->
+                <line x1="140" y1="266" x2="262.4" y2="266"/> <!-- Bath Bottom -->
+                <line x1="262.4" y1="130" x2="262.4" y2="266"/> <!-- Bath Right -->
+              </g>
+
+              <!-- Low Parapet Wall (H=0.90m) for Terrace & Utility -->
+              <g stroke="#334155" stroke-width="3">
+                <line x1="140" y1="538" x2="344" y2="538"/>
+                <line x1="140" y1="266" x2="140" y2="538"/>
+              </g>
+              <line x1="140" y1="334" x2="344" y2="334" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+              <!-- 9 RC Columns (0.15x0.15m => 12x12px) -->
+              <g fill="#0f172a">
+                <rect x="134" y="124" width="12" height="12"/><rect x="338" y="124" width="12" height="12"/><rect x="542" y="124" width="12" height="12"/>
+                <rect x="134" y="328" width="12" height="12"/><rect x="338" y="328" width="12" height="12"/><rect x="542" y="328" width="12" height="12"/>
+                <rect x="134" y="532" width="12" height="12"/><rect x="338" y="532" width="12" height="12"/><rect x="542" y="532" width="12" height="12"/>
+              </g>
+
+              <!-- Doors D1 (0.80m=54.4px) & D2 (0.70m=47.6px) -->
+              <!-- Front Door D1 at Living Hall (x=376..430.4, y=538) -->
+              <line x1="376" y1="538" x2="430.4" y2="538" stroke="#ffffff" stroke-width="8"/>
+              <line x1="376" y1="538" x2="376" y2="483.6" stroke="#1d4ed8" stroke-width="2.5"/>
+              <path d="M 376 483.6 A 54.4 54.4 0 0 1 430.4 538" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="404" y="518" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">D1</text>
+
+              <!-- Bedroom Door D1 (x=364..418.4, y=334) -->
+              <line x1="364" y1="334" x2="418.4" y2="334" stroke="#ffffff" stroke-width="8"/>
+              <line x1="364" y1="334" x2="364" y2="279.6" stroke="#1d4ed8" stroke-width="2.5"/>
+              <path d="M 364 279.6 A 54.4 54.4 0 0 1 418.4 334" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="392" y="314" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">D1</text>
+
+              <!-- Bathroom Door D2 (x=200..247.6, y=266) -->
+              <line x1="200" y1="266" x2="247.6" y2="266" stroke="#ffffff" stroke-width="8"/>
+              <line x1="200" y1="266" x2="200" y2="218.4" stroke="#1d4ed8" stroke-width="2.5"/>
+              <path d="M 200 218.4 A 47.6 47.6 0 0 1 247.6 266" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="225" y="250" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">D2</text>
+
+              <!-- Windows W1 (1.00m = 68px) -->
+              <!-- Front Living W1 -->
+              <rect x="455" y="534" width="68" height="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+              <line x1="455" y1="538" x2="523" y2="538" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="489" y="560" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">W1</text>
+              <!-- Right Bedroom W1 -->
+              <rect x="544" y="198" width="8" height="68" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+              <line x1="548" y1="198" x2="548" y2="266" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="568" y="236" font-size="14" font-weight="700" fill="#0f766e" text-anchor="start">W1</text>
+              <!-- Rear Bedroom W1 -->
+              <rect x="412" y="126" width="68" height="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+              <line x1="412" y1="130" x2="480" y2="130" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="446" y="116" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">W1</text>
+
+              <!-- Section A-A Cut Line -->
+              <line x1="78" y1="205" x2="612" y2="205" stroke="#dc2626" stroke-width="2" stroke-dasharray="14,5,3,5"/>
+              <circle cx="78" cy="205" r="14" fill="#dc2626"/><text x="78" y="205" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+              <circle cx="612" cy="205" r="14" fill="#dc2626"/><text x="612" y="205" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+
+              <!-- Room Labels (Large & Crisp Thai) -->
+              <g font-family="Sarabun, sans-serif" text-anchor="middle" fill="#0f172a">
+                <text x="242" y="420" font-size="18" font-weight="700">ระเบียงหน้าบ้าน</text>
+                <text x="242" y="443" font-size="15" font-weight="600">9.00 ตร.ม. | ระดับ +0.25</text>
+
+                <text x="446" y="420" font-size="18" font-weight="700">โถงอเนกประสงค์</text>
+                <text x="446" y="443" font-size="15" font-weight="600">9.00 ตร.ม. | ระดับ +0.30</text>
+
+                <text x="446" y="220" font-size="18" font-weight="700">ห้องนอนหลัก</text>
+                <text x="446" y="243" font-size="15" font-weight="600">9.00 ตร.ม. | ระดับ +0.30</text>
+
+                <text x="201" y="176" font-size="17" font-weight="700">ห้องน้ำ</text>
+                <text x="201" y="198" font-size="14" font-weight="600">3.60 ตร.ม.</text>
+                <text x="201" y="216" font-size="14" font-weight="600">ระดับ +0.25</text>
+
+                <text x="250" y="294" font-size="16" font-weight="700">ลานซักล้าง / เตรียมอาหาร</text>
+                <text x="250" y="314" font-size="14" font-weight="600">5.40 ตร.ม. | ระดับ +0.25</text>
+              </g>
+
+              <!-- Dimension Lines -->
+              <g stroke="#111827" stroke-width="1.4" font-family="Sarabun, sans-serif" font-size="16" font-weight="700" fill="#111827">
+                <!-- Bottom Dimensions -->
+                <line x1="140" y1="576" x2="548" y2="576"/>
+                <line x1="140" y1="569" x2="140" y2="583"/><line x1="344" y1="569" x2="344" y2="583"/><line x1="548" y1="569" x2="548" y2="583"/>
+                <text x="242" y="570" text-anchor="middle" stroke="none">3.00 ม.</text>
+                <text x="446" y="570" text-anchor="middle" stroke="none">3.00 ม.</text>
+
+                <line x1="140" y1="604" x2="548" y2="604"/>
+                <line x1="140" y1="597" x2="140" y2="611"/><line x1="548" y1="597" x2="548" y2="611"/>
+                <text x="344" y="598" text-anchor="middle" stroke="none">กว้างรวม 6.00 ม.</text>
+
+                <!-- Left Dimensions -->
+                <line x1="104" y1="130" x2="104" y2="538"/>
+                <line x1="97" y1="130" x2="111" y2="130"/><line x1="97" y1="334" x2="111" y2="334"/><line x1="97" y1="538" x2="111" y2="538"/>
+                <text x="95" y="232" text-anchor="middle" stroke="none" transform="rotate(-90 95 232)">3.00 ม.</text>
+                <text x="95" y="436" text-anchor="middle" stroke="none" transform="rotate(-90 95 436)">3.00 ม.</text>
+              </g>
+
+              <!-- Plan Main Title -->
+              <text x="344" y="695" font-size="24" font-weight="700" text-anchor="middle" fill="#0f172a">แปลนพื้นงานสถาปัตยกรรม</text>
+              <text x="344" y="724" font-size="17" font-weight="600" text-anchor="middle" fill="#334155">มาตราส่วน 1 : 50   (พื้นที่ใช้สอยรวม 36.00 ตร.ม. | ช่วงเสา 3.00 ม.)</text>
+
+              <!-- Right Side Panel: Door & Window Schedule + Architectural Notes -->
+              <g transform="translate(675, 45)">
+                <text x="0" y="18" font-size="19" font-weight="700" fill="#0f172a">ตารางประตู และหน้าต่าง</text>
+                <!-- Header -->
+                <rect x="0" y="30" width="290" height="32" fill="#e2e8f0" stroke="#111827" stroke-width="1.4"/>
+                <line x1="48" y1="30" x2="48" y2="182" stroke="#111827" stroke-width="1.2"/>
+                <line x1="185" y1="30" x2="185" y2="182" stroke="#111827" stroke-width="1.2"/>
+                <line x1="250" y1="30" x2="250" y2="182" stroke="#111827" stroke-width="1.2"/>
+                <g font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">
+                  <text x="24" y="51">รหัส</text>
+                  <text x="116" y="51">ลักษณะ / วัสดุ</text>
+                  <text x="217" y="51">ขนาด (ม.)</text>
+                  <text x="270" y="51">จำนวน</text>
+                </g>
+                <!-- Rows -->
+                <g font-size="13.5" fill="#1e293b">
+                  <rect x="0" y="62" width="290" height="30" fill="none" stroke="#111827" stroke-width="1"/>
+                  <text x="24" y="82" text-anchor="middle" font-weight="700">D1</text>
+                  <text x="55" y="82">ประตู UPVC + วงกบ</text>
+                  <text x="217" y="82" text-anchor="middle">0.80×2.00</text>
+                  <text x="270" y="82" text-anchor="middle" font-weight="700">2</text>
+
+                  <rect x="0" y="92" width="290" height="30" fill="none" stroke="#111827" stroke-width="1"/>
+                  <text x="24" y="112" text-anchor="middle" font-weight="700">D2</text>
+                  <text x="55" y="112">ประตูห้องน้ำ PVC</text>
+                  <text x="217" y="112" text-anchor="middle">0.70×1.80</text>
+                  <text x="270" y="112" text-anchor="middle" font-weight="700">1</text>
+
+                  <rect x="0" y="122" width="290" height="30" fill="none" stroke="#111827" stroke-width="1"/>
+                  <text x="24" y="142" text-anchor="middle" font-weight="700">W1</text>
+                  <text x="55" y="142">บานเลื่อนอลูมิเนียม</text>
+                  <text x="217" y="142" text-anchor="middle">1.00×1.10</text>
+                  <text x="270" y="142" text-anchor="middle" font-weight="700">3</text>
+
+                  <rect x="0" y="152" width="290" height="30" fill="none" stroke="#111827" stroke-width="1"/>
+                  <text x="24" y="172" text-anchor="middle" font-weight="700">V1</text>
+                  <text x="55" y="172">บล็อกช่องลมห้องน้ำ</text>
+                  <text x="217" y="172" text-anchor="middle">0.20×0.20</text>
+                  <text x="270" y="172" text-anchor="middle" font-weight="700">4</text>
+                </g>
+
+                <!-- Architectural Notes -->
+                <text x="0" y="226" font-size="18" font-weight="700" fill="#0f172a">รายการประกอบแบบสถาปัตยกรรม:</text>
+                <g font-size="14.5" fill="#1e293b">
+                  <text x="0" y="254">1. ระยะทั้งหมดเป็นหน่วยเมตร (ม.)</text>
+                  <text x="0" y="280">2. ช่วงเสาทุกด้าน 3.00 ม. (ไม่เกิน 3.50 ม.)</text>
+                  <text x="0" y="306">3. ผนัง: ก่ออิฐบล็อก 7×19×39 ซม.</text>
+                  <text x="16" y="328">ฉาบปูนเรียบ 2 ด้าน ทาสีน้ำอะคริลิก</text>
+                  <text x="0" y="354">4. พื้นภายใน: ปูกระเบื้อง 40×40 ซม.</text>
+                  <text x="16" y="376">(ห้องน้ำใช้กระเบื้องผิวหยาบกันลื่น)</text>
+                  <text x="0" y="402">5. ระเบียง/ซักล้าง: พื้นปูนขัดหยาบกันลื่น</text>
+                  <text x="16" y="424">ก่อผนังกันตกสูง 0.90 ม.</text>
+                  <text x="0" y="450">6. หลังคา: เมทัลชีท 0.35 มม. + ฉนวน PE</text>
+                  <text x="16" y="472">ทรงเพิงแหงนลาดจากหน้าไปหลัง</text>
+                  <text x="0" y="498">7. ยกพื้นสูง +0.30 ม. จากดินเดิม (±0.00)</text>
+                </g>
+
+                <!-- North Arrow -->
+                <g transform="translate(235, 595)">
+                  <circle cx="0" cy="0" r="26" fill="none" stroke="#111827" stroke-width="1.8"/>
+                  <line x1="0" y1="22" x2="0" y2="-22" stroke="#111827" stroke-width="2.5" marker-end="url(#arrow)"/>
+                  <text x="0" y="-34" font-size="18" font-weight="700" text-anchor="middle">เหนือ (N)</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <aside class="title-block" data-tb-no="A-01" data-tb-title="แปลนพื้นงานสถาปัตยกรรม และตารางประตู-หน้าต่าง" data-tb-scale="1 : 50"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 2: A-02 ARCHITECTURAL ELEVATIONS & SECTION A-A                  -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-a02" data-sheet="A-02">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="รูปด้านหน้า รูปด้านขวา และรูปตัด A-A">
+              <!-- Scale: 1m = 46px -->
+              <!-- 1. FRONT ELEVATION (Top-Left: x=95..371, NGL y=290) -->
+              <g>
+                <line x1="40" y1="290" x2="430" y2="290" stroke="#111827" stroke-width="3"/>
+                <!-- Plinth 0.30m (13.8px) -->
+                <rect x="95" y="276.2" width="276" height="13.8" fill="#cbd5e1" stroke="#111827" stroke-width="1.5"/>
+                <!-- Left Terrace Parapet 0.90m (41.4px) -->
+                <rect x="95" y="234.8" width="138" height="41.4" fill="#f1f5f9" stroke="#111827" stroke-width="1.8"/>
+                <!-- Right Living Wall 3.00m (138px) -->
+                <rect x="233" y="138.2" width="138" height="138" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+                <!-- Columns A, B, C -->
+                <rect x="91" y="138.2" width="8" height="138" fill="#e2e8f0" stroke="#111827" stroke-width="1.2"/>
+                <rect x="229" y="138.2" width="8" height="138" fill="#e2e8f0" stroke="#111827" stroke-width="1.2"/>
+                <rect x="367" y="138.2" width="8" height="138" fill="#e2e8f0" stroke="#111827" stroke-width="1.2"/>
+                <!-- Door D1 (0.80x2.00m => 36.8x92px) -->
+                <rect x="256" y="184.2" width="36.8" height="92" fill="#dbeafe" stroke="#111827" stroke-width="1.6"/>
+                <text x="274" y="235" font-size="14" font-weight="700" text-anchor="middle">D1</text>
+                <!-- Window W1 (1.00x1.10m => 46x50.6px) -->
+                <rect x="307" y="184.2" width="46" height="50.6" fill="#e0f2fe" stroke="#111827" stroke-width="1.6"/>
+                <line x1="330" y1="184.2" x2="330" y2="234.8" stroke="#111827" stroke-width="1.2"/>
+                <text x="330" y="214" font-size="14" font-weight="700" text-anchor="middle">W1</text>
+                <!-- Roof Fascia (0.80m overhang = 36.8px) -->
+                <rect x="58.2" y="126" width="349.6" height="12.2" fill="#94a3b8" stroke="#111827" stroke-width="1.8"/>
+
+                <!-- Level Callouts -->
+                <g font-size="14" font-weight="600" fill="#334155">
+                  <line x1="378" y1="290" x2="425" y2="290" stroke="#64748b" stroke-dasharray="3,2"/>
+                  <text x="428" y="294">ดินเดิม ±0.00</text>
+                  <line x1="378" y1="276.2" x2="425" y2="276.2" stroke="#64748b" stroke-dasharray="3,2"/>
+                  <text x="428" y="274">พื้น +0.30</text>
+                  <line x1="408" y1="138.2" x2="425" y2="138.2" stroke="#64748b" stroke-dasharray="3,2"/>
+                  <text x="428" y="142">หัวเสาหน้า +3.30</text>
+                </g>
+
+                <text x="233" y="330" font-size="20" font-weight="700" text-anchor="middle" fill="#0f172a">รูปด้านหน้า (มาตราส่วน 1 : 75)</text>
+              </g>
+
+              <!-- 2. RIGHT SIDE ELEVATION (Top-Right: x=575..851, NGL y=290) -->
+              <g>
+                <line x1="525" y1="290" x2="915" y2="290" stroke="#111827" stroke-width="3"/>
+                <rect x="575" y="276.2" width="276" height="13.8" fill="#cbd5e1" stroke="#111827" stroke-width="1.5"/>
+                <!-- Sloped Wall: Front(Left) +3.30 (y=138.2), Rear(Right) +2.90 (y=156.6) -->
+                <polygon points="575,276.2 851,276.2 851,156.6 575,138.2" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+                <!-- Sloped Roof (0.80m overhang both sides) -->
+                <polygon points="538.2,135.7 887.8,159.1 887.8,149.1 538.2,125.7" fill="#94a3b8" stroke="#111827" stroke-width="1.8"/>
+                <!-- Bedroom Window W1 -->
+                <rect x="755" y="184.2" width="46" height="50.6" fill="#e0f2fe" stroke="#111827" stroke-width="1.6"/>
+                <line x1="778" y1="184.2" x2="778" y2="234.8" stroke="#111827" stroke-width="1.2"/>
+                <text x="778" y="214" font-size="14" font-weight="700" text-anchor="middle">W1</text>
+
+                <text x="713" y="110" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">หลังคาเมทัลชีท 0.35 มม. + ฉนวน PE 5 มม. (ลาดหน้า→หลัง)</text>
+                <text x="860" y="168" font-size="14" font-weight="600" fill="#334155">หลัง +2.90</text>
+                <text x="713" y="330" font-size="20" font-weight="700" text-anchor="middle" fill="#0f172a">รูปด้านขวา (มาตราส่วน 1 : 75)</text>
+              </g>
+
+              <!-- 3. SECTION A-A (Bottom Center: x=310..586, NGL y=600) -->
+              <g>
+                <!-- Soil Fill -->
+                <rect x="240" y="600" width="420" height="56" fill="#f1ece1"/>
+                <line x1="230" y1="600" x2="670" y2="600" stroke="#111827" stroke-width="2.5"/>
+
+                <!-- 3 Spread Footings F1 (0.80x0.25m at depth -0.80m => y=625..637) & Columns C1 -->
+                <g fill="#94a3b8" stroke="#111827" stroke-width="1.6">
+                  <rect x="291.6" y="625" width="36.8" height="12"/>
+                  <rect x="429.6" y="625" width="36.8" height="12"/>
+                  <rect x="567.6" y="625" width="36.8" height="12"/>
+                </g>
+                <!-- Columns from footing up to roof beam (+3.00m => y=462) -->
+                <g fill="#cbd5e1" stroke="#111827" stroke-width="1.5">
+                  <rect x="306" y="462" width="8" height="163"/>
+                  <rect x="444" y="462" width="8" height="163"/>
+                  <rect x="582" y="462" width="8" height="163"/>
+                </g>
+                <!-- Ground Beam B1 & Slab S1 -->
+                <rect x="310" y="586.2" width="276" height="13.8" fill="#cbd5e1" stroke="#111827" stroke-width="1.6"/>
+                <rect x="310" y="586.2" width="276" height="5.5" fill="#e2e8f0" stroke="#111827" stroke-width="1"/>
+
+                <!-- Interior Cut Rooms -->
+                <rect x="314" y="462" width="130" height="124.2" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+                <rect x="452" y="462" width="130" height="124.2" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+
+                <!-- Roof Framing Steel 4"x2" & Purlins 2"x1" -->
+                <rect x="273.2" y="452" width="349.6" height="10" fill="#475569" stroke="#111827" stroke-width="1.6"/>
+                <rect x="273.2" y="445" width="349.6" height="7" fill="#94a3b8" stroke="#111827" stroke-width="1.4"/>
+
+                <!-- Room & Structure Callouts -->
+                <text x="379" y="520" font-size="16" font-weight="700" text-anchor="middle">ห้องน้ำ / ซักล้าง</text>
+                <text x="379" y="542" font-size="14.5" font-weight="600" text-anchor="middle">ระดับ +0.25 ม.</text>
+
+                <text x="517" y="520" font-size="16" font-weight="700" text-anchor="middle">ห้องนอนหลัก</text>
+                <text x="517" y="542" font-size="14.5" font-weight="600" text-anchor="middle">ระดับ +0.30 ม.</text>
+
+                <text x="448" y="652" font-size="14.5" font-weight="700" text-anchor="middle" fill="#1e293b">ฐานรากแผ่ คสล. F1 ขนาด 0.80×0.80×0.25 ม. (ระดับก้นฐานราก -0.80 ม.)</text>
+
+                <!-- Level Callouts Right of Section -->
+                <g font-size="14.5" font-weight="600" fill="#1e293b">
+                  <line x1="625" y1="452" x2="675" y2="452" stroke="#64748b" stroke-dasharray="4,2"/>
+                  <text x="680" y="456">อะเสเหล็ก 4"×2" (+3.00 ม.)</text>
+
+                  <line x1="595" y1="586.2" x2="675" y2="586.2" stroke="#64748b" stroke-dasharray="4,2"/>
+                  <text x="680" y="586">ระดับพื้นบ้าน (+0.30 ม.)</text>
+
+                  <line x1="620" y1="600" x2="675" y2="600" stroke="#64748b" stroke-dasharray="4,2"/>
+                  <text x="680" y="605">ระดับดินเดิม (±0.00 ม.)</text>
+
+                  <line x1="608" y1="637" x2="675" y2="637" stroke="#64748b" stroke-dasharray="4,2"/>
+                  <text x="680" y="641">ระดับก้นฐานราก (-0.80 ม.)</text>
+                </g>
+
+                <text x="448" y="705" font-size="22" font-weight="700" text-anchor="middle" fill="#0f172a">รูปตัด A-A (มาตราส่วน 1 : 75)</text>
+                <text x="448" y="732" font-size="16" font-weight="600" text-anchor="middle" fill="#475569">แสดงโครงสร้างฐานราก F1 เสา C1 คานคอดิน B1 พื้น S1 และโครงหลังคาเหล็กกล่องกัลวาไนซ์</text>
+              </g>
+            </svg>
+          </div>
+          <aside class="title-block" data-tb-no="A-02" data-tb-title="รูปด้านหน้า รูปด้านขวา และรูปตัด A-A" data-tb-scale="1 : 75"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 3: S-01 STRUCTURAL FOUNDATION, COLUMN, BEAM & SLAB PLAN         -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-s01" data-sheet="S-01">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แปลนโครงสร้าง คสล. ฐานราก เสา คาน และพื้น">
+              <!-- Origin: ox=135, oy=135, 1m=64px (6m=384px) -->
+              <g stroke="#64748b" stroke-width="1.2" stroke-dasharray="10,4,2,4">
+                <line x1="135" y1="75" x2="135" y2="585"/>
+                <line x1="327" y1="75" x2="327" y2="585"/>
+                <line x1="519" y1="75" x2="519" y2="585"/>
+                <line x1="75" y1="135" x2="580" y2="135"/>
+                <line x1="75" y1="327" x2="580" y2="327"/>
+                <line x1="75" y1="519" x2="580" y2="519"/>
+              </g>
+
+              <!-- Grid Bubbles -->
+              <g font-family="Sarabun, sans-serif" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <circle cx="135" cy="54" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="135" y="54">A</text>
+                <circle cx="327" cy="54" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="327" y="54">B</text>
+                <circle cx="519" cy="54" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="519" y="54">C</text>
+                <circle cx="135" cy="606" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="135" y="606">A</text>
+                <circle cx="327" cy="606" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="327" y="606">B</text>
+                <circle cx="519" cy="606" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="519" y="606">C</text>
+                <circle cx="54" cy="135" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="54" y="135">1</text>
+                <circle cx="54" cy="327" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="54" y="327">2</text>
+                <circle cx="54" cy="519" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="54" y="519">3</text>
+                <circle cx="601" cy="135" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="601" y="135">1</text>
+                <circle cx="601" cy="327" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="601" y="327">2</text>
+                <circle cx="601" cy="519" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="601" y="519">3</text>
+              </g>
+
+              <!-- Slab on Ground S1 -->
+              <rect x="135" y="135" width="384" height="384" fill="#f8fafc"/>
+
+              <!-- Ground Beams B1 (0.15x0.30m => 12px) -->
+              <g fill="#cbd5e1" stroke="#111827" stroke-width="1.6">
+                <rect x="129" y="135" width="12" height="384"/><rect x="321" y="135" width="12" height="384"/><rect x="513" y="135" width="12" height="384"/>
+                <rect x="135" y="129" width="384" height="12"/><rect x="135" y="321" width="384" height="12"/><rect x="135" y="513" width="384" height="12"/>
+              </g>
+
+              <!-- 9 Spread Footings F1 (0.80x0.80m => 51.2px) & Columns C1 -->
+              <g>
+                <!-- Row 1 -->
+                <rect x="109.4" y="109.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <rect x="301.4" y="109.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <rect x="493.4" y="109.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <!-- Row 2 -->
+                <rect x="109.4" y="301.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <rect x="301.4" y="301.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <rect x="493.4" y="301.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <!-- Row 3 -->
+                <rect x="109.4" y="493.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <rect x="301.4" y="493.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+                <rect x="493.4" y="493.4" width="51.2" height="51.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+              </g>
+
+              <!-- 9 Columns C1 Solid Black -->
+              <g fill="#0f172a">
+                <rect x="129" y="129" width="12" height="12"/><rect x="321" y="129" width="12" height="12"/><rect x="513" y="129" width="12" height="12"/>
+                <rect x="129" y="321" width="12" height="12"/><rect x="321" y="321" width="12" height="12"/><rect x="513" y="321" width="12" height="12"/>
+                <rect x="129" y="513" width="12" height="12"/><rect x="321" y="513" width="12" height="12"/><rect x="513" y="513" width="12" height="12"/>
+              </g>
+
+              <!-- F1/C1 Labels -->
+              <g font-size="14" font-weight="700" fill="#1d4ed8">
+                <text x="164" y="108">F1/C1</text><text x="356" y="108">F1/C1</text><text x="548" y="108">F1/C1</text>
+                <text x="164" y="300">F1/C1</text><text x="356" y="300">F1/C1</text><text x="548" y="300">F1/C1</text>
+                <text x="164" y="492">F1/C1</text><text x="356" y="492">F1/C1</text><text x="548" y="492">F1/C1</text>
+              </g>
+
+              <!-- Beam B1 Labels -->
+              <g font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">
+                <text x="231" y="123">B1 (0.15×0.30)</text><text x="423" y="123">B1 (0.15×0.30)</text>
+                <text x="231" y="315">B1 (0.15×0.30)</text><text x="423" y="315">B1 (0.15×0.30)</text>
+                <text x="231" y="507">B1 (0.15×0.30)</text><text x="423" y="507">B1 (0.15×0.30)</text>
+              </g>
+
+              <!-- Slab S1 Circles & Text -->
+              <g text-anchor="middle" font-family="Sarabun, sans-serif">
+                <circle cx="231" cy="222" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="231" y="228" font-size="16" font-weight="700">S1</text>
+                <text x="231" y="256" font-size="13.5" font-weight="600">พื้นวางบนดิน หนา 0.10 ม.</text>
+                <text x="231" y="274" font-size="13" fill="#475569">Wire Mesh 4มม. @0.20</text>
+
+                <circle cx="423" cy="222" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="423" y="228" font-size="16" font-weight="700">S1</text>
+                <text x="423" y="256" font-size="13.5" font-weight="600">พื้นวางบนดิน หนา 0.10 ม.</text>
+                <text x="423" y="274" font-size="13" fill="#475569">Wire Mesh 4มม. @0.20</text>
+
+                <circle cx="231" cy="414" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="231" y="420" font-size="16" font-weight="700">S1</text>
+                <text x="231" y="448" font-size="13.5" font-weight="600">พื้นวางบนดิน หนา 0.10 ม.</text>
+
+                <circle cx="423" cy="414" r="18" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="423" y="420" font-size="16" font-weight="700">S1</text>
+                <text x="423" y="448" font-size="13.5" font-weight="600">พื้นวางบนดิน หนา 0.10 ม.</text>
+              </g>
+
+              <!-- Plan Title -->
+              <text x="327" y="680" font-size="23" font-weight="700" text-anchor="middle" fill="#0f172a">แปลนโครงสร้าง คสล. ฐานราก เสา คานคอดิน และพื้น</text>
+              <text x="327" y="710" font-size="17" font-weight="600" text-anchor="middle" fill="#334155">มาตราส่วน 1 : 50   (ฐานราก 9 หลุม | ช่วงเสา 3.00 ม. ทุกด้าน)</text>
+
+              <!-- Right Panel: RC Schedule + Cross Sections + Structural Notes -->
+              <g transform="translate(642, 40)">
+                <text x="0" y="18" font-size="19" font-weight="700" fill="#0f172a">ตารางรายละเอียดโครงสร้าง คสล.</text>
+                <!-- Table -->
+                <rect x="0" y="30" width="325" height="32" fill="#e2e8f0" stroke="#111827" stroke-width="1.4"/>
+                <line x1="48" y1="30" x2="48" y2="198" stroke="#111827" stroke-width="1.2"/>
+                <line x1="138" y1="30" x2="138" y2="198" stroke="#111827" stroke-width="1.2"/>
+                <g font-size="14" font-weight="700" text-anchor="middle">
+                  <text x="24" y="51">รหัส</text>
+                  <text x="93" y="51">ขนาด (ม.)</text>
+                  <text x="231" y="51">เหล็กเสริม / รายละเอียด</text>
+                </g>
+                <g font-size="13.5" fill="#1e293b">
+                  <rect x="0" y="62" width="325" height="34" fill="none" stroke="#111827"/>
+                  <text x="24" y="84" text-anchor="middle" font-weight="700">F1</text>
+                  <text x="93" y="84" text-anchor="middle">0.80×0.80×0.25</text>
+                  <text x="145" y="84">5-DB12 ตะแกรง 2 ทาง ลึก -0.80ม.</text>
+
+                  <rect x="0" y="96" width="325" height="34" fill="none" stroke="#111827"/>
+                  <text x="24" y="118" text-anchor="middle" font-weight="700">C1</text>
+                  <text x="93" y="118" text-anchor="middle">0.15 × 0.15</text>
+                  <text x="145" y="118">เหล็กยืน 4-DB12 ปลอก RB6@0.15</text>
+
+                  <rect x="0" y="130" width="325" height="34" fill="none" stroke="#111827"/>
+                  <text x="24" y="152" text-anchor="middle" font-weight="700">B1</text>
+                  <text x="93" y="152" text-anchor="middle">0.15 × 0.30</text>
+                  <text x="145" y="152">บน 2-DB12 ล่าง 2-DB12 ปลอก RB6</text>
+
+                  <rect x="0" y="164" width="325" height="34" fill="none" stroke="#111827"/>
+                  <text x="24" y="186" text-anchor="middle" font-weight="700">S1</text>
+                  <text x="93" y="186" text-anchor="middle">หนา 0.10 ม.</text>
+                  <text x="145" y="186">Wire Mesh 4มม.@0.20 + ทราย 10ซม.</text>
+                </g>
+
+                <!-- Typical Cross Section Details C1 & B1 -->
+                <g transform="translate(20, 232)">
+                  <rect x="0" y="15" width="76" height="76" fill="#f1f5f9" stroke="#111827" stroke-width="2.2"/>
+                  <rect x="10" y="25" width="56" height="56" fill="none" stroke="#dc2626" stroke-width="2"/>
+                  <circle cx="15" cy="30" r="4.5" fill="#111827"/><circle cx="61" cy="30" r="4.5" fill="#111827"/>
+                  <circle cx="15" cy="76" r="4.5" fill="#111827"/><circle cx="61" cy="76" r="4.5" fill="#111827"/>
+                  <text x="38" y="114" font-size="15" font-weight="700" text-anchor="middle">หน้าตัดเสา C1</text>
+                  <text x="38" y="134" font-size="13.5" text-anchor="middle">0.15×0.15 ม. (4-DB12)</text>
+                </g>
+
+                <g transform="translate(185, 222)">
+                  <rect x="0" y="5" width="66" height="114" fill="#f1f5f9" stroke="#111827" stroke-width="2.2"/>
+                  <rect x="10" y="15" width="46" height="94" fill="none" stroke="#dc2626" stroke-width="2"/>
+                  <circle cx="15" cy="20" r="4.5" fill="#111827"/><circle cx="51" cy="20" r="4.5" fill="#111827"/>
+                  <circle cx="15" cy="104" r="4.5" fill="#111827"/><circle cx="51" cy="104" r="4.5" fill="#111827"/>
+                  <text x="33" y="140" font-size="15" font-weight="700" text-anchor="middle">หน้าตัดคานคอดิน B1</text>
+                  <text x="33" y="160" font-size="13.5" text-anchor="middle">0.15×0.30 ม. (บน2/ล่าง2)</text>
+                </g>
+
+                <!-- Structural Notes -->
+                <text x="0" y="438" font-size="18" font-weight="700" fill="#0f172a">ข้อกำหนดงานโครงสร้าง (มาตรฐาน วสท.):</text>
+                <g font-size="14.5" fill="#1e293b">
+                  <text x="0" y="466">1. คอนกรีตโครงสร้าง: f'c ≥ 210 ksc (ทรงกระบอก)</text>
+                  <text x="16" y="488">ส่วนผสม 1 : 2 : 4 (ปูนปอร์ตแลนด์ประเภท 1)</text>
+                  <text x="0" y="514">2. เหล็กข้ออ้อย DB12: ชั้นคุณภาพ SD30/SD40 มอก.</text>
+                  <text x="0" y="540">3. เหล็กเส้นกลม RB6: ชั้นคุณภาพ SR24 มอก.</text>
+                  <text x="0" y="566">4. ระยะหุ้มคอนกรีต: ฐานราก 5 ซม., เสา/คาน 2.5 ซม.</text>
+                  <text x="0" y="592">5. ดินใต้ฐานรากรับน้ำหนักปลอดภัย ≥ 5 ตัน/ตร.ม.</text>
+                  <text x="0" y="618">6. ปูพลาสติกกันชื้นและอัดทรายรองพื้นก่อนเทพื้น S1</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <aside class="title-block" data-tb-no="S-01" data-tb-title="แปลนโครงสร้าง คสล. ฐานราก เสา คานคอดิน และพื้น" data-tb-scale="1 : 50"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 4: S-02 STEEL ROOF FRAMING PLAN                                 -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-s02" data-sheet="S-02">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แปลนโครงหลังคาเหล็กกล่องกัลวาไนซ์">
+              <defs>
+                <marker id="slopeArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                </marker>
+              </defs>
+
+              <!-- Origin: ox=145, oy=145, 1m=62px (6m=372px, overhang 0.80m=49.6px) -->
+              <g stroke="#64748b" stroke-width="1.1" stroke-dasharray="10,4,2,4">
+                <line x1="145" y1="68" x2="145" y2="590"/>
+                <line x1="331" y1="68" x2="331" y2="590"/>
+                <line x1="517" y1="68" x2="517" y2="590"/>
+                <line x1="68" y1="145" x2="590" y2="145"/>
+                <line x1="68" y1="331" x2="590" y2="331"/>
+                <line x1="68" y1="517" x2="590" y2="517"/>
+              </g>
+
+              <!-- Grid Bubbles -->
+              <g font-family="Sarabun, sans-serif" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <circle cx="145" cy="48" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="145" y="48">A</text>
+                <circle cx="331" cy="48" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="331" y="48">B</text>
+                <circle cx="517" cy="48" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="517" y="48">C</text>
+                <circle cx="145" cy="610" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="145" y="610">A</text>
+                <circle cx="331" cy="610" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="331" y="610">B</text>
+                <circle cx="517" cy="610" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="517" y="610">C</text>
+                <circle cx="48" cy="145" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="48" y="145">1</text>
+                <circle cx="48" cy="331" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="48" y="331">2</text>
+                <circle cx="48" cy="517" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="48" y="517">3</text>
+                <circle cx="610" cy="145" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="610" y="145">1</text>
+                <circle cx="610" cy="331" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="610" y="331">2</text>
+                <circle cx="610" cy="517" r="17" fill="#fff" stroke="#111827" stroke-width="1.8"/><text x="610" y="517">3</text>
+              </g>
+
+              <!-- Roof Outline 7.60 x 7.60m (x=95.4..566.6, y=95.4..566.6) -->
+              <rect x="95.4" y="95.4" width="471.2" height="471.2" fill="#f0f9ff" stroke="#0369a1" stroke-width="2.5"/>
+
+              <!-- Purlins (แป 2"x1"x1.2mm @1.00m => 8 lines) -->
+              <g stroke="#15803d" stroke-width="2.2">
+                <line x1="95.4" y1="106" x2="566.6" y2="106"/>
+                <line x1="95.4" y1="170" x2="566.6" y2="170"/>
+                <line x1="95.4" y1="234" x2="566.6" y2="234"/>
+                <line x1="95.4" y1="298" x2="566.6" y2="298"/>
+                <line x1="95.4" y1="362" x2="566.6" y2="362"/>
+                <line x1="95.4" y1="426" x2="566.6" y2="426"/>
+                <line x1="95.4" y1="490" x2="566.6" y2="490"/>
+                <line x1="95.4" y1="556" x2="566.6" y2="556"/>
+              </g>
+
+              <!-- Rafters (จันทัน 4"x2"x1.5mm @1.50m + Eaves) -->
+              <g stroke="#1d4ed8" stroke-width="3.6">
+                <line x1="95.4" y1="95.4" x2="95.4" y2="566.6"/>
+                <line x1="145" y1="95.4" x2="145" y2="566.6"/>
+                <line x1="238" y1="95.4" x2="238" y2="566.6"/>
+                <line x1="331" y1="95.4" x2="331" y2="566.6"/>
+                <line x1="424" y1="95.4" x2="424" y2="566.6"/>
+                <line x1="517" y1="95.4" x2="517" y2="566.6"/>
+                <line x1="566.6" y1="95.4" x2="566.6" y2="566.6"/>
+              </g>
+
+              <!-- Tie Beams / Ase (อะเส 4"x2"x1.5mm along Grid 1, 2, 3) -->
+              <g stroke="#dc2626" stroke-width="4.8">
+                <line x1="95.4" y1="145" x2="566.6" y2="145"/>
+                <line x1="95.4" y1="331" x2="566.6" y2="331"/>
+                <line x1="95.4" y1="517" x2="566.6" y2="517"/>
+              </g>
+
+              <!-- 9 Columns -->
+              <g fill="#0f172a">
+                <rect x="139" y="139" width="12" height="12"/><rect x="325" y="139" width="12" height="12"/><rect x="511" y="139" width="12" height="12"/>
+                <rect x="139" y="325" width="12" height="12"/><rect x="325" y="325" width="12" height="12"/><rect x="511" y="325" width="12" height="12"/>
+                <rect x="139" y="511" width="12" height="12"/><rect x="325" y="511" width="12" height="12"/><rect x="511" y="511" width="12" height="12"/>
+              </g>
+
+              <!-- Roof Slope Arrow (Front Grid 3 -> Rear Grid 1) -->
+              <line x1="331" y1="470" x2="331" y2="195" stroke="#0f172a" stroke-width="3.5" marker-end="url(#slopeArr)"/>
+              <rect x="342" y="254" width="198" height="58" rx="6" fill="rgba(255,255,255,0.92)" stroke="#0f172a" stroke-width="1.4"/>
+              <text x="441" y="278" font-size="16" font-weight="700" text-anchor="middle">ทิศทางลาดเอียงหลังคา</text>
+              <text x="441" y="300" font-size="14.5" font-weight="600" text-anchor="middle">หน้า (+3.30 ม.) → หลัง (+2.90 ม.)</text>
+
+              <!-- Overall Roof Dimension -->
+              <line x1="95.4" y1="582" x2="566.6" y2="582" stroke="#111827" stroke-width="1.5"/>
+              <text x="331" y="576" font-size="16" font-weight="700" text-anchor="middle">ขนาดหลังคารวม 7.60 × 7.60 ม. (ยื่นชายคารอบด้าน 0.80 ม.)</text>
+
+              <text x="331" y="680" font-size="23" font-weight="700" text-anchor="middle" fill="#0f172a">แปลนโครงหลังคาเหล็กกล่องกัลวาไนซ์</text>
+              <text x="331" y="710" font-size="17" font-weight="600" text-anchor="middle" fill="#334155">มาตราส่วน 1 : 50   (ออกแบบโมดูล 6.00 ม. ลดเศษเหล็กเหลือทิ้งเป็นศูนย์)</text>
+
+              <!-- Right Panel: Legend & Specs -->
+              <g transform="translate(650, 50)">
+                <text x="0" y="18" font-size="19" font-weight="700" fill="#0f172a">สัญลักษณ์และสเปกโครงหลังคาเหล็ก</text>
+
+                <line x1="0" y1="55" x2="48" y2="55" stroke="#dc2626" stroke-width="5"/>
+                <text x="58" y="52" font-size="15.5" font-weight="700">อะเส (Tie Beam)</text>
+                <text x="58" y="72" font-size="14" fill="#334155">เหล็กกล่องกัลวาไนซ์ 4"×2" หนา 1.5 มม.</text>
+
+                <line x1="0" y1="112" x2="48" y2="112" stroke="#1d4ed8" stroke-width="4"/>
+                <text x="58" y="109" font-size="15.5" font-weight="700">จันทัน (Rafter @ 1.50 ม.)</text>
+                <text x="58" y="129" font-size="14" fill="#334155">เหล็กกล่องกัลวาไนซ์ 4"×2" หนา 1.5 มม.</text>
+
+                <line x1="0" y1="168" x2="48" y2="168" stroke="#15803d" stroke-width="3"/>
+                <text x="58" y="165" font-size="15.5" font-weight="700">แปหลังคา (Purlin @ 1.00 ม.)</text>
+                <text x="58" y="185" font-size="14" fill="#334155">เหล็กกล่องกัลวาไนซ์ 2"×1" หนา 1.2 มม.</text>
+
+                <text x="0" y="245" font-size="18.5" font-weight="700" fill="#0f172a">ข้อกำหนดวัสดุมุงและการติดตั้ง:</text>
+                <g font-size="14.5" fill="#1e293b">
+                  <text x="0" y="276">1. แผ่นหลังคา: เมทัลชีทหนา 0.35 มม.</text>
+                  <text x="16" y="298">ติดฉนวนกันความร้อน PE หนา 5 มม.</text>
+                  <text x="16" y="320">สั่งตัดยาวเต็มแผ่น 7.60 ม. (10 แผ่น)</text>
+                  <text x="16" y="342">เพื่อลดรอยต่อและป้องกันการรั่วซึม</text>
+
+                  <text x="0" y="374">2. แผ่นครอบข้าง/หัวจั่ว: ยาว 2.40 ม. (10 แผ่น)</text>
+
+                  <text x="0" y="406">3. สกรูยึดหลังคา: สกรูปลายสว่านพร้อม</text>
+                  <text x="16" y="428">แหวนยางกันน้ำ EPDM จำนวน 300 ตัว</text>
+
+                  <text x="0" y="460">4. งานเชื่อมเหล็ก: เชื่อมเต็มรอบรอยต่อ</text>
+                  <text x="16" y="482">ด้วยลวดเชื่อม E6013 ทาสีกันสนิมซิงค์</text>
+                  <text x="16" y="504">เก็บแนวเชื่อมทุกจุด</text>
+
+                  <text x="0" y="536">5. จุดยึดหัวเสา: แผ่นเพลทเหล็ก 150×150×6 มม.</text>
+                  <text x="16" y="558">ฝังเหล็กหนวดกุ้ง 4-DB12 ในหัวเสา คสล.</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <aside class="title-block" data-tb-no="S-02" data-tb-title="แปลนโครงหลังคาเหล็กกล่องกัลวาไนซ์ และสเปกวัสดุ" data-tb-scale="1 : 50"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 5: Q-01 MATERIAL QUANTITY SCHEDULE (NO PRICES) - PART 1         -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-q01" data-sheet="Q-01">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <div class="boq-wrap">
+              <div>
+                <h2 class="boq-head-title">ตารางรายการประมาณการวัสดุก่อสร้าง (ไม่รวมราคาวัสดุ) — ส่วนที่ 1</h2>
+                <p class="boq-head-note">หมวดงานโครงสร้าง (STR) และหมวดงานสถาปัตยกรรม (ARC) | สำหรับบ้านพักอาศัยขนาด 6.00 × 6.00 ม. (36.00 ตร.ม.)</p>
+              </div>
+              <div class="boq-table-scroll">
+                <table class="boq-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 6%;">ลำดับ</th>
+                      <th style="width: 8%;">รหัสหมวด</th>
+                      <th style="width: 54%;">รายการวัสดุก่อสร้างและคุณสมบัติมาตรฐาน</th>
+                      <th style="width: 9%;">ปริมาณ</th>
+                      <th style="width: 8%;">หน่วย</th>
+                      <th style="width: 15%;">หมายเหตุ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="sec-row"><td colspan="6">1. หมวดงานโครงสร้าง (STR) — ฐานราก เสา คานคอดิน พื้น และโครงหลังคาเหล็ก</td></tr>
+                    <tr><td class="c-center">1.1</td><td class="c-center">STR</td><td>ปูนซีเมนต์ปอร์ตแลนด์ ประเภท 1 มอก. (ถุง 50 กก.) งานฐานราก-เสา-คาน-พื้น</td><td class="c-num">50</td><td class="c-center">ถุง</td><td>f'c ≥ 210 ksc</td></tr>
+                    <tr><td class="c-center">1.2</td><td class="c-center">STR</td><td>ทรายหยาบ (ผสมคอนกรีตและปรับระดับรองพื้น)</td><td class="c-num">6</td><td class="c-center">ลบ.ม.</td><td>ทรายแม่น้ำสะอาด</td></tr>
+                    <tr><td class="c-center">1.3</td><td class="c-center">STR</td><td>หิน 1-2 ผสมคอนกรีต</td><td class="c-num">7</td><td class="c-center">ลบ.ม.</td><td>คละขนาด ≤ 20 มม.</td></tr>
+                    <tr><td class="c-center">1.4</td><td class="c-center">STR</td><td>เหล็กข้ออ้อย DB12 มอก. ยาว 10 ม. (ฐานราก F1, เสา C1, คานคอดิน B1)</td><td class="c-num">37</td><td class="c-center">เส้น</td><td>SD30 / SD40</td></tr>
+                    <tr><td class="c-center">1.5</td><td class="c-center">STR</td><td>เหล็กเส้นกลม RB6 มอก. ยาว 10 ม. (เหล็กปลอกและเอ็นทับหลัง)</td><td class="c-num">35</td><td class="c-center">เส้น</td><td>SR24</td></tr>
+                    <tr><td class="c-center">1.6</td><td class="c-center">STR</td><td>ตะแกรงเหล็กสำเร็จรูป Wire Mesh 4 มม. @20×20 ซม. (ยกม้วน 50 ตร.ม.)</td><td class="c-num">1</td><td class="c-center">ม้วน</td><td>เสริมพื้น S1</td></tr>
+                    <tr><td class="c-center">1.7</td><td class="c-center">STR</td><td>ลวดผูกเหล็ก เบอร์ 18</td><td class="c-num">10</td><td class="c-center">กก.</td><td>ผูกเหล็กเสริม</td></tr>
+                    <tr><td class="c-center">1.8</td><td class="c-center">STR</td><td>ไม้แบบหล่อคอนกรีตและไม้เคร่ายึดแบบ (หมุนเวียนงานเสา-คาน)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ถอดใช้หมุนเวียน</td></tr>
+                    <tr><td class="c-center">1.9</td><td class="c-center">STR</td><td>เหล็กกล่องกัลวาไนซ์ 4"×2" หนา 1.5 มม. ยาว 6 ม. (อะเสและจันทัน)</td><td class="c-num">13</td><td class="c-center">เส้น</td><td>ไม่ต่องานสีกันสนิม</td></tr>
+                    <tr><td class="c-center">1.10</td><td class="c-center">STR</td><td>เหล็กกล่องกัลวาไนซ์ 2"×1" หนา 1.2 มม. ยาว 6 ม. (แปหลังคา)</td><td class="c-num">12</td><td class="c-center">เส้น</td><td>ระยะห่าง @1.00 ม.</td></tr>
+
+                    <tr class="sec-row"><td colspan="6">2. หมวดงานสถาปัตยกรรม (ARC) — หลังคา ผนัง พื้น ประตู-หน้าต่าง และงานสี</td></tr>
+                    <tr><td class="c-center">2.1</td><td class="c-center">ARC</td><td>อิฐบล็อกมาตรฐาน ขนาด 7×19×39 ซม. (พื้นที่ก่อสุทธิ ~65 ตร.ม.)</td><td class="c-num">880</td><td class="c-center">ก้อน</td><td>เผื่อเสียหาย 5%</td></tr>
+                    <tr><td class="c-center">2.2</td><td class="c-center">ARC</td><td>ปูนซีเมนต์ผสม งานก่อ-ฉาบ (ถุง 50 กก.)</td><td class="c-num">42</td><td class="c-center">ถุง</td><td>ก่อและฉาบ 2 ด้าน</td></tr>
+                    <tr><td class="c-center">2.3</td><td class="c-center">ARC</td><td>ทรายละเอียด (งานก่อและฉาบผนัง 2 ด้าน)</td><td class="c-num">5</td><td class="c-center">ลบ.ม.</td><td>ร่อนสะอาด</td></tr>
+                    <tr><td class="c-center">2.4</td><td class="c-center">ARC</td><td>หลังคาเมทัลชีท 0.35 มม. ติดฉนวน PE 5 มม. (สั่งตัดยาว 7.60 ม. × 10 แผ่น)</td><td class="c-num">76</td><td class="c-center">เมตร</td><td>รีดเต็มแผ่นไร้รอยต่อ</td></tr>
+                    <tr><td class="c-center">2.5</td><td class="c-center">ARC</td><td>แผ่นครอบข้างและครอบหัวจั่วเมทัลชีท ยาว 2.40 ม.</td><td class="c-num">10</td><td class="c-center">แผ่น</td><td>สีเดียวกับหลังคา</td></tr>
+                    <tr><td class="c-center">2.6</td><td class="c-center">ARC</td><td>กระเบื้องเซรามิกปูพื้น 40×40 ซม. (โถง ห้องนอน และห้องน้ำผิวกันลื่น)</td><td class="c-num">24</td><td class="c-center">กล่อง</td><td>1 ตร.ม./กล่อง</td></tr>
+                    <tr><td class="c-center">2.7</td><td class="c-center">ARC</td><td>ปูนกาวปูกระเบื้อง (5 ถุง) และกาวยาแนว (4 ถุง)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>มาตรฐานงานปูพื้น</td></tr>
+                    <tr><td class="c-center">2.8</td><td class="c-center">ARC</td><td>ประตูบานเปิดสำเร็จรูป UPVC 0.80×2.00 ม. พร้อมวงกบและลูกบิด (D1)</td><td class="c-num">2</td><td class="c-center">ชุด</td><td>หน้าบ้าน / ห้องนอน</td></tr>
+                    <tr><td class="c-center">2.9</td><td class="c-center">ARC</td><td>ประตูห้องน้ำ PVC สำเร็จรูป 0.70×1.80 ม. พร้อมวงกบและกลอน (D2)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>กันน้ำ</td></tr>
+                    <tr><td class="c-center">2.10</td><td class="c-center">ARC</td><td>หน้าต่างบานเลื่อนอลูมิเนียมสำเร็จรูป 1.00×1.10 ม. พร้อมมุ้งลวด (W1)</td><td class="c-num">3</td><td class="c-center">ชุด</td><td>โถง / ห้องนอน</td></tr>
+                    <tr><td class="c-center">2.11</td><td class="c-center">ARC</td><td>บล็อกช่องลมห้องน้ำ (V1) และพลาสติกปูรองพื้นกันชื้นก่อนเทคอนกรีต</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ช่องลม 4 ก้อน</td></tr>
+                    <tr><td class="c-center">2.12</td><td class="c-center">ARC</td><td>สีน้ำอะคริลิกภายนอก-ภายใน (2 ถัง) และสีรองพื้นปูนใหม่ (1 ถัง) ขนาด 18 ลิตร</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ทา 2 เที่ยว</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <aside class="title-block" data-tb-no="Q-01" data-tb-title="ตารางปริมาณวัสดุ (ไม่รวมราคา) ส่วนที่ 1: STR & ARC" data-tb-scale="ไม่ระบุ"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 6: Q-02 MATERIAL QUANTITY SCHEDULE (NO PRICES) - PART 2         -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-q02" data-sheet="Q-02">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <div class="boq-wrap">
+              <div>
+                <h2 class="boq-head-title">ตารางรายการประมาณการวัสดุก่อสร้าง (ไม่รวมราคาวัสดุ) — ส่วนที่ 2</h2>
+                <p class="boq-head-note">หมวดงานระบบสุขาภิบาล (SAN), งานระบบไฟฟ้า (ELE), วัสดุสิ้นเปลือง (CON) และข้อกำหนดตาม พ.ร.บ. ควบคุมอาคาร</p>
+              </div>
+              <div class="boq-table-scroll">
+                <table class="boq-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 6%;">ลำดับ</th>
+                      <th style="width: 8%;">รหัสหมวด</th>
+                      <th style="width: 54%;">รายการวัสดุก่อสร้างและคุณสมบัติมาตรฐาน</th>
+                      <th style="width: 9%;">ปริมาณ</th>
+                      <th style="width: 8%;">หน่วย</th>
+                      <th style="width: 15%;">หมายเหตุ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="sec-row"><td colspan="6">3. หมวดงานระบบสุขาภิบาลและประปา (SAN)</td></tr>
+                    <tr><td class="c-center">3.1</td><td class="c-center">SAN</td><td>โถสุขภัณฑ์ชักโครกประหยัดน้ำครบชุด (รองรับผู้สูงอายุ/ผู้ประสบภัย)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ห้องน้ำ</td></tr>
+                    <tr><td class="c-center">3.2</td><td class="c-center">SAN</td><td>บ่อเกรอะ-บ่อซึมวงบ่อซีเมนต์ Ø 0.80 ม. (6 วง + ฝาปิด คสล. 2 ฝา)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ระบบบำบัด 2 บ่อ</td></tr>
+                    <tr><td class="c-center">3.3</td><td class="c-center">SAN</td><td>ท่อประปา PVC 1/2" (5 เส้น) และท่อน้ำทิ้ง/โสโครก PVC 2", 4" (5 เส้น)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ชั้น 8.5 / 13.5</td></tr>
+                    <tr><td class="c-center">3.4</td><td class="c-center">SAN</td><td>ฝักบัว สายชำระ ก๊อกน้ำ 2 จุด วาล์ว ตะแกรงดักกลิ่น ข้อต่อและกาวทาท่อ</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>อุปกรณ์ประปาครบชุด</td></tr>
+
+                    <tr class="sec-row"><td colspan="6">4. หมวดงานระบบไฟฟ้าและแสงสว่าง (ELE)</td></tr>
+                    <tr><td class="c-center">4.1</td><td class="c-center">ELE</td><td>ตู้คอนซูเมอร์ยูนิต 4 ช่อง พร้อมเมนเบรกเกอร์กันดูด RCBO</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ป้องกันไฟรั่ว/ไฟดูด</td></tr>
+                    <tr><td class="c-center">4.2</td><td class="c-center">ELE</td><td>สายไฟ VAF 2×2.5 ตร.มม. และ 2×1.5 ตร.มม. มอก. (ม้วนละ 50 ม.)</td><td class="c-num">2</td><td class="c-center">ม้วน</td><td>แสงสว่างและปลั๊กไฟ</td></tr>
+                    <tr><td class="c-center">4.3</td><td class="c-center">ELE</td><td>โคมไฟ LED สำเร็จรูปประหยัดไฟ 18W–24W</td><td class="c-num">5</td><td class="c-center">ชุด</td><td>ครบทุกพื้นที่ใช้งาน</td></tr>
+                    <tr><td class="c-center">4.4</td><td class="c-center">ELE</td><td>สวิตช์ เต้ารับกราวด์คู่ บล็อกลอย กิ๊บตอกสาย และชุดแท่งกราวด์ดิน 1.8 ม.</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>มาตรฐาน วสท.</td></tr>
+
+                    <tr class="sec-row"><td colspan="6">5. หมวดวัสดุสิ้นเปลืองและอุปกรณ์ช่วยก่อสร้าง (CON)</td></tr>
+                    <tr><td class="c-center">5.1</td><td class="c-center">CON</td><td>สกรูยิงหลังคาเมทัลชีทพร้อมแหวนยาง (300 ตัว) และลวดเชื่อม (2 กล่อง)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>งานมุงหลังคา/เชื่อม</td></tr>
+                    <tr><td class="c-center">5.2</td><td class="c-center">CON</td><td>ตะปูตอกไม้ ตะปูคอนกรีต ใบตัดเหล็ก/ปูน 4" และเอ็นตีผัง</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>วัสดุสิ้นเปลืองหน้างาน</td></tr>
+                    <tr><td class="c-center">5.3</td><td class="c-center">CON</td><td>ลูกกลิ้งทาสี แปรงทาสี กระดาษทราย และถุงมือผ้าทีมจิตอาสา (24 คู่)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ความปลอดภัยจิตอาสา</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="compliance-box">
+                <h3>ข้อกำหนดการขออนุญาตก่อสร้างและงานก่อสร้าง (ตาม พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)</h3>
+                <ol>
+                  <li><strong>ประเภทอาคาร:</strong> อาคารพักอาศัยชั้นเดียว พื้นที่ใช้สอยรวม 36.00 ตร.ม. (ไม่เกิน 150 ตร.ม. และความสูงไม่เกิน 9.00 ม.)</li>
+                  <li><strong>ระยะร่นแนวเขตที่ดิน:</strong> ผนังทึบไม่มีช่องเปิดต้องห่างเขตที่ดินไม่น้อยกว่า 0.50 ม. (หรือชิดเขตเมื่อได้รับความยินยอม) ผนังที่มีประตู/หน้าต่างต้องห่างเขตที่ดินไม่น้อยกว่า 2.00 ม.</li>
+                  <li><strong>ความปลอดภัยทางโครงสร้าง:</strong> ช่วงเสาทุกช่วงเท่ากับ 3.00 ม. (ไม่เกิน 3.50 ม. ตามเกณฑ์) ให้ตรวจสอบการผูกเหล็ก ระดับฐานราก และรอยเชื่อมโครงหลังคาก่อนเทคอนกรีตและมุงหลังคา</li>
+                  <li><strong>รายการปริมาณวัสดุ:</strong> ตารางข้างต้นแสดงเฉพาะปริมาณวัสดุหลัก (ไม่รวมราคาวัสดุและไม่รวมค่าแรง เนื่องจากใช้แรงงานจิตอาสา) ควรตรวจสอบสภาพดินและระยะหน้างานจริงก่อนสั่งซื้อ</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <aside class="title-block" data-tb-no="Q-02" data-tb-title="ตารางปริมาณวัสดุ (ไม่รวมราคา) ส่วนที่ 2: SAN/ELE/CON" data-tb-scale="ไม่ระบุ"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET 7: 3D-01 INTERACTIVE 3D ARCHITECTURAL & STRUCTURAL MODEL        -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-3d01" data-sheet="3D-01">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <div class="model3d-wrap">
+              <div class="model3d-head">
+                <div>
+                  <h2 class="boq-head-title">แบบจำลองอาคาร 3 มิติ (3D Architectural & Structural Model)</h2>
+                  <p class="boq-head-note">บ้านพักอาศัยชั้นเดียว 6.00 × 6.00 ม. | ช่วงเสา 3.00 ม. | หลังคาเมทัลชีททรงเพิงแหงนยื่นชายคา 0.80 ม.</p>
+                </div>
+                <div class="model3d-controls" aria-label="ควบคุมมุมมอง 3 มิติ">
+                  <button class="m3d-btn active" id="m3dViewIso">มุมมอง 3 มิติ</button>
+                  <button class="m3d-btn" id="m3dViewFront">ด้านหน้า</button>
+                  <button class="m3d-btn" id="m3dToggleRoof">ซ่อนหลังคา (ดูผังห้อง)</button>
+                  <button class="m3d-btn" id="m3dToggleStruct">โหมดโครงสร้าง คสล./เหล็ก</button>
+                  <button class="m3d-btn" id="m3dReset">รีเซ็ต</button>
+                </div>
+              </div>
+
+              <div class="model3d-body">
+                <div class="model3d-stage">
+                  <canvas id="model3dCanvas" aria-label="โมเดล 3 มิติบ้านพักอาศัย 6.00 x 6.00 เมตร"></canvas>
+                  <div class="model3d-hint">ลากเมาส์/นิ้วเพื่อหมุน 360° • เลื่อนลูกกลิ้งเพื่อซูม</div>
+                </div>
+                <div class="model3d-legend">
+                  <h3>องค์ประกอบในโมเดล 3 มิติ</h3>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span><span>ฐานรากแผ่ F1 (9 หลุม ลึก -0.80 ม.)</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span><span>คานคอดิน B1 และพื้น S1 (+0.30 ม.)</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#cbd5e1;"></span><span>เสา คสล. C1 (9 ต้น หน้า +3.30 / หลัง +2.90)</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#f8fafc;"></span><span>ผนังก่ออิฐบล็อกฉาบปูน & กันตก 0.90 ม.</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#bfdbfe;"></span><span>ประตู D1, D2 และหน้าต่างบานเลื่อน W1</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#dc2626;"></span><span>โครงหลังคาเหล็กกล่องกัลวาไนซ์ (อะเส/จันทัน/แป)</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#475569;"></span><span>หลังคาเมทัลชีท 0.35 มม. + PE 5 มม. (7.60×7.60 ม.)</span></div>
+
+                  <h3 style="margin-top:6px;">ข้อมูลมิติสำคัญ</h3>
+                  <div>• ขนาดตัวบ้าน: <strong>6.00 × 6.00 ม.</strong></div>
+                  <div>• ช่วงเสาทุกด้าน: <strong>3.00 ม. (≤ 3.50 ม.)</strong></div>
+                  <div>• พื้นที่ใช้สอยรวม: <strong>36.00 ตร.ม.</strong></div>
+                  <div>• ยกพื้นสูงจากดินเดิม: <strong>+0.30 ม.</strong></div>
+                  <div>• ยื่นชายคารอบด้าน: <strong>0.80 ม.</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="title-block" data-tb-no="3D-01" data-tb-title="แบบจำลองอาคาร 3 มิติ (สถาปัตยกรรมและโครงสร้าง)" data-tb-scale="ทัศนียภาพ 3 มิติ"></aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </section>
+
+  <script>
+    // =========================================================================
+    // 0. CENTRAL PROJECT DATA STATE (Linked to TAB ① DATA PROJECT & All Sheets)
+    // =========================================================================
+    const projectData = {
+      logoDataUrl: '',
+      dept: 'กองช่าง / โครงการสร้างบ้านจิตอาสา',
+      headerSub: 'แบบยื่นขออนุญาตก่อสร้าง (พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)',
+      projectName: 'บ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย ชั้นเดียว 6.00 × 6.00 ม. (พื้นที่ใช้สอย 36.00 ตร.ม.)',
+      location: 'หมู่ที่ ...... บ้าน .................... ต. .................... อ. .................... จ. ....................',
+      owner: 'โครงการสร้างบ้านจิตอาสา',
+      rev: 'Rev. 03 | หน่วย: เมตร (ม.)',
+      drafterName: '',
+      drafterPos: '',
+      engName: '',
+      engPos: '',
+      checkerName: '',
+      checkerPos: '',
+      endorseName: '',
+      endorsePos: '',
+      approveName: '',
+      approvePos: ''
+    };
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function sigLine(label, val) {
+      if (val && val.trim()) {
+        return `<div class="tb-sign-line"><span>${label}:</span><span style="font-weight:700;color:#0f172a;">${escapeHtml(val)}</span></div>`;
+      }
+      return `<div class="tb-sign-line"><span>${label}:</span><span class="dots"></span></div>`;
+    }
+
+    // 1. Populate & Live-Update Standardized Thai Title Block on All 8 Sheets
+    function renderAllTitleBlocks() {
+      const locScaleSel = document.getElementById('locScale');
+      const locScaleText = locScaleSel ? locScaleSel.value.replace(':', ' : ') : '1 : 5,000';
+      const logoHtml = projectData.logoDataUrl
+        ? `<img src="${projectData.logoDataUrl}" alt="โลโก้หน่วยงาน" class="tb-logo-img">`
+        : '';
+
+      document.querySelectorAll('.title-block').forEach((tb) => {
+        const no = tb.dataset.tbNo || 'A-01';
+        const title = tb.dataset.tbTitle || '';
+        const scale = no === 'L-01' ? locScaleText : (tb.dataset.tbScale || '1 : 50');
+
+        tb.innerHTML = `
+          <div class="tb-cell tb-header">
+            <div class="tb-logo-wrap">
+              ${logoHtml}
+              <div class="main-t">${escapeHtml(projectData.dept)}</div>
+            </div>
+            <div class="sub-t">${escapeHtml(projectData.headerSub)}</div>
+          </div>
+          <div class="tb-cell">
+            <div class="tb-label">โครงการ / ชื่องาน:</div>
+            <div class="tb-val">${escapeHtml(projectData.projectName)}</div>
+            <div style="font-size:11.5px;color:#334155;margin-top:3px;"><strong>ที่ตั้ง:</strong> ${escapeHtml(projectData.location)}</div>
+          </div>
+          <div class="tb-cell">
+            <div class="tb-label">เขียนแบบ / สำรวจ / สถาปนิก:</div>
+            ${sigLine('ลงชื่อ', '')}
+            ${sigLine('ชื่อ', projectData.drafterName)}
+            ${sigLine('ตำแหน่ง', projectData.drafterPos)}
+          </div>
+          <div class="tb-cell">
+            <div class="tb-label">วิศวกรโครงสร้าง:</div>
+            ${sigLine('ลงชื่อ', '')}
+            ${sigLine('ชื่อ', projectData.engName)}
+            ${sigLine('ตำแหน่ง', projectData.engPos)}
+          </div>
+          <div class="tb-cell">
+            <div class="tb-label">ตรวจสอบ / เห็นชอบ:</div>
+            ${sigLine('ตรวจ', projectData.checkerName)}
+            ${sigLine('เห็นชอบ', projectData.endorseName)}
+          </div>
+          <div class="tb-cell">
+            <div class="tb-label">อนุมัติ (เจ้าพนักงานท้องถิ่น):</div>
+            ${sigLine('ลงชื่อ', '')}
+            ${sigLine('ชื่อ', projectData.approveName)}
+            ${sigLine('ตำแหน่ง', projectData.approvePos)}
+          </div>
+          <div class="tb-cell tb-sheet-title">
+            <div class="tb-label">ชื่อแบบก่อสร้าง:</div>
+            <div class="tb-val">${escapeHtml(title)}</div>
+          </div>
+          <div class="tb-cell">
+            <div class="tb-val">มาตราส่วน: ${escapeHtml(scale)}</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:2px;">${escapeHtml(projectData.rev)}</div>
+          </div>
+          <div class="tb-cell tb-sheet-no">
+            <div class="tb-label">แผ่นที่ (SHEET NO.):</div>
+            <div class="no-big">${no} / 08</div>
+          </div>
+        `;
+      });
+    }
+
+    // Bind TAB 1: DATA PROJECT Inputs
+    (function initDataProjectTab() {
+      const map = [
+        ['dpDept', 'dept'], ['dpHeaderSub', 'headerSub'], ['dpProjectName', 'projectName'],
+        ['dpLocation', 'location'], ['dpOwner', 'owner'], ['dpRev', 'rev'],
+        ['dpDrafterName', 'drafterName'], ['dpDrafterPos', 'drafterPos'],
+        ['dpEngName', 'engName'], ['dpEngPos', 'engPos'],
+        ['dpCheckerName', 'checkerName'], ['dpCheckerPos', 'checkerPos'],
+        ['dpEndorseName', 'endorseName'], ['dpEndorsePos', 'endorsePos'],
+        ['dpApproveName', 'approveName'], ['dpApprovePos', 'approvePos']
+      ];
+
+      function syncFromInputs() {
+        map.forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) projectData[key] = el.value;
+        });
+        renderAllTitleBlocks();
+      }
+
+      map.forEach(([id]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', syncFromInputs);
+      });
+
+      const btnApply = document.getElementById('btnApplyProjectData');
+      if (btnApply) {
+        btnApply.addEventListener('click', () => {
+          syncFromInputs();
+          switchMainTab('panel-drawings');
+        });
+      }
+
+      const logoInput = document.getElementById('dpLogoInput');
+      const logoPreview = document.getElementById('dpLogoPreview');
+      const logoClear = document.getElementById('dpLogoClear');
+
+      if (logoInput) {
+        logoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            projectData.logoDataUrl = ev.target.result;
+            logoPreview.innerHTML = `<img src="${projectData.logoDataUrl}" alt="โลโก้">`;
+            renderAllTitleBlocks();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (logoClear) {
+        logoClear.addEventListener('click', () => {
+          projectData.logoDataUrl = '';
+          if (logoInput) logoInput.value = '';
+          logoPreview.textContent = 'ยังไม่มีโลโก้';
+          renderAllTitleBlocks();
+        });
+      }
+
+      renderAllTitleBlocks();
+    })();
+
+    // Main Mode Tab Switching
+    let activeMainTab = 'panel-drawings';
+    function switchMainTab(tabId) {
+      activeMainTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.app-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+      if (tabId === 'panel-locate' && typeof renderLocateMap === 'function') {
+        requestAnimationFrame(() => {
+          loadLocateTiles();
+          renderLocateMap();
+        });
+      }
+      if (tabId === 'panel-drawings' && typeof render3DModel === 'function') {
+        requestAnimationFrame(render3DModel);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
+    });
+
+    // 2. Sheet Filter Navigation (inside TAB 3: Drawings)
+    const navButtons = document.querySelectorAll('.sub-toolbar .nav-btn');
+    const drawingSheets = document.querySelectorAll('#sheetsWorkspace .sheet');
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.target;
+        drawingSheets.forEach((s) => {
+          if (target === 'all' || s.id === target) {
+            s.classList.remove('hidden');
+          } else {
+            s.classList.add('hidden');
+          }
+        });
+        if (typeof render3DModel === 'function') {
+          requestAnimationFrame(render3DModel);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // =========================================================================
+    // 2B. TAB ② LOCATE — INTERACTIVE SITE MAP & DRAWING CANVAS ENGINE (L-01)
+    // =========================================================================
+    const locateState = {
+      lat: 14.7325,
+      lng: 102.1640,
+      radiusM: 120,
+      siteLabel: 'บริเวณสถานที่ก่อสร้าง (โดยสังเขป)',
+      scale: '1:5000',
+      basemap: 'esri',
+      opacity: 1.0,
+      showCircle: true,
+      showCompass: true,
+      showGrid: true,
+      showLabel: true,
+      tool: 'select',
+      color: '#ef4444',
+      shapes: [],
+      draftShape: null,
+      draggingIdx: -1,
+      dragLast: null,
+      tiles: {},
+      tileLoadFailed: false
+    };
+
+    function scaleToZoom(scaleStr) {
+      if (scaleStr === '1:1000') return 18;
+      if (scaleStr === '1:2500') return 17;
+      if (scaleStr === '1:5000') return 16;
+      return 15; // 1:10000
+    }
+
+    function latLngToTileXY(lat, lng, z) {
+      const n = Math.pow(2, z);
+      const x = ((lng + 180) / 360) * n;
+      const latRad = (lat * Math.PI) / 180;
+      const y = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+      return { x, y };
+    }
+
+    function metersPerPixel(lat, z) {
+      return (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, z);
+    }
+
+    function loadLocateTiles() {
+      locateState.tiles = {};
+      locateState.tileLoadFailed = false;
+      if (locateState.basemap === 'vector') {
+        renderLocateMap();
+        return;
+      }
+      const z = scaleToZoom(locateState.scale);
+      const center = latLngToTileXY(locateState.lat, locateState.lng, z);
+      const cx = Math.floor(center.x);
+      const cy = Math.floor(center.y);
+      const maxTile = Math.pow(2, z);
+
+      for (let dx = -2; dx <= 2; dx++) {
+        for (let dy = -2; dy <= 2; dy++) {
+          const tx = (cx + dx + maxTile) % maxTile;
+          const ty = cy + dy;
+          if (ty < 0 || ty >= maxTile) continue;
+          const key = `${locateState.basemap}_${z}_${tx}_${ty}`;
+          const url = locateState.basemap === 'esri'
+            ? `about:invalid#zPythonSafez`
+            : `about:invalid#zPythonSafez`;
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            locateState.tiles[key] = img;
+            renderLocateMap();
+          };
+          img.onerror = () => {
+            locateState.tileLoadFailed = true;
+            renderLocateMap();
+          };
+          img.src = url;
+        }
+      }
+    }
+
+    function drawVectorFallbackMap(ctx, W, H) {
+      // Clean schematic survey background when in Vector/Offline mode
+      ctx.fillStyle = '#edf3eb';
+      ctx.fillRect(0, 0, W, H);
+      // Subtle terrain blocks
+      ctx.fillStyle = '#dfe9da';
+      ctx.fillRect(W * 0.05, H * 0.08, W * 0.32, H * 0.36);
+      ctx.fillRect(W * 0.58, H * 0.52, W * 0.35, H * 0.38);
+      // Schematic canal/stream
+      ctx.strokeStyle = '#93c5fd';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.78);
+      ctx.bezierCurveTo(W * 0.3, H * 0.72, W * 0.65, H * 0.88, W, H * 0.70);
+      ctx.stroke();
+      // Schematic main road
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(W * 0.36, 0);
+      ctx.lineTo(W * 0.44, H);
+      ctx.stroke();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(W * 0.36, 0);
+      ctx.lineTo(W * 0.44, H);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function drawLocateShape(ctx, s, W, H) {
+      ctx.save();
+      ctx.strokeStyle = s.color || '#ef4444';
+      ctx.fillStyle = s.color || '#ef4444';
+      ctx.lineWidth = 3;
+      const px = (nx) => nx * W;
+      const py = (ny) => ny * H;
+
+      if (s.type === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(px(s.x1), py(s.y1));
+        ctx.lineTo(px(s.x2), py(s.y2));
+        ctx.stroke();
+      } else if (s.type === 'rect') {
+        const x = px(Math.min(s.x1, s.x2));
+        const y = py(Math.min(s.y1, s.y2));
+        const w = Math.abs(px(s.x2) - px(s.x1));
+        const h = Math.abs(py(s.y2) - py(s.y1));
+        ctx.fillStyle = s.color + '28';
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+      } else if (s.type === 'circle') {
+        const cx = px(s.x1), cy = py(s.y1);
+        const r = Math.hypot(px(s.x2) - cx, py(s.y2) - cy);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = s.color + '24';
+        ctx.fill();
+        ctx.stroke();
+      } else if (s.type === 'polygon' && s.pts && s.pts.length > 0) {
+        ctx.beginPath();
+        ctx.moveTo(px(s.pts[0].x), py(s.pts[0].y));
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(px(s.pts[i].x), py(s.pts[i].y));
+        if (s.closed) ctx.closePath();
+        ctx.fillStyle = s.color + '26';
+        if (s.closed) ctx.fill();
+        ctx.stroke();
+      } else if (s.type === 'text') {
+        const x = px(s.x), y = py(s.y);
+        ctx.font = '700 15px Sarabun, sans-serif';
+        const tw = ctx.measureText(s.text).width;
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillRect(x - 6, y - 16, tw + 12, 23);
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x - 6, y - 16, tw + 12, 23);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(s.text, x, y);
+      } else if (s.type === 'pin') {
+        const x = px(s.x), y = py(s.y);
+        ctx.beginPath();
+        ctx.arc(x, y - 14, 9, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x - 5, y - 7);
+        ctx.lineTo(x + 5, y - 7);
+        ctx.lineTo(x, y);
+        ctx.closePath();
+        ctx.fill();
+        if (s.text) {
+          ctx.font = '700 13.5px Sarabun, sans-serif';
+          const tw = ctx.measureText(s.text).width;
+          ctx.fillStyle = 'rgba(15,23,42,0.85)';
+          ctx.fillRect(x - tw / 2 - 6, y - 42, tw + 12, 20);
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(s.text, x, y - 27);
+        }
+      }
+      ctx.restore();
+    }
+
+    function renderLocateMap(targetCanvas) {
+      const canvas = targetCanvas || document.getElementById('locateCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!targetCanvas && (rect.width < 10 || rect.height < 10)) return;
+
+      const W = targetCanvas ? canvas.width : Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 2));
+      const H = targetCanvas ? canvas.height : Math.round(rect.height * Math.min(window.devicePixelRatio || 1, 2));
+      if (!targetCanvas) {
+        canvas.width = W;
+        canvas.height = H;
+      }
+      const dpr = targetCanvas ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const cw = W / dpr;
+      const ch = H / dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const z = scaleToZoom(locateState.scale);
+      const center = latLngToTileXY(locateState.lat, locateState.lng, z);
+      const cx = Math.floor(center.x);
+      const cy = Math.floor(center.y);
+      const offX = (center.x - cx) * 256;
+      const offY = (center.y - cy) * 256;
+      const maxTile = Math.pow(2, z);
+
+      // 1. Basemap
+      ctx.save();
+      ctx.globalAlpha = locateState.opacity;
+      let drewTile = false;
+      if (locateState.basemap !== 'vector') {
+        for (let dx = -2; dx <= 2; dx++) {
+          for (let dy = -2; dy <= 2; dy++) {
+            const tx = (cx + dx + maxTile) % maxTile;
+            const ty = cy + dy;
+            const key = `${locateState.basemap}_${z}_${tx}_${ty}`;
+            const img = locateState.tiles[key];
+            if (img && img.complete && img.naturalWidth > 0) {
+              const px = cw / 2 - offX + dx * 256;
+              const py = ch / 2 - offY + dy * 256;
+              ctx.drawImage(img, px, py, 256, 256);
+              drewTile = true;
+            }
+          }
+        }
+      }
+      if (!drewTile) {
+        drawVectorFallbackMap(ctx, cw, ch);
+      }
+      ctx.restore();
+
+      // 2. Coordinate Grid Lines
+      if (locateState.showGrid) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+        ctx.lineWidth = 1;
+        const step = 90;
+        for (let x = step; x < cw; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke();
+        }
+        for (let y = step; y < ch; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 3. Site Boundary Dashed Circle
+      const mpp = metersPerPixel(locateState.lat, z);
+      const radPx = Math.max(24, Math.min(Math.min(cw, ch) * 0.44, locateState.radiusM / mpp));
+      if (locateState.showCircle) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cw / 2, ch / 2, radPx, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.10)';
+        ctx.fill();
+        ctx.setLineDash([10, 7]);
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Center crosshair
+        ctx.beginPath();
+        ctx.moveTo(cw / 2 - 10, ch / 2); ctx.lineTo(cw / 2 + 10, ch / 2);
+        ctx.moveTo(cw / 2, ch / 2 - 10); ctx.lineTo(cw / 2, ch / 2 + 10);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Site Label Pill
+      if (locateState.showLabel && locateState.siteLabel) {
+        ctx.save();
+        ctx.font = '700 15px Sarabun, sans-serif';
+        const tw = ctx.measureText(locateState.siteLabel).width;
+        const lx = cw / 2;
+        const ly = Math.max(30, ch / 2 - radPx - 14);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.fillRect(lx - tw / 2 - 10, ly - 17, tw + 20, 24);
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(lx - tw / 2 - 10, ly - 17, tw + 20, 24);
+        ctx.fillStyle = '#991b1b';
+        ctx.textAlign = 'center';
+        ctx.fillText(locateState.siteLabel, lx, ly);
+        ctx.restore();
+      }
+
+      // 5. User-Drawn Shapes
+      locateState.shapes.forEach((s) => drawLocateShape(ctx, s, cw, ch));
+      if (locateState.draftShape) drawLocateShape(ctx, locateState.draftShape, cw, ch);
+
+      // 6. North Compass Rose (Top-Right)
+      if (locateState.showCompass) {
+        ctx.save();
+        const nx = cw - 44, ny = 46;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 28, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(nx, ny - 22); ctx.lineTo(nx + 7, ny + 2); ctx.lineTo(nx, ny - 4); ctx.closePath();
+        ctx.fillStyle = '#dc2626'; ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(nx, ny - 22); ctx.lineTo(nx - 7, ny + 2); ctx.lineTo(nx, ny - 4); ctx.closePath();
+        ctx.fillStyle = '#0f172a'; ctx.fill();
+        ctx.font = '700 13px Sarabun, sans-serif';
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.fillText('N', nx, ny + 18);
+        ctx.restore();
+      }
+
+      // 7. Bottom Coordinate & Scale Bar Banner
+      ctx.save();
+      const coordTxt = `พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | รัศมี ${locateState.radiusM} ม. | มาตราส่วน ${locateState.scale}`;
+      ctx.font = '700 13px Sarabun, sans-serif';
+      const cwTxt = ctx.measureText(coordTxt).width;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+      ctx.fillRect(10, ch - 34, cwTxt + 20, 24);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(coordTxt, 20, ch - 18);
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    // Bind LOCATE Controls & Interactive Canvas Drawing
+    (function initLocateTab() {
+      const canvas = document.getElementById('locateCanvas');
+      if (!canvas) return;
+      const statusEl = document.getElementById('locateStatus');
+
+      function updateFromControls(reloadTiles = false) {
+        const lat = parseFloat(document.getElementById('locLat').value);
+        const lng = parseFloat(document.getElementById('locLng').value);
+        const rad = parseFloat(document.getElementById('locRadius').value);
+        if (!Number.isNaN(lat)) locateState.lat = Math.max(-85, Math.min(85, lat));
+        if (!Number.isNaN(lng)) locateState.lng = Math.max(-180, Math.min(180, lng));
+        if (!Number.isNaN(rad)) locateState.radiusM = Math.max(10, rad);
+        locateState.siteLabel = document.getElementById('locSiteLabel').value;
+        locateState.scale = document.getElementById('locScale').value;
+        locateState.basemap = document.getElementById('locBasemap').value;
+        const op = parseInt(document.getElementById('locOpacity').value, 10);
+        locateState.opacity = op / 100;
+        document.getElementById('locOpacityVal').textContent = op + '%';
+        locateState.showCircle = document.getElementById('chkLocCircle').checked;
+        locateState.showCompass = document.getElementById('chkLocCompass').checked;
+        locateState.showGrid = document.getElementById('chkLocGrid').checked;
+        locateState.showLabel = document.getElementById('chkLocLabel').checked;
+        locateState.color = document.getElementById('locDrawColor').value;
+        renderAllTitleBlocks();
+        if (reloadTiles) loadLocateTiles();
+        else renderLocateMap();
+      }
+
+      document.getElementById('btnLocUpdate').addEventListener('click', () => updateFromControls(true));
+      document.getElementById('btnLocResetCenter').addEventListener('click', () => {
+        document.getElementById('locLat').value = '14.7325';
+        document.getElementById('locLng').value = '102.1640';
+        document.getElementById('locRadius').value = '120';
+        updateFromControls(true);
+      });
+      ['locScale', 'locBasemap'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => updateFromControls(true));
+      });
+      ['locOpacity', 'locSiteLabel', 'chkLocCircle', 'chkLocCompass', 'chkLocGrid', 'chkLocLabel', 'locDrawColor'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => updateFromControls(false));
+      });
+
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tool-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          locateState.tool = btn.dataset.tool;
+          locateState.draftShape = null;
+          if (statusEl) {
+            const tips = {
+              select: 'โหมดเลือก/ย้าย: ลากวัตถุที่วาดไว้เพื่อย้ายตำแหน่ง',
+              line: 'โหมดวาดเส้น: กดค้างและลากบนแผนที่เพื่อวาดเส้นทาง',
+              polygon: 'โหมดหลายเหลี่ยม: คลิกทีละจุดแล้วดับเบิลคลิกเพื่อปิดรูป',
+              rect: 'โหมดสี่เหลี่ยม: กดค้างและลากเพื่อวาดกรอบพื้นที่',
+              circle: 'โหมดวงกลม: กดค้างที่จุดศูนย์กลางแล้วลากขยายรัศมี',
+              text: 'โหมดข้อความ: คลิกบนแผนที่เพื่อวางข้อความที่พิมพ์ไว้ในช่องด้านบน',
+              pin: 'โหมดหมุด/สัญลักษณ์: คลิกบนแผนที่เพื่อปักหมุดพร้อมชื่อจุด'
+            };
+            statusEl.textContent = tips[locateState.tool] || '';
+          }
+          renderLocateMap();
+        });
+      });
+
+      document.getElementById('btnLocUndo').addEventListener('click', () => {
+        locateState.shapes.pop();
+        locateState.draftShape = null;
+        renderLocateMap();
+      });
+
+      document.getElementById('btnLocClearDraw').addEventListener('click', () => {
+        locateState.shapes = [];
+        locateState.draftShape = null;
+        renderLocateMap();
+      });
+
+      function getNormPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+        };
+      }
+
+      function hitTestShape(p) {
+        for (let i = locateState.shapes.length - 1; i >= 0; i--) {
+          const s = locateState.shapes[i];
+          if (s.type === 'text' || s.type === 'pin') {
+            if (Math.hypot(p.x - s.x, p.y - s.y) < 0.06) return i;
+          } else if (s.type === 'line' || s.type === 'rect' || s.type === 'circle') {
+            const cx = (s.x1 + s.x2) / 2, cy = (s.y1 + s.y2) / 2;
+            if (Math.hypot(p.x - cx, p.y - cy) < 0.08) return i;
+          }
+        }
+        return -1;
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        const p = getNormPos(e);
+        const col = document.getElementById('locDrawColor').value;
+        const txt = document.getElementById('locTextInput').value.trim() || 'จุดตั้งอาคาร';
+
+        if (locateState.tool === 'select') {
+          locateState.draggingIdx = hitTestShape(p);
+          locateState.dragLast = p;
+        } else if (locateState.tool === 'text') {
+          locateState.shapes.push({ type: 'text', x: p.x, y: p.y, text: txt, color: col });
+          renderLocateMap();
+        } else if (locateState.tool === 'pin') {
+          locateState.shapes.push({ type: 'pin', x: p.x, y: p.y, text: txt, color: col });
+          renderLocateMap();
+        } else if (locateState.tool === 'polygon') {
+          if (!locateState.draftShape || locateState.draftShape.type !== 'polygon') {
+            locateState.draftShape = { type: 'polygon', pts: [p], closed: false, color: col };
+          } else {
+            locateState.draftShape.pts.push(p);
+          }
+          renderLocateMap();
+        } else {
+          locateState.draftShape = { type: locateState.tool, x1: p.x, y1: p.y, x2: p.x, y2: p.y, color: col };
+          renderLocateMap();
+        }
+      });
+
+      canvas.addEventListener('mousemove', (e) => {
+        const p = getNormPos(e);
+        if (locateState.tool === 'select' && locateState.draggingIdx >= 0 && locateState.dragLast) {
+          const dx = p.x - locateState.dragLast.x;
+          const dy = p.y - locateState.dragLast.y;
+          const s = locateState.shapes[locateState.draggingIdx];
+          if (s.type === 'text' || s.type === 'pin') { s.x += dx; s.y += dy; }
+          else if (s.x1 !== undefined) { s.x1 += dx; s.y1 += dy; s.x2 += dx; s.y2 += dy; }
+          locateState.dragLast = p;
+          renderLocateMap();
+        } else if (locateState.draftShape && locateState.draftShape.type !== 'polygon') {
+          locateState.draftShape.x2 = p.x;
+          locateState.draftShape.y2 = p.y;
+          renderLocateMap();
+        }
+      });
+
+      canvas.addEventListener('mouseup', () => {
+        if (locateState.tool === 'select') {
+          locateState.draggingIdx = -1;
+          locateState.dragLast = null;
+        } else if (locateState.draftShape && locateState.draftShape.type !== 'polygon') {
+          locateState.shapes.push(locateState.draftShape);
+          locateState.draftShape = null;
+          renderLocateMap();
+        }
+      });
+
+      canvas.addEventListener('dblclick', () => {
+        if (locateState.draftShape && locateState.draftShape.type === 'polygon' && locateState.draftShape.pts.length >= 3) {
+          locateState.draftShape.closed = true;
+          locateState.shapes.push(locateState.draftShape);
+          locateState.draftShape = null;
+          renderLocateMap();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (activeMainTab === 'panel-locate') renderLocateMap();
+      });
+    })();
+
+    // =========================================================================
+    // 3. EXPORT PNG (Active Drawing Sheet or LOCATE Map Sheet) & PRINT PDF
+    // =========================================================================
+    document.getElementById('btnPrintPdf').addEventListener('click', () => {
+      window.print();
+    });
+
+    function getActiveExportSheet() {
+      if (activeMainTab === 'panel-locate') return document.getElementById('sheet-l01');
+      const visible = Array.from(document.querySelectorAll('#sheetsWorkspace .sheet')).filter((s) => !s.classList.contains('hidden'));
+      return visible[0] || document.getElementById('sheet-a01');
+    }
+
+    document.getElementById('btnExportPng').addEventListener('click', async () => {
+      const sheet = getActiveExportSheet();
+      if (!sheet) return;
+      const sheetNo = sheet.dataset.sheet || 'SHEET';
+      const outW = 1680, outH = 1188; // A3 Landscape crisp ratio
+      const off = document.createElement('canvas');
+      off.width = outW;
+      off.height = outH;
+      const ctx = off.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+
+      // Frame border
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 26, outW - 74, outH - 52);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(56, 34, outW - 90, outH - 68);
+
+      const drawW = outW - 380;
+      const drawH = outH - 88;
+      const tbX = 56 + drawW + 12;
+      const tbW = outW - 34 - tbX;
+
+      // Render Main Content (Canvas or SVG or BOQ Table text)
+      const innerCanvas = sheet.querySelector('canvas');
+      const innerSvg = sheet.querySelector('svg');
+
+      if (innerCanvas) {
+        try {
+          ctx.drawImage(innerCanvas, 66, 44, drawW - 10, drawH);
+        } catch (err) {
+          // If cross-origin satellite tiles taint canvas, re-render offline vector fallback cleanly
+          const tmp = document.createElement('canvas');
+          tmp.width = drawW - 10;
+          tmp.height = drawH;
+          const prevBase = locateState.basemap;
+          locateState.basemap = 'vector';
+          renderLocateMap(tmp);
+          locateState.basemap = prevBase;
+          ctx.drawImage(tmp, 66, 44);
+        }
+      } else if (innerSvg) {
+        const xml = new XMLSerializer().serializeToString(innerSvg);
+        const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 66, 44, drawW - 10, drawH);
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); resolve(); };
+          img.src = url;
+        });
+      } else {
+        // BOQ Sheet Q-01 / Q-02 table export to canvas
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 24px Sarabun, sans-serif';
+        const titleEl = sheet.querySelector('.boq-head-title');
+        if (titleEl) ctx.fillText(titleEl.textContent, 76, 82);
+        let y = 122;
+        sheet.querySelectorAll('table.boq-table tr').forEach((tr) => {
+          const cells = Array.from(tr.querySelectorAll('th, td')).map((c) => c.textContent.trim());
+          ctx.font = cells.length === 1 ? '700 17px Sarabun, sans-serif' : '500 15px Sarabun, sans-serif';
+          ctx.fillStyle = cells.length === 1 ? '#1e293b' : '#0f172a';
+          ctx.fillText(cells.join('  |  '), 76, y);
+          y += 30;
+        });
+      }
+
+      // Draw Title Block on the right
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(tbX, 34, tbW, outH - 68);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 20px Sarabun, sans-serif';
+      ctx.fillText(projectData.dept.slice(0, 26), tbX + 14, 78);
+      ctx.font = '600 14px Sarabun, sans-serif';
+      ctx.fillStyle = '#334155';
+      ctx.fillText('พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522', tbX + 14, 102);
+
+      const tbMeta = sheet.querySelector('.title-block');
+      const tbTitle = tbMeta ? tbMeta.dataset.tbTitle : '';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 16px Sarabun, sans-serif';
+      ctx.fillText('โครงการ:', tbX + 14, 150);
+      ctx.font = '500 15px Sarabun, sans-serif';
+      ctx.fillText(projectData.projectName.slice(0, 32), tbX + 14, 174);
+      ctx.fillText('เขียนแบบ: ' + (projectData.drafterName || '........................'), tbX + 14, 240);
+      ctx.fillText('วิศวกร: ' + (projectData.engName || '........................'), tbX + 14, 290);
+      ctx.fillText('ตรวจสอบ: ' + (projectData.checkerName || '........................'), tbX + 14, 340);
+      ctx.fillText('เห็นชอบ: ' + (projectData.endorseName || '........................'), tbX + 14, 390);
+      ctx.fillText('อนุมัติ: ' + (projectData.approveName || '........................'), tbX + 14, 440);
+      ctx.font = '700 17px Sarabun, sans-serif';
+      ctx.fillText(tbTitle.slice(0, 28), tbX + 14, outH - 150);
+      ctx.font = '700 32px Sarabun, sans-serif';
+      ctx.fillText(`${sheetNo} / 08`, tbX + 75, outH - 65);
+
+      const a = document.createElement('a');
+      a.href = off.toDataURL('image/png');
+      a.download = `Construction_Drawing_${sheetNo}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    // =========================================================================
+    // 4. Client-Side Thai UTF-8 AutoCAD 2007+ (AC1021) DXF Generator (L-01..Q-02)
+    // =========================================================================
+    function generateThaiDXF() {
+      const entities = [];
+      const layers = {
+        TITLEBLOCK: 7, GRID: 8, WALL: 7, DOOR_WIN: 4, DIM: 2,
+        TEXT: 7, STRUCT_FND: 5, STRUCT_COL: 1, STRUCT_BEAM: 6, STRUCT_ROOF: 3, TABLE: 7, LOCATE: 1
+      };
+      const line = (x1, y1, x2, y2, layer = '0') => {
+        entities.push(`0\nLINE\n8\n${layer}\n10\n${x1.toFixed(2)}\n20\n${y1.toFixed(2)}\n30\n0.0\n11\n${x2.toFixed(2)}\n21\n${y2.toFixed(2)}\n31\n0.0\n`);
+      };
+      const rect = (x, y, w, h, layer = '0') => {
+        line(x, y, x + w, y, layer);
+        line(x + w, y, x + w, y + h, layer);
+        line(x + w, y + h, x, y + h, layer);
+        line(x, y + h, x, y, layer);
+      };
+      const circle = (cx, cy, r, layer = '0') => {
+        entities.push(`0\nCIRCLE\n8\n${layer}\n10\n${cx.toFixed(2)}\n20\n${cy.toFixed(2)}\n30\n0.0\n40\n${r.toFixed(2)}\n`);
+      };
+      const text = (x, y, str, h = 3.8, layer = 'TEXT') => {
+        String(str).split('\n').forEach((ln, idx) => {
+          const yy = y - idx * (h * 1.45);
+          entities.push(`0\nTEXT\n8\n${layer}\n7\nTHAI_STYLE\n10\n${x.toFixed(2)}\n20\n${yy.toFixed(2)}\n30\n0.0\n40\n${h.toFixed(2)}\n1\n${ln}\n`);
+        });
+      };
+
+      const drawTB = (dx, no, title, scTxt) => {
+        rect(dx + 20, 10, 390, 277, 'TITLEBLOCK');
+        rect(dx + 22, 12, 386, 273, 'TITLEBLOCK');
+        const tbx = dx + 334;
+        rect(tbx, 12, 74, 273, 'TITLEBLOCK');
+        [260, 230, 200, 165, 130, 95, 60, 35].forEach((yd) => line(tbx, yd, tbx + 74, yd, 'TITLEBLOCK'));
+        text(tbx + 3, 275, projectData.dept || 'กองช่าง / แบบยื่นขออนุญาต', 3.6);
+        text(tbx + 3, 266, 'พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522', 2.6);
+        text(tbx + 3, 252, (projectData.projectName || '').slice(0, 28), 2.8);
+        text(tbx + 3, 222, 'เขียนแบบ: ' + (projectData.drafterName || '___________'), 2.7);
+        text(tbx + 3, 190, 'วิศวกร: ' + (projectData.engName || '___________'), 2.7);
+        text(tbx + 3, 155, 'ตรวจสอบ: ' + (projectData.checkerName || '___________'), 2.7);
+        text(tbx + 3, 120, 'อนุมัติ: ' + (projectData.approveName || '___________'), 2.7);
+        text(tbx + 3, 84, title, 3.4);
+        text(tbx + 3, 50, `มาตราส่วน: ${scTxt}`, 3.1);
+        text(tbx + 10, 20, `แผ่นที่ ${no} / 08`, 5.0);
+      };
+
+      const drawGrids = (ox, oy, sc) => {
+        const ext = 1.1 * sc, r = 4.6;
+        [['A', 0], ['B', 3], ['C', 6]].forEach(([lbl, xm]) => {
+          const px = ox + xm * sc;
+          line(px, oy - ext, px, oy + 6 * sc + ext, 'GRID');
+          circle(px, oy + 6 * sc + ext + r, r, 'GRID');
+          text(px - 1.5, oy + 6 * sc + ext + r - 1.6, lbl, 3.6);
+          circle(px, oy - ext - r, r, 'GRID');
+          text(px - 1.5, oy - ext - r - 1.6, lbl, 3.6);
+        });
+        [['3', 0], ['2', 3], ['1', 6]].forEach(([lbl, ym]) => {
+          const py = oy + ym * sc;
+          line(ox - ext, py, ox + 6 * sc + ext, py, 'GRID');
+          circle(ox - ext - r, py, r, 'GRID');
+          text(ox - ext - r - 1.5, py - 1.6, lbl, 3.6);
+          circle(ox + 6 * sc + ext + r, py, r, 'GRID');
+          text(ox + 6 * sc + ext + r - 1.5, py - 1.6, lbl, 3.6);
+        });
+      };
+
+      // Sheet L-01: LOCATE Site Map (dx = -460)
+      drawTB(-460, 'L-01', 'ผังบริเวณและแผนที่สังเขป\nสถานที่ก่อสร้าง', locateState.scale);
+      rect(-460 + 28, 22, 300, 255, 'LOCATE');
+      circle(-460 + 178, 150, 62, 'LOCATE');
+      text(-460 + 115, 222, locateState.siteLabel || 'บริเวณสถานที่ก่อสร้าง', 4.0, 'TEXT');
+      text(-460 + 34, 30, `พิกัด: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | รัศมี ${locateState.radiusM} ม.`, 3.4, 'TEXT');
+      locateState.shapes.forEach((s) => {
+        const mx = (nx) => -460 + 28 + nx * 300;
+        const my = (ny) => 22 + (1 - ny) * 255;
+        if (s.type === 'line') line(mx(s.x1), my(s.y1), mx(s.x2), my(s.y2), 'LOCATE');
+        else if (s.type === 'rect') rect(Math.min(mx(s.x1), mx(s.x2)), Math.min(my(s.y1), my(s.y2)), Math.abs(mx(s.x2) - mx(s.x1)), Math.abs(my(s.y2) - my(s.y1)), 'LOCATE');
+        else if (s.type === 'circle') circle(mx(s.x1), my(s.y1), Math.hypot(mx(s.x2) - mx(s.x1), my(s.y2) - my(s.y1)), 'LOCATE');
+        else if (s.type === 'text' || s.type === 'pin') {
+          circle(mx(s.x), my(s.y), 3, 'LOCATE');
+          text(mx(s.x) + 4, my(s.y), s.text || 'หมุด', 3.2, 'TEXT');
+        }
+      });
+
+      // Sheet A-01
+      drawTB(0, 'A-01', 'แปลนพื้นสถาปัตยกรรม\nตารางประตู-หน้าต่าง', '1:50');
+      drawGrids(68, 92, 20);
+      rect(68 - 16, 92 - 16, 152, 152, 'GRID');
+      [[3,0,6,0],[6,0,6,6],[0,6,6,6],[0,4,0,6],[3,0,3,6],[3,3,6,3],[0,4,1.8,4],[1.8,4,1.8,6],[0,0,3,0],[0,0,0,4]].forEach(([a,b,c,d]) => line(68+a*20,92+b*20,68+c*20,92+d*20,'WALL'));
+      text(80, 126, 'ระเบียงหน้าบ้าน 9.00 ตร.ม.', 3.4);
+      text(138, 126, 'โถงอเนกประสงค์ 9.00 ตร.ม.', 3.4);
+      text(138, 186, 'ห้องนอนหลัก 9.00 ตร.ม.', 3.4);
+      text(72, 198, 'ห้องน้ำ 3.60 ตร.ม.', 3.1);
+      text(80, 56, 'แปลนพื้นสถาปัตยกรรม (มาตราส่วน 1 : 50)', 4.5);
+
+      // Sheet A-02
+      drawTB(460, 'A-02', 'รูปด้านและรูปตัด A-A\nงานสถาปัตยกรรม', '1:75');
+      const sc2 = 1000 / 75;
+      rect(510, 185, 6 * sc2, 3.3 * sc2, 'WALL');
+      rect(510 - 0.8 * sc2, 185 + 3.3 * sc2, 7.6 * sc2, 0.22 * sc2, 'STRUCT_ROOF');
+      text(516, 172, 'รูปด้านหน้า (1 : 75)', 4.0);
+      rect(655, 185, 6 * sc2, 2.9 * sc2, 'WALL');
+      line(655 - 0.8 * sc2, 185 + 3.35 * sc2, 655 + 6.8 * sc2, 185 + 2.85 * sc2, 'STRUCT_ROOF');
+      text(661, 172, 'รูปด้านขวา (1 : 75)', 4.0);
+      [0, 3, 6].forEach((cx) => {
+        rect(575 + (cx - 0.4) * sc2, 60 - 0.8 * sc2, 0.8 * sc2, 0.25 * sc2, 'STRUCT_FND');
+        rect(575 + (cx - 0.075) * sc2, 60 - 0.55 * sc2, 0.15 * sc2, 3.55 * sc2, 'STRUCT_COL');
+      });
+      rect(575, 60, 6 * sc2, 0.3 * sc2, 'STRUCT_BEAM');
+      rect(575 - 0.8 * sc2, 60 + 3.0 * sc2, 7.6 * sc2, 0.18 * sc2, 'STRUCT_ROOF');
+      text(585, 38, 'รูปตัด A-A (มาตราส่วน 1 : 75)', 4.2);
+
+      // Sheet S-01
+      drawTB(920, 'S-01', 'แปลนโครงสร้าง คสล.\nฐานราก เสา คาน พื้น', '1:50');
+      drawGrids(982, 95, 18);
+      [0, 3, 6].forEach((cx) => {
+        rect(982 + cx * 18 - 1.35, 95, 2.7, 108, 'STRUCT_BEAM');
+        rect(982, 95 + cx * 18 - 1.35, 108, 2.7, 'STRUCT_BEAM');
+        [0, 3, 6].forEach((cy) => {
+          rect(982 + cx * 18 - 7.2, 95 + cy * 18 - 7.2, 14.4, 14.4, 'STRUCT_FND');
+          rect(982 + cx * 18 - 1.35, 95 + cy * 18 - 1.35, 2.7, 2.7, 'STRUCT_COL');
+        });
+      });
+      text(985, 60, 'แปลนฐานราก F1 เสา C1 คาน B1 และพื้น S1 (1 : 50)', 4.2);
+
+      // Sheet S-02
+      drawTB(1380, 'S-02', 'แปลนโครงหลังคาเหล็ก\nกัลวาไนซ์และสเปก', '1:50');
+      drawGrids(1442, 95, 18);
+      rect(1442 - 14.4, 95 - 14.4, 136.8, 136.8, 'STRUCT_ROOF');
+      [0, 3, 6].forEach((cy) => line(1442 - 14.4, 95 + cy * 18, 1442 + 122.4, 95 + cy * 18, 'STRUCT_BEAM'));
+      [-0.8, 0, 1.5, 3, 4.5, 6, 6.8].forEach((cx) => line(1442 + cx * 18, 95 - 14.4, 1442 + cx * 18, 95 + 122.4, 'STRUCT_ROOF'));
+      text(1445, 60, 'แปลนโครงหลังคาเหล็กกล่องกัลวาไนซ์ (1 : 50)', 4.2);
+
+      // Sheets Q-01 & Q-02 from DOM tables
+      [['sheet-q01', 1840, 'Q-01', 'รายการปริมาณวัสดุ\nส่วนที่ 1 (STR/ARC)'],
+       ['sheet-q02', 2300, 'Q-02', 'รายการปริมาณวัสดุ\nส่วนที่ 2 (SAN/ELE/CON)']].forEach(([sid, dx, no, title]) => {
+        drawTB(dx, no, title, 'ไม่ระบุ');
+        text(dx + 26, 272, 'ตารางรายการประมาณการวัสดุก่อสร้าง (ไม่รวมราคาวัสดุ)', 4.5);
+        const rows = document.querySelectorAll(`#${sid} table.boq-table tr`);
+        const colW = [14, 18, 170, 24, 24, 52];
+        let y = 262;
+        rows.forEach((tr) => {
+          const cells = tr.querySelectorAll('th, td');
+          if (cells.length === 1) {
+            rect(dx + 26, y - 8, 302, 8, 'TABLE');
+            text(dx + 29, y - 5.5, cells[0].textContent.trim(), 3.1);
+            y -= 8;
+          } else {
+            let cx = dx + 26;
+            cells.forEach((td, i) => {
+              const w = colW[i] || 30;
+              rect(cx, y - 7.8, w, 7.8, 'TABLE');
+              text(cx + 2, y - 5.4, td.textContent.trim(), 2.8);
+              cx += w;
+            });
+            y -= 7.8;
+          }
+        });
+      });
+
+      let out = '0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$DWGCODEPAGE\n3\nANSI_874\n0\nENDSEC\n';
+      out += '0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nTHAI_STYLE\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n3.5\n3\ntahoma.ttf\n4\n\n0\nENDTAB\n';
+      out += `0\nTABLE\n2\nLAYER\n70\n${Object.keys(layers).length}\n`;
+      Object.entries(layers).forEach(([k, c]) => {
+        out += `0\nLAYER\n2\n${k}\n70\n0\n62\n${c}\n6\nCONTINUOUS\n`;
+      });
+      out += '0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';
+      out += entities.join('');
+      out += '0\nENDSEC\n0\nEOF\n';
+      return out;
+    }
+
+    document.getElementById('btnDownloadDxf').addEventListener('click', () => {
+      const dxfContent = generateThaiDXF();
+      const blob = new Blob([dxfContent], { type: 'application/dxf;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Building_Permit_Drawings_6x6m_TH.dxf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // 5. Interactive 3D Architectural & Structural Model Engine (Sheet 3D-01)
+    const m3dState = {
+      yaw: -0.68,       // radians around Y axis
+      pitch: 0.42,      // radians elevation
+      zoom: 1.0,
+      hideRoof: false,
+      structOnly: false,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function roofHeightAtZ(z) {
+      // z = -3 (Rear Grid 1) -> 2.90m, z = +3 (Front Grid 3) -> 3.30m
+      return 3.10 + (z / 3.0) * 0.20;
+    }
+
+    function createBoxFaces(cx, cy, cz, sx, sy, sz, color, stroke = '#1e293b', opacity = 1) {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const v = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+      ];
+      const quads = [
+        { idx: [4, 5, 6, 7], n: [0, 0, 1] },  // front
+        { idx: [1, 0, 3, 2], n: [0, 0, -1] }, // back
+        { idx: [5, 1, 2, 6], n: [1, 0, 0] },  // right
+        { idx: [0, 4, 7, 3], n: [-1, 0, 0] }, // left
+        { idx: [3, 7, 6, 2], n: [0, 1, 0] },  // top
+        { idx: [0, 1, 5, 4], n: [0, -1, 0] }  // bottom
+      ];
+      return quads.map((q) => ({
+        pts: q.idx.map((i) => v[i]),
+        normal: q.n,
+        color,
+        stroke,
+        opacity
+      }));
+    }
+
+    function createSlopedRoofFaces(x1, x2, z1, z2, yOff, thick, color, stroke = '#0f172a') {
+      const y1b = roofHeightAtZ(z1) + yOff;
+      const y2b = roofHeightAtZ(z2) + yOff;
+      const y1t = y1b + thick;
+      const y2t = y2b + thick;
+      const v = [
+        [x1, y1b, z1], [x2, y1b, z1], [x2, y1t, z1], [x1, y1t, z1],
+        [x1, y2b, z2], [x2, y2b, z2], [x2, y2t, z2], [x1, y2t, z2]
+      ];
+      const quads = [
+        { idx: [4, 5, 6, 7], n: [0, 0, 1] },
+        { idx: [1, 0, 3, 2], n: [0, 0, -1] },
+        { idx: [5, 1, 2, 6], n: [1, 0, 0] },
+        { idx: [0, 4, 7, 3], n: [-1, 0, 0] },
+        { idx: [3, 7, 6, 2], n: [0, 0.99, -0.07] },
+        { idx: [0, 1, 5, 4], n: [0, -0.99, 0.07] }
+      ];
+      return quads.map((q) => ({
+        pts: q.idx.map((i) => v[i]),
+        normal: q.n,
+        color,
+        stroke,
+        opacity: 1
+      }));
+    }
+
+    function shadeHex(hex, factor) {
+      const h = hex.replace('#', '');
+      const r = Math.min(255, Math.max(0, Math.round(parseInt(h.substring(0, 2), 16) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(parseInt(h.substring(2, 4), 16) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round(parseInt(h.substring(4, 6), 16) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function buildHouse3DFaces() {
+      const faces = [];
+      const grids = [-3, 0, 3];
+
+      // Ground plane reference (subtle grass/soil base)
+      faces.push({
+        pts: [[-4.8, 0, -4.8], [4.8, 0, -4.8], [4.8, 0, 4.8], [-4.8, 0, 4.8]],
+        normal: [0, 1, 0],
+        color: '#e2e8f0',
+        stroke: '#94a3b8',
+        opacity: 0.75
+      });
+
+      // 1. 9 Spread Footings F1 (0.80x0.80x0.25 at y = -0.80..-0.55) & Pedestals
+      grids.forEach((gx) => {
+        grids.forEach((gz) => {
+          faces.push(...createBoxFaces(gx, -0.675, gz, 0.80, 0.25, 0.80, '#64748b', '#1e293b'));
+          faces.push(...createBoxFaces(gx, -0.275, gz, 0.16, 0.55, 0.16, '#94a3b8', '#334155'));
+        });
+      });
+
+      // 2. Ground Beams B1 (0.15x0.30) along all 3x3 grids
+      grids.forEach((g) => {
+        faces.push(...createBoxFaces(0, 0.15, g, 6.15, 0.30, 0.15, '#94a3b8', '#334155'));
+        faces.push(...createBoxFaces(g, 0.15, 0, 0.15, 0.30, 6.15, '#94a3b8', '#334155'));
+      });
+
+      // 3. Slab on Ground S1 (Living/Bedroom +0.30, Terrace/Utility +0.25, Bath +0.25)
+      if (!m3dState.structOnly) {
+        faces.push(...createBoxFaces(1.5, 0.25, 0, 3.0, 0.10, 6.0, '#f1f5f9', '#475569'));      // Right (Living+Bedroom)
+        faces.push(...createBoxFaces(-1.5, 0.20, 1.5, 3.0, 0.10, 3.0, '#e2e8f0', '#475569'));   // Front-Left Terrace
+        faces.push(...createBoxFaces(-1.5, 0.20, -1.5, 3.0, 0.10, 3.0, '#cbd5e1', '#475569'));  // Rear-Left Utility
+        faces.push(...createBoxFaces(-2.1, 0.21, -2.0, 1.8, 0.10, 2.0, '#bae6fd', '#0284c7'));  // Bathroom tile
+      } else {
+        faces.push(...createBoxFaces(0, 0.25, 0, 6.0, 0.08, 6.0, '#cbd5e1', '#64748b', 0.45));
+      }
+
+      // 4. 9 RC Columns C1 (0.15x0.15, from +0.30 up to sloped roof height)
+      grids.forEach((gx) => {
+        grids.forEach((gz) => {
+          const topY = roofHeightAtZ(gz);
+          const h = topY - 0.30;
+          faces.push(...createBoxFaces(gx, 0.30 + h / 2, gz, 0.16, h, 0.16, '#cbd5e1', '#0f172a'));
+        });
+      });
+
+      // 5. Architectural Walls, Doors & Windows (hidden in structural-only mode)
+      if (!m3dState.structOnly) {
+        const wallCol = '#f8fafc';
+        const wallEdge = '#334155';
+        // Front Living Wall (x=0..3, z=3, height 3.00m)
+        faces.push(...createBoxFaces(1.5, 1.80, 3.0, 2.86, 3.00, 0.10, wallCol, wallEdge));
+        // Right Exterior Wall (x=3, z=-3..3, avg height 2.80m)
+        faces.push(...createBoxFaces(3.0, 1.70, 0.0, 0.10, 2.80, 5.86, wallCol, wallEdge));
+        // Rear Exterior Wall (x=-3..3, z=-3, height 2.60m)
+        faces.push(...createBoxFaces(0.0, 1.60, -3.0, 5.86, 2.60, 0.10, wallCol, wallEdge));
+        // Mid Wall Grid B (x=0, z=-3..3, height 2.75m)
+        faces.push(...createBoxFaces(0.0, 1.675, 0.0, 0.10, 2.75, 5.86, wallCol, wallEdge));
+        // Living / Bedroom Partition (x=0..3, z=0, height 2.80m)
+        faces.push(...createBoxFaces(1.5, 1.70, 0.0, 2.86, 2.80, 0.10, wallCol, wallEdge));
+        // Bathroom Walls (x=-3..-1.2, z=-3..-1.0, height 2.60m)
+        faces.push(...createBoxFaces(-3.0, 1.60, -2.0, 0.10, 2.60, 1.90, wallCol, wallEdge));
+        faces.push(...createBoxFaces(-2.1, 1.60, -1.0, 1.80, 2.60, 0.10, wallCol, wallEdge));
+        faces.push(...createBoxFaces(-1.2, 1.60, -2.0, 0.10, 2.60, 1.90, wallCol, wallEdge));
+
+        // Low Parapet Walls (H=0.90m) for Terrace & Utility
+        faces.push(...createBoxFaces(-1.5, 0.70, 3.0, 2.86, 0.90, 0.10, '#e2e8f0', wallEdge));
+        faces.push(...createBoxFaces(-3.0, 0.70, 1.0, 0.10, 0.90, 3.90, '#e2e8f0', wallEdge));
+
+        // Doors D1 (Front Living & Bedroom) & D2 (Bath)
+        faces.push(...createBoxFaces(0.90, 1.30, 3.06, 0.80, 2.00, 0.05, '#93c5fd', '#1e40af'));
+        faces.push(...createBoxFaces(0.75, 1.30, 0.06, 0.80, 2.00, 0.05, '#93c5fd', '#1e40af'));
+        faces.push(...createBoxFaces(-1.75, 1.15, -0.94, 0.70, 1.80, 0.05, '#93c5fd', '#1e40af'));
+
+        // Windows W1 (Front Living, Right Bedroom, Rear Bedroom)
+        faces.push(...createBoxFaces(2.10, 1.75, 3.06, 1.00, 1.10, 0.05, '#bae6fd', '#0369a1'));
+        faces.push(...createBoxFaces(3.06, 1.75, -1.50, 0.05, 1.10, 1.00, '#bae6fd', '#0369a1'));
+        faces.push(...createBoxFaces(1.50, 1.75, -3.06, 1.00, 1.10, 0.05, '#bae6fd', '#0369a1'));
+      }
+
+      // 6. Galvanized Steel Roof Framing (Tie Beams, Rafters, Purlins)
+      if (!m3dState.hideRoof || m3dState.structOnly) {
+        // Tie Beams (อะเส 4"x2") along Grid 1, 2, 3
+        grids.forEach((gz) => {
+          const y = roofHeightAtZ(gz) + 0.06;
+          faces.push(...createBoxFaces(0, y, gz, 7.60, 0.11, 0.06, '#dc2626', '#7f1d1d'));
+        });
+        // Rafters (จันทัน 4"x2" @1.50m)
+        [-3.8, -3.0, -1.5, 0.0, 1.5, 3.0, 3.8].forEach((rx) => {
+          faces.push(...createSlopedRoofFaces(rx - 0.03, rx + 0.03, -3.8, 3.8, 0.11, 0.10, '#2563eb', '#1e3a8a'));
+        });
+        // Purlins (แป 2"x1" @1.00m)
+        for (let i = 0; i < 8; i++) {
+          const pz = -3.65 + i * (7.30 / 7);
+          const py = roofHeightAtZ(pz) + 0.23;
+          faces.push(...createBoxFaces(0, py, pz, 7.60, 0.05, 0.04, '#16a34a', '#14532d'));
+        }
+      }
+
+      // 7. Sloped Metal Sheet Roof (7.60 x 7.60m, overhang 0.80m)
+      if (!m3dState.hideRoof && !m3dState.structOnly) {
+        faces.push(...createSlopedRoofFaces(-3.8, 3.8, -3.8, 3.8, 0.26, 0.07, '#64748b', '#0f172a'));
+      }
+
+      return faces;
+    }
+
+    function render3DModel() {
+      const canvas = document.getElementById('model3dCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cosY = Math.cos(m3dState.yaw), sinY = Math.sin(m3dState.yaw);
+      const cosP = Math.cos(m3dState.pitch), sinP = Math.sin(m3dState.pitch);
+      const camDist = 15.5 / m3dState.zoom;
+      const fov = Math.min(W, H) * 1.12;
+      const centerY = 1.25; // look-at height
+
+      const light = [0.45, 0.82, 0.35];
+      const lLen = Math.hypot(...light);
+      const lDir = light.map((v) => v / lLen);
+
+      function project(pt) {
+        const x0 = pt[0];
+        const y0 = pt[1] - centerY;
+        const z0 = pt[2];
+        // Rotate around Y (yaw)
+        const x1 = x0 * cosY - z0 * sinY;
+        const z1 = x0 * sinY + z0 * cosY;
+        // Rotate around X (pitch)
+        const y2 = y0 * cosP - z1 * sinP;
+        const z2 = y0 * sinP + z1 * cosP;
+        const depth = camDist - z2;
+        const scale = fov / Math.max(depth, 1.0);
+        return {
+          x: W * 0.5 + x1 * scale,
+          y: H * 0.54 - y2 * scale,
+          depth
+        };
+      }
+
+      const faces = buildHouse3DFaces();
+      const projected = faces.map((f) => {
+        const p2d = f.pts.map(project);
+        const avgDepth = p2d.reduce((s, p) => s + p.depth, 0) / p2d.length;
+        // Directional shading
+        const dot = f.normal[0] * lDir[0] + f.normal[1] * lDir[1] + f.normal[2] * lDir[2];
+        const shade = 0.72 + Math.max(0, dot) * 0.32;
+        return { p2d, avgDepth, color: shadeHex(f.color, shade), stroke: f.stroke, opacity: f.opacity };
+      });
+
+      // Painter's sort: farthest first
+      projected.sort((a, b) => b.avgDepth - a.avgDepth);
+
+      projected.forEach((f) => {
+        ctx.save();
+        ctx.globalAlpha = f.opacity;
+        ctx.beginPath();
+        ctx.moveTo(f.p2d[0].x, f.p2d[0].y);
+        for (let i = 1; i < f.p2d.length; i++) {
+          ctx.lineTo(f.p2d[i].x, f.p2d[i].y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = f.color;
+        ctx.fill();
+        ctx.strokeStyle = f.stroke;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Draw Front / Rear orientation labels in 3D space
+      const lblFront = project([0, 0.05, 4.35]);
+      const lblRear = project([0, 0.05, -4.35]);
+      ctx.font = '700 13px Sarabun, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('ด้านหน้าบ้าน (กริด 3)', lblFront.x, lblFront.y);
+      ctx.fillStyle = '#475569';
+      ctx.fillText('ด้านหลังบ้าน (กริด 1)', lblRear.x, lblRear.y);
+    }
+
+    // Bind 3D Mouse/Touch Controls & View Buttons
+    (function init3DControls() {
+      const canvas = document.getElementById('model3dCanvas');
+      if (!canvas) return;
+
+      const onDown = (x, y) => { m3dState.dragging = true; m3dState.lastX = x; m3dState.lastY = y; };
+      const onMove = (x, y) => {
+        if (!m3dState.dragging) return;
+        const dx = x - m3dState.lastX;
+        const dy = y - m3dState.lastY;
+        m3dState.lastX = x;
+        m3dState.lastY = y;
+        m3dState.yaw += dx * 0.008;
+        m3dState.pitch = Math.max(-0.1, Math.min(1.25, m3dState.pitch + dy * 0.007));
+        render3DModel();
+      };
+      const onUp = () => { m3dState.dragging = false; };
+
+      canvas.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchend', onUp);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        m3dState.zoom = Math.max(0.65, Math.min(1.75, m3dState.zoom - e.deltaY * 0.001));
+        render3DModel();
+      }, { passive: false });
+
+      const btnIso = document.getElementById('m3dViewIso');
+      const btnFront = document.getElementById('m3dViewFront');
+      const btnRoof = document.getElementById('m3dToggleRoof');
+      const btnStruct = document.getElementById('m3dToggleStruct');
+      const btnReset = document.getElementById('m3dReset');
+
+      btnIso.addEventListener('click', () => {
+        m3dState.yaw = -0.68; m3dState.pitch = 0.42; m3dState.zoom = 1.0;
+        btnIso.classList.add('active'); btnFront.classList.remove('active');
+        render3DModel();
+      });
+      btnFront.addEventListener('click', () => {
+        m3dState.yaw = 0.0; m3dState.pitch = 0.14; m3dState.zoom = 1.05;
+        btnFront.classList.add('active'); btnIso.classList.remove('active');
+        render3DModel();
+      });
+      btnRoof.addEventListener('click', () => {
+        m3dState.hideRoof = !m3dState.hideRoof;
+        btnRoof.classList.toggle('active', m3dState.hideRoof);
+        btnRoof.textContent = m3dState.hideRoof ? 'แสดงหลังคา' : 'ซ่อนหลังคา (ดูผังห้อง)';
+        render3DModel();
+      });
+      btnStruct.addEventListener('click', () => {
+        m3dState.structOnly = !m3dState.structOnly;
+        btnStruct.classList.toggle('active', m3dState.structOnly);
+        render3DModel();
+      });
+      btnReset.addEventListener('click', () => {
+        m3dState.yaw = -0.68; m3dState.pitch = 0.42; m3dState.zoom = 1.0;
+        m3dState.hideRoof = false; m3dState.structOnly = false;
+        btnIso.classList.add('active'); btnFront.classList.remove('active');
+        btnRoof.classList.remove('active'); btnRoof.textContent = 'ซ่อนหลังคา (ดูผังห้อง)';
+        btnStruct.classList.remove('active');
+        render3DModel();
+      });
+
+      window.addEventListener('resize', render3DModel);
+      requestAnimationFrame(render3DModel);
+    })();
+  </script>
+</body>
+</html>
