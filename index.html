@@ -958,6 +958,9 @@
       .app-panel.active {
         display: block !important;
       }
+      body.print-locate-only #panel-drawings {
+        display: none !important;
+      }
       .sheets-workspace {
         max-width: none;
         padding: 0;
@@ -1135,6 +1138,18 @@
           <p class="locate-panel-sub">ระบุพิกัดศูนย์กลาง (ละติจูด, ลองจิจูด) และรัศมีบริเวณก่อสร้าง เลือกภาพถ่ายดาวเทียมหรือแผนที่ถนน แล้วใช้เครื่องมือวาดเส้นทาง หมุด หรือข้อความทับบนแผนที่ได้ทันที</p>
         </div>
 
+        <!-- Dedicated Export Row for Site Map Sheet L-01 -->
+        <div class="locate-row" aria-label="ส่งออกแผ่นงานแผนที่สังเขป L-01">
+          <button type="button" class="loc-btn" id="btnLocExportPng">↓ PNG (แผ่น L-01)</button>
+          <button type="button" class="loc-btn" id="btnLocExportSvg">↓ SVG (แผ่น L-01)</button>
+          <button type="button" class="loc-btn" id="btnLocPrintPdf">🖨️ พิมพ์ / PDF (เฉพาะ L-01)</button>
+          <button type="button" class="loc-btn" id="btnLocExportDxf">↓ DXF (AutoCAD L-01)</button>
+          <label class="loc-btn" style="cursor:pointer;" title="อัปโหลดภาพถ่ายดาวเทียมหรือภาพแผนที่จากเครื่องเป็นพื้นหลัง">
+            🖼️ นำเข้าภาพแผนที่จากเครื่อง
+            <input type="file" id="locCustomImgInput" accept="image/*" style="display:none;">
+          </label>
+        </div>
+
         <!-- Coordinate & Scale Row -->
         <div class="locate-row">
           <label class="loc-field">ละติจูด (Lat):
@@ -1163,10 +1178,18 @@
               <option value="1:10000">1 : 10,000</option>
             </select>
           </label>
-          <label class="loc-field">ภาพพื้นหลังแผนที่:
+          <label class="loc-field">ผู้ให้บริการแผนที่ฟรี (ไม่ต้องใช้ API Key):
             <select id="locBasemap">
-              <option value="esri" selected>Esri ภาพถ่ายดาวเทียม</option>
-              <option value="osm">OpenStreetMap แผนที่ถนน</option>
+              <option value="esri_img" selected>Esri ภาพถ่ายดาวเทียม (World Imagery)</option>
+              <option value="esri_street">Esri แผนที่ถนน (World Street Map)</option>
+              <option value="esri_topo">Esri แผนที่ภูมิประเทศ (World Topo)</option>
+              <option value="osm">OpenStreetMap แผนที่ถนนมาตรฐาน</option>
+              <option value="opentopo">OpenTopoMap ภูมิประเทศ + เส้นชั้นความสูง</option>
+              <option value="carto_light">CARTO Positron (สีอ่อนเรียบง่าย เหมาะพิมพ์แบบ)</option>
+              <option value="google_hybrid">Google Satellite Hybrid (ดาวเทียม + ชื่อถนน)</option>
+              <option value="google_road">Google Roadmap (แผนที่ถนน)</option>
+              <option value="sentinel2">Sentinel-2 Cloudless EOX (ดาวเทียมไร้เมฆ)</option>
+              <option value="custom">ภาพแผนที่ที่นำเข้าจากเครื่อง</option>
               <option value="vector">แผนที่สังเขปเวกเตอร์ (โหมดออฟไลน์)</option>
             </select>
           </label>
@@ -2307,13 +2330,70 @@
     // =========================================================================
     // 2B. TAB ② LOCATE — INTERACTIVE SITE MAP & DRAWING CANVAS ENGINE (L-01)
     // =========================================================================
+    const FREE_MAP_PROVIDERS = {
+      esri_img: {
+        name: 'Esri World Imagery',
+        credit: '© Esri, Maxar, Earthstar Geographics',
+        maxZoom: 18,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      esri_street: {
+        name: 'Esri World Street Map',
+        credit: '© Esri, HERE, Garmin, OpenStreetMap',
+        maxZoom: 18,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      esri_topo: {
+        name: 'Esri World Topographic',
+        credit: '© Esri, USGS, NOAA, OpenStreetMap',
+        maxZoom: 18,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      osm: {
+        name: 'OpenStreetMap Standard',
+        credit: '© OpenStreetMap contributors (ODbL)',
+        maxZoom: 18,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      opentopo: {
+        name: 'OpenTopoMap',
+        credit: '© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)',
+        maxZoom: 16,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      carto_light: {
+        name: 'CARTO Positron Light',
+        credit: '© OpenStreetMap contributors | © CARTO',
+        maxZoom: 18,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      google_hybrid: {
+        name: 'Google Satellite Hybrid',
+        credit: 'Map data © Google',
+        maxZoom: 18,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      google_road: {
+        name: 'Google Roadmap',
+        credit: 'Map data © Google',
+        maxZoom: 18,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      sentinel2: {
+        name: 'Sentinel-2 Cloudless (EOX)',
+        credit: 'Sentinel-2 cloudless by EOX (CC BY 4.0)',
+        maxZoom: 14,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      }
+    };
+
     const locateState = {
       lat: 14.7325,
       lng: 102.1640,
       radiusM: 120,
       siteLabel: 'บริเวณสถานที่ก่อสร้าง (โดยสังเขป)',
       scale: '1:5000',
-      basemap: 'esri',
+      basemap: 'esri_img',
       opacity: 1.0,
       showCircle: true,
       showCompass: true,
@@ -2326,14 +2406,19 @@
       draggingIdx: -1,
       dragLast: null,
       tiles: {},
+      customImage: null,
       tileLoadFailed: false
     };
 
-    function scaleToZoom(scaleStr) {
-      if (scaleStr === '1:1000') return 18;
-      if (scaleStr === '1:2500') return 17;
-      if (scaleStr === '1:5000') return 16;
-      return 15; // 1:10000
+    function scaleToZoom(scaleStr, providerKey) {
+      let z = 16;
+      if (scaleStr === '1:1000') z = 18;
+      else if (scaleStr === '1:2500') z = 17;
+      else if (scaleStr === '1:5000') z = 16;
+      else z = 15; // 1:10000
+      const prov = FREE_MAP_PROVIDERS[providerKey];
+      if (prov && prov.maxZoom) z = Math.min(z, prov.maxZoom);
+      return z;
     }
 
     function latLngToTileXY(lat, lng, z) {
@@ -2351,15 +2436,19 @@
     function loadLocateTiles() {
       locateState.tiles = {};
       locateState.tileLoadFailed = false;
-      if (locateState.basemap === 'vector') {
+      const prov = FREE_MAP_PROVIDERS[locateState.basemap];
+      const statusEl = document.getElementById('locateStatus');
+      if (!prov) {
         renderLocateMap();
         return;
       }
-      const z = scaleToZoom(locateState.scale);
+      if (statusEl) statusEl.textContent = `กำลังโหลดแผนที่จาก ${prov.name}...`;
+      const z = scaleToZoom(locateState.scale, locateState.basemap);
       const center = latLngToTileXY(locateState.lat, locateState.lng, z);
       const cx = Math.floor(center.x);
       const cy = Math.floor(center.y);
       const maxTile = Math.pow(2, z);
+      let loadedCount = 0;
 
       for (let dx = -2; dx <= 2; dx++) {
         for (let dy = -2; dy <= 2; dy++) {
@@ -2367,17 +2456,22 @@
           const ty = cy + dy;
           if (ty < 0 || ty >= maxTile) continue;
           const key = `${locateState.basemap}_${z}_${tx}_${ty}`;
-          const url = locateState.basemap === 'esri'
-            ? `about:invalid#zPythonSafez`
-            : `about:invalid#zPythonSafez`;
+          const url = prov.url(z, tx, ty);
           const img = new Image();
           img.crossOrigin = 'anonymous';
           img.onload = () => {
             locateState.tiles[key] = img;
+            loadedCount++;
+            if (statusEl && loadedCount === 1) {
+              statusEl.textContent = `โหลดแผนที่ ${prov.name} สำเร็จ — คลิกหรือลากบนแผนที่เพื่อวาดวัตถุได้ทันที`;
+            }
             renderLocateMap();
           };
           img.onerror = () => {
             locateState.tileLoadFailed = true;
+            if (statusEl && loadedCount === 0) {
+              statusEl.textContent = `ไม่สามารถเชื่อมต่อ ${prov.name} ในขณะนี้ (แสดงแผนที่เวกเตอร์สำรอง หรือเลือกผู้ให้บริการรายอื่น/นำเข้าภาพจากเครื่องได้)`;
+            }
             renderLocateMap();
           };
           img.src = url;
@@ -2515,7 +2609,7 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, cw, ch);
 
-      const z = scaleToZoom(locateState.scale);
+      const z = scaleToZoom(locateState.scale, locateState.basemap);
       const center = latLngToTileXY(locateState.lat, locateState.lng, z);
       const cx = Math.floor(center.x);
       const cy = Math.floor(center.y);
@@ -2523,11 +2617,18 @@
       const offY = (center.y - cy) * 256;
       const maxTile = Math.pow(2, z);
 
-      // 1. Basemap
+      // 1. Basemap (Custom uploaded image, Free XYZ tiles, or Vector fallback)
       ctx.save();
       ctx.globalAlpha = locateState.opacity;
       let drewTile = false;
-      if (locateState.basemap !== 'vector') {
+      if (locateState.basemap === 'custom' && locateState.customImage) {
+        const img = locateState.customImage;
+        const scaleFit = Math.max(cw / img.width, ch / img.height);
+        const dw = img.width * scaleFit;
+        const dh = img.height * scaleFit;
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        drewTile = true;
+      } else if (FREE_MAP_PROVIDERS[locateState.basemap]) {
         for (let dx = -2; dx <= 2; dx++) {
           for (let dy = -2; dy <= 2; dy++) {
             const tx = (cx + dx + maxTile) % maxTile;
@@ -2632,7 +2733,7 @@
         ctx.restore();
       }
 
-      // 7. Bottom Coordinate & Scale Bar Banner
+      // 7. Bottom Coordinate & Scale Bar Banner + Attribution Credit
       ctx.save();
       const coordTxt = `พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | รัศมี ${locateState.radiusM} ม. | มาตราส่วน ${locateState.scale}`;
       ctx.font = '700 13px Sarabun, sans-serif';
@@ -2641,6 +2742,16 @@
       ctx.fillRect(10, ch - 34, cwTxt + 20, 24);
       ctx.fillStyle = '#f8fafc';
       ctx.fillText(coordTxt, 20, ch - 18);
+
+      const prov = FREE_MAP_PROVIDERS[locateState.basemap];
+      const creditTxt = prov ? prov.credit : (locateState.basemap === 'custom' ? 'ภาพแผนที่นำเข้าจากผู้ใช้' : 'แผนที่สังเขปเวกเตอร์ (ออฟไลน์)');
+      ctx.font = '600 11.5px Sarabun, sans-serif';
+      const crW = ctx.measureText(creditTxt).width;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+      ctx.fillRect(cw - crW - 18, ch - 28, crW + 12, 18);
+      ctx.fillStyle = '#334155';
+      ctx.textAlign = 'right';
+      ctx.fillText(creditTxt, cw - 12, ch - 15);
       ctx.restore();
 
       ctx.restore();
@@ -2813,6 +2924,193 @@
       window.addEventListener('resize', () => {
         if (activeMainTab === 'panel-locate') renderLocateMap();
       });
+
+      // Custom Map Image Upload from Local Disk
+      const customImgInput = document.getElementById('locCustomImgInput');
+      if (customImgInput) {
+        customImgInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              locateState.customImage = img;
+              locateState.basemap = 'custom';
+              document.getElementById('locBasemap').value = 'custom';
+              if (statusEl) statusEl.textContent = `นำเข้าภาพแผนที่ "${file.name}" สำเร็จ — สามารถวาดเส้นทาง/หมุด/ข้อความและส่งออกได้ทันที`;
+              renderLocateMap();
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Dedicated Export Buttons for Sheet L-01 (PNG / SVG / PDF / DXF)
+      const btnLocPng = document.getElementById('btnLocExportPng');
+      if (btnLocPng) {
+        btnLocPng.addEventListener('click', () => {
+          document.getElementById('btnExportPng').click();
+        });
+      }
+
+      const btnLocPrint = document.getElementById('btnLocPrintPdf');
+      if (btnLocPrint) {
+        btnLocPrint.addEventListener('click', () => {
+          document.body.classList.add('print-locate-only');
+          window.print();
+          setTimeout(() => document.body.classList.remove('print-locate-only'), 600);
+        });
+      }
+
+      const btnLocSvg = document.getElementById('btnLocExportSvg');
+      if (btnLocSvg) {
+        btnLocSvg.addEventListener('click', () => {
+          const W = 1680, H = 1188;
+          const mapX = 66, mapY = 44, mapW = 1290, mapH = 1100;
+          const tbX = 1368, tbW = 278;
+          let mapImgTag = `<rect x="${mapX}" y="${mapY}" width="${mapW}" height="${mapH}" fill="#edf3eb" stroke="#111827" stroke-width="2"/>`;
+          try {
+            const dataUrl = canvas.toDataURL('image/png');
+            mapImgTag = `<image href="${dataUrl}" x="${mapX}" y="${mapY}" width="${mapW}" height="${mapH}" preserveAspectRatio="xMidYMid slice"/>`;
+          } catch (err) {
+            // Fallback vector map in SVG if external tile server blocks CORS toDataURL
+            const tmp = document.createElement('canvas');
+            tmp.width = mapW; tmp.height = mapH;
+            const prevBase = locateState.basemap;
+            locateState.basemap = 'vector';
+            renderLocateMap(tmp);
+            locateState.basemap = prevBase;
+            mapImgTag = `<image href="${tmp.toDataURL('image/png')}" x="${mapX}" y="${mapY}" width="${mapW}" height="${mapH}"/>`;
+          }
+
+          const shapesSvg = locateState.shapes.map((s) => {
+            const col = s.color || '#ef4444';
+            const sx = (nx) => (mapX + nx * mapW).toFixed(1);
+            const sy = (ny) => (mapY + ny * mapH).toFixed(1);
+            if (s.type === 'line') return `<line x1="${sx(s.x1)}" y1="${sy(s.y1)}" x2="${sx(s.x2)}" y2="${sy(s.y2)}" stroke="${col}" stroke-width="3"/>`;
+            if (s.type === 'rect') return `<rect x="${Math.min(sx(s.x1), sx(s.x2))}" y="${Math.min(sy(s.y1), sy(s.y2))}" width="${Math.abs(sx(s.x2) - sx(s.x1)).toFixed(1)}" height="${Math.abs(sy(s.y2) - sy(s.y1)).toFixed(1)}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="3"/>`;
+            if (s.type === 'circle') {
+              const r = Math.hypot(sx(s.x2) - sx(s.x1), sy(s.y2) - sy(s.y1)).toFixed(1);
+              return `<circle cx="${sx(s.x1)}" cy="${sy(s.y1)}" r="${r}" fill="${col}" fill-opacity="0.15" stroke="${col}" stroke-width="3"/>`;
+            }
+            if (s.type === 'polygon' && s.pts) {
+              const ptsStr = s.pts.map((pt) => `${sx(pt.x)},${sy(pt.y)}`).join(' ');
+              return `<polygon points="${ptsStr}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="3"/>`;
+            }
+            if (s.type === 'text' || s.type === 'pin') {
+              return `<circle cx="${sx(s.x)}" cy="${sy(s.y)}" r="7" fill="${col}"/><text x="${Number(sx(s.x)) + 10}" y="${Number(sy(s.y)) + 5}" font-family="Sarabun, sans-serif" font-size="18" font-weight="700" fill="#0f172a">${escapeHtml(s.text || '')}</text>`;
+            }
+            return '';
+          }).join('\n');
+
+          const svgDoc = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" fill="#ffffff"/>
+  <rect x="48" y="26" width="${W - 74}" height="${H - 52}" fill="none" stroke="#111827" stroke-width="4"/>
+  <rect x="56" y="34" width="${W - 90}" height="${H - 68}" fill="none" stroke="#111827" stroke-width="1.5"/>
+  ${mapImgTag}
+  <rect x="${mapX}" y="${mapY}" width="${mapW}" height="${mapH}" fill="none" stroke="#111827" stroke-width="2"/>
+  ${shapesSvg}
+  <rect x="${tbX}" y="34" width="${tbW}" height="${H - 68}" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+  <text x="${tbX + 14}" y="78" font-family="Sarabun, sans-serif" font-size="20" font-weight="700" fill="#0f172a">${escapeHtml(projectData.dept)}</text>
+  <text x="${tbX + 14}" y="106" font-family="Sarabun, sans-serif" font-size="14" fill="#334155">${escapeHtml(projectData.headerSub)}</text>
+  <line x1="${tbX}" y1="126" x2="${tbX + tbW}" y2="126" stroke="#111827" stroke-width="1.5"/>
+  <text x="${tbX + 14}" y="156" font-family="Sarabun, sans-serif" font-size="15" font-weight="700" fill="#0f172a">โครงการ:</text>
+  <text x="${tbX + 14}" y="182" font-family="Sarabun, sans-serif" font-size="14" fill="#0f172a">${escapeHtml(projectData.projectName.slice(0, 34))}</text>
+  <text x="${tbX + 14}" y="250" font-family="Sarabun, sans-serif" font-size="15" fill="#1e293b">เขียนแบบ: ${escapeHtml(projectData.drafterName || '....................')}</text>
+  <text x="${tbX + 14}" y="300" font-family="Sarabun, sans-serif" font-size="15" fill="#1e293b">วิศวกร: ${escapeHtml(projectData.engName || '....................')}</text>
+  <text x="${tbX + 14}" y="350" font-family="Sarabun, sans-serif" font-size="15" fill="#1e293b">ตรวจสอบ: ${escapeHtml(projectData.checkerName || '....................')}</text>
+  <text x="${tbX + 14}" y="400" font-family="Sarabun, sans-serif" font-size="15" fill="#1e293b">เห็นชอบ: ${escapeHtml(projectData.endorseName || '....................')}</text>
+  <text x="${tbX + 14}" y="450" font-family="Sarabun, sans-serif" font-size="15" fill="#1e293b">อนุมัติ: ${escapeHtml(projectData.approveName || '....................')}</text>
+  <text x="${tbX + 14}" y="${H - 160}" font-family="Sarabun, sans-serif" font-size="17" font-weight="700" fill="#0f172a">ผังบริเวณและแผนที่สังเขป</text>
+  <text x="${tbX + 14}" y="${H - 130}" font-family="Sarabun, sans-serif" font-size="15" fill="#334155">มาตราส่วน: ${escapeHtml(locateState.scale)}</text>
+  <text x="${tbX + 14}" y="${H - 104}" font-family="Sarabun, sans-serif" font-size="13" fill="#475569">พิกัด: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</text>
+  <text x="${tbX + 68}" y="${H - 54}" font-family="Sarabun, sans-serif" font-size="30" font-weight="700" fill="#0f172a">L-01 / 08</text>
+</svg>`;
+          const blob = new Blob([svgDoc], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Site_Map_L01.svg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      const btnLocDxf = document.getElementById('btnLocExportDxf');
+      if (btnLocDxf) {
+        btnLocDxf.addEventListener('click', () => {
+          const entities = [];
+          const line = (x1, y1, x2, y2, layer = 'LOCATE') => {
+            entities.push(`0\nLINE\n8\n${layer}\n10\n${x1.toFixed(2)}\n20\n${y1.toFixed(2)}\n30\n0.0\n11\n${x2.toFixed(2)}\n21\n${y2.toFixed(2)}\n31\n0.0\n`);
+          };
+          const rect = (x, y, w, h, layer = 'LOCATE') => {
+            line(x, y, x + w, y, layer); line(x + w, y, x + w, y + h, layer);
+            line(x + w, y + h, x, y + h, layer); line(x, y + h, x, y, layer);
+          };
+          const circle = (cx, cy, r, layer = 'LOCATE') => {
+            entities.push(`0\nCIRCLE\n8\n${layer}\n10\n${cx.toFixed(2)}\n20\n${cy.toFixed(2)}\n30\n0.0\n40\n${r.toFixed(2)}\n`);
+          };
+          const text = (x, y, str, h = 3.6, layer = 'TEXT') => {
+            String(str).split('\n').forEach((ln, idx) => {
+              entities.push(`0\nTEXT\n8\n${layer}\n7\nTHAI_STYLE\n10\n${x.toFixed(2)}\n20\n${(y - idx * h * 1.45).toFixed(2)}\n30\n0.0\n40\n${h.toFixed(2)}\n1\n${ln}\n`);
+            });
+          };
+          // A3 Frame & Title Block
+          rect(20, 10, 390, 277, 'TITLEBLOCK');
+          rect(22, 12, 386, 273, 'TITLEBLOCK');
+          rect(334, 12, 74, 273, 'TITLEBLOCK');
+          [260, 230, 200, 165, 130, 95, 60, 35].forEach((yd) => line(334, yd, 408, yd, 'TITLEBLOCK'));
+          text(337, 275, projectData.dept || 'กองช่าง', 3.6);
+          text(337, 252, (projectData.projectName || '').slice(0, 28), 2.8);
+          text(337, 222, 'เขียนแบบ: ' + (projectData.drafterName || '___________'), 2.7);
+          text(337, 190, 'วิศวกร: ' + (projectData.engName || '___________'), 2.7);
+          text(337, 155, 'ตรวจสอบ: ' + (projectData.checkerName || '___________'), 2.7);
+          text(337, 120, 'อนุมัติ: ' + (projectData.approveName || '___________'), 2.7);
+          text(337, 84, 'ผังบริเวณและแผนที่สังเขป', 3.4);
+          text(337, 50, `มาตราส่วน: ${locateState.scale}`, 3.1);
+          text(344, 20, 'แผ่นที่ L-01 / 08', 5.0);
+
+          // Map area + Boundary + User Drawings
+          rect(28, 22, 300, 255, 'LOCATE');
+          if (locateState.showCircle) circle(178, 150, 62, 'LOCATE');
+          if (locateState.showLabel) text(115, 222, locateState.siteLabel || 'บริเวณสถานที่ก่อสร้าง', 4.0);
+          text(34, 30, `พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | รัศมี ${locateState.radiusM} ม.`, 3.3);
+          const mx = (nx) => 28 + nx * 300;
+          const my = (ny) => 22 + (1 - ny) * 255;
+          locateState.shapes.forEach((s) => {
+            if (s.type === 'line') line(mx(s.x1), my(s.y1), mx(s.x2), my(s.y2), 'LOCATE');
+            else if (s.type === 'rect') rect(Math.min(mx(s.x1), mx(s.x2)), Math.min(my(s.y1), my(s.y2)), Math.abs(mx(s.x2) - mx(s.x1)), Math.abs(my(s.y2) - my(s.y1)), 'LOCATE');
+            else if (s.type === 'circle') circle(mx(s.x1), my(s.y1), Math.hypot(mx(s.x2) - mx(s.x1), my(s.y2) - my(s.y1)), 'LOCATE');
+            else if (s.type === 'polygon' && s.pts && s.pts.length > 1) {
+              for (let i = 0; i < s.pts.length - 1; i++) line(mx(s.pts[i].x), my(s.pts[i].y), mx(s.pts[i + 1].x), my(s.pts[i + 1].y), 'LOCATE');
+              if (s.closed) line(mx(s.pts[s.pts.length - 1].x), my(s.pts[s.pts.length - 1].y), mx(s.pts[0].x), my(s.pts[0].y), 'LOCATE');
+            } else if (s.type === 'text' || s.type === 'pin') {
+              circle(mx(s.x), my(s.y), 3, 'LOCATE');
+              text(mx(s.x) + 4, my(s.y), s.text || 'หมุด', 3.2, 'TEXT');
+            }
+          });
+
+          let out = '0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$DWGCODEPAGE\n3\nANSI_874\n0\nENDSEC\n';
+          out += '0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nTHAI_STYLE\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n3.5\n3\ntahoma.ttf\n4\n\n0\nENDTAB\n';
+          out += '0\nTABLE\n2\nLAYER\n70\n3\n0\nLAYER\n2\nTITLEBLOCK\n70\n0\n62\n7\n6\nCONTINUOUS\n0\nLAYER\n2\nLOCATE\n70\n0\n62\n1\n6\nCONTINUOUS\n0\nLAYER\n2\nTEXT\n70\n0\n62\n7\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n';
+          out += '0\nSECTION\n2\nENTITIES\n' + entities.join('') + '0\nENDSEC\n0\nEOF\n';
+
+          const blob = new Blob([out], { type: 'application/dxf;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Site_Map_L01_TH.dxf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      }
     })();
 
     // =========================================================================
