@@ -1433,6 +1433,67 @@
         grid-template-columns: 1fr 68mm;
       }
     }
+
+    /* v5: Site Map menu moved below Sheet L-01 & Lock Map button */
+    #panel-locate > .sheets-workspace {
+      padding-top: 16px;
+      padding-bottom: 18px;
+    }
+
+    #panel-locate > .locate-controls-wrap {
+      margin: 0 auto 20px;
+    }
+
+    .lock-map-btn {
+      padding: 10px 16px;
+      font-size: 14.5px;
+      background: #fef3c7;
+      border: 1.5px solid #d97706;
+      color: #92400e;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .lock-map-btn:hover {
+      background: #fde68a;
+    }
+
+    .lock-map-btn.is-locked {
+      background: #991b1b;
+      border-color: #7f1d1d;
+      color: #ffffff;
+    }
+
+    .lock-map-btn.is-locked:hover {
+      background: #7f1d1d;
+    }
+
+    #pickerMapCanvas.map-locked {
+      cursor: not-allowed !important;
+    }
+
+    .picker-card-locked-note {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 4px 10px;
+      display: none;
+    }
+
+    .picker-card-locked-note.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .loc-btn:disabled,
+    .picker-btn-gps:disabled,
+    .picker-zoom-btns button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
@@ -1671,9 +1732,32 @@
 
         <div class="picker-actions">
           <button type="button" class="loc-export-btn" id="btnPickerSave">✓ บันทึกและสร้างแผนที่สังเขป</button>
+          <button type="button" class="loc-btn lock-map-btn" id="btnPickerLockMap" aria-pressed="false" title="ล็อกการเลื่อน ซูม และการปักจุดบนแผนที่เพื่อป้องกันการกดพลาด">🔓 ล็อกแผนที่ (Lock Map)</button>
           <button type="button" class="loc-btn" id="btnPickerCancel">ยกเลิก</button>
+          <span class="picker-card-locked-note" id="pickerLockedBadge">🔒 ล็อกแผนที่อยู่ — กดปลดล็อกเพื่อแก้ไขจุดพิกัดหรือซูม</span>
         </div>
       </div>
+    </div>
+
+    <!-- Sheet L-01: Site Map / Location Plan inside A3 Permit Frame -->
+    <div class="sheets-workspace" style="padding-top:16px;">
+      <section class="sheet" id="sheet-l01" data-sheet="L-01">
+        <div class="sheet-frame">
+          <div class="sheet-inner">
+            <div class="draw-area" style="padding:10px;">
+              <div class="locate-canvas-box">
+                <canvas id="locateCanvas" aria-label="แผนที่สังเขปบริเวณก่อสร้าง"></canvas>
+                <div class="picker-zoom-btns" aria-label="ซูมแผนที่สังเขป L-01" style="z-index:10;">
+                  <button type="button" id="btnLocateZoomIn" title="ซูมเข้า (+)">+</button>
+                  <button type="button" id="btnLocateZoomOut" title="ซูมออก (−)">−</button>
+                  <button type="button" id="btnLocateZoomReset" title="รีเซ็ตระดับซูมตามมาตราส่วน" style="font-size:14px;border-top:1px solid #cbd5e1;">⌖</button>
+                </div>
+              </div>
+            </div>
+            <aside class="title-block" data-tb-no="L-01" data-tb-title="ผังบริเวณ และแผนที่สังเขปสถานที่ก่อสร้าง" data-tb-scale="1 : 5,000"></aside>
+          </div>
+        </div>
+      </section>
     </div>
 
     <div class="locate-controls-wrap">
@@ -1775,6 +1859,11 @@
             <label><input type="checkbox" id="chkLocCompass" checked> เข็มทิศ (N)</label>
             <label><input type="checkbox" id="chkLocGrid" checked> เส้นกริดพิกัด</label>
             <label><input type="checkbox" id="chkLocLabel" checked> ป้ายชื่อบริเวณ</label>
+            <label><input type="checkbox" id="chkLocCallout" checked> กล่องชี้ DATA PROJECT</label>
+            <label id="locCalloutPtWrap" style="display:none;">ชี้จากจุด:
+              <select id="locCalloutPointSel" style="font-family:var(--font-th);font-size:13px;padding:2px 6px;border:1px solid #cbd5e1;border-radius:5px;background:#ffffff;"></select>
+            </label>
+            <button type="button" class="loc-btn" id="btnResetCalloutPos" style="padding:3px 9px;font-size:12.5px;" title="รีเซ็ตตำแหน่งกรอบไฮไลท์ DATA PROJECT กลับเป็นตำแหน่งอัตโนมัติ">↺ รีเซ็ตกล่องชี้</button>
           </div>
         </div>
 
@@ -1836,27 +1925,6 @@
 
         <div class="locate-status" id="locateStatus">พร้อมใช้งาน — ยังไม่ได้กำหนดจุดพิกัดสถานที่ (วงกลมสีแดงเส้นประจะแสดงหลังกด "อัปเดตแผนที่ตามพิกัด", "ใช้พิกัด N,E" หรือ "บันทึกและสร้างแผนที่สังเขป")</div>
       </div>
-    </div>
-
-    <!-- Sheet L-01: Site Map / Location Plan inside A3 Permit Frame -->
-    <div class="sheets-workspace" style="padding-top:16px;">
-      <section class="sheet" id="sheet-l01" data-sheet="L-01">
-        <div class="sheet-frame">
-          <div class="sheet-inner">
-            <div class="draw-area" style="padding:10px;">
-              <div class="locate-canvas-box">
-                <canvas id="locateCanvas" aria-label="แผนที่สังเขปบริเวณก่อสร้าง"></canvas>
-                <div class="picker-zoom-btns" aria-label="ซูมแผนที่สังเขป L-01" style="z-index:10;">
-                  <button type="button" id="btnLocateZoomIn" title="ซูมเข้า (+)">+</button>
-                  <button type="button" id="btnLocateZoomOut" title="ซูมออก (−)">−</button>
-                  <button type="button" id="btnLocateZoomReset" title="รีเซ็ตระดับซูมตามมาตราส่วน" style="font-size:14px;border-top:1px solid #cbd5e1;">⌖</button>
-                </div>
-              </div>
-            </div>
-            <aside class="title-block" data-tb-no="L-01" data-tb-title="ผังบริเวณ และแผนที่สังเขปสถานที่ก่อสร้าง" data-tb-scale="1 : 5,000"></aside>
-          </div>
-        </div>
-      </section>
     </div>
 
     <!-- Dedicated Export Site Map Panel (Matching User's Reference Layout) -->
@@ -2932,6 +3000,7 @@
           if (el) projectData[key] = el.value;
         });
         renderAllTitleBlocks();
+        if (typeof renderLocateMap === 'function') renderLocateMap();
       }
 
       map.forEach(([id]) => {
@@ -3139,6 +3208,12 @@
       showCompass: true,
       showGrid: true,
       showLabel: true,
+      showProjectCallout: true,
+      calloutPointIdx: 0,
+      calloutPosNorm: null,
+      lastCalloutRectNorm: null,
+      draggingCallout: false,
+      calloutDragOffset: null,
       tool: 'select',
       color: '#ef4444',
       shapes: [],
@@ -4103,6 +4178,349 @@
       ctx.restore();
     }
 
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function splitThaiClusters(str) {
+      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+        const seg = new Intl.Segmenter('th', { granularity: 'word' });
+        return Array.from(seg.segment(str), (s) => s.segment);
+      }
+      // Fallback: keep Thai combining vowels/tone marks attached to base char
+      return str.match(/[\s\S][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [str];
+    }
+
+    function wrapThaiCanvasLines(ctx, text, maxWidth, maxLines) {
+      const str = String(text || '').trim();
+      if (!str) return [];
+      const rawParas = str.split(/\r?\n/);
+      const lines = [];
+      let truncated = false;
+
+      for (const para of rawParas) {
+        const tokens = splitThaiClusters(para);
+        let current = '';
+        for (const tok of tokens) {
+          const test = current + tok;
+          if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+            lines.push(current.trimEnd());
+            if (lines.length >= maxLines) {
+              truncated = true;
+              break;
+            }
+            // If a single word token itself exceeds maxWidth, split safely by grapheme clusters
+            if (ctx.measureText(tok.trimStart()).width > maxWidth) {
+              const chars = tok.trimStart().match(/[\s\S][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [tok];
+              current = '';
+              for (const ch of chars) {
+                if (ctx.measureText(current + ch).width > maxWidth && current.length > 0) {
+                  lines.push(current);
+                  if (lines.length >= maxLines) {
+                    truncated = true;
+                    break;
+                  }
+                  current = ch;
+                } else {
+                  current += ch;
+                }
+              }
+              if (truncated) break;
+            } else {
+              current = tok.trimStart();
+            }
+          } else {
+            current = test;
+          }
+        }
+        if (truncated) break;
+        if (current.trim().length > 0) {
+          lines.push(current.trimEnd());
+          if (lines.length >= maxLines) break;
+        }
+      }
+
+      if (lines.length === maxLines && (truncated || str.replace(/\s+/g, '').length > lines.join('').replace(/\s+/g, '').length)) {
+        const last = lines[maxLines - 1];
+        lines[maxLines - 1] = last.length > 2 ? last.slice(0, -1).trimEnd() + '…' : last + '…';
+      }
+      return lines;
+    }
+
+    function updateCalloutPointOptions() {
+      const wrap = document.getElementById('locCalloutPtWrap');
+      const sel = document.getElementById('locCalloutPointSel');
+      if (!wrap || !sel) return;
+      const pts = locateState.sitePoints || [];
+      if (pts.length <= 1) {
+        wrap.style.display = 'none';
+        locateState.calloutPointIdx = 0;
+        sel.innerHTML = '';
+        return;
+      }
+      wrap.style.display = 'inline-flex';
+      if (locateState.calloutPointIdx >= pts.length || locateState.calloutPointIdx < 0) {
+        locateState.calloutPointIdx = 0;
+      }
+      sel.innerHTML = pts.map((pt, idx) => {
+        const lbl = escapeHtml(pt.label || `จุดก่อสร้าง ${idx + 1}`);
+        return `<option value="${idx}"${idx === locateState.calloutPointIdx ? ' selected' : ''}>#${idx + 1} ${lbl}</option>`;
+      }).join('');
+    }
+
+    function drawProjectDataCallout(ctx, cw, ch, center, z, isExport) {
+      if (!locateState.showProjectCallout) {
+        if (!isExport) locateState.lastCalloutRectNorm = null;
+        return;
+      }
+
+      const pts = locateState.sitePoints || [];
+      const hasPts = pts.length > 0;
+      if (!hasPts && !locateState.hasConfirmedSite) {
+        if (!isExport) locateState.lastCalloutRectNorm = null;
+        return;
+      }
+
+      const ptIdx = hasPts ? Math.min(Math.max(0, locateState.calloutPointIdx || 0), pts.length - 1) : -1;
+      const anchorLat = hasPts ? pts[ptIdx].lat : locateState.lat;
+      const anchorLng = hasPts ? pts[ptIdx].lng : locateState.lng;
+      const anchorLabel = hasPts
+        ? `#${ptIdx + 1} ${pts[ptIdx].label || `จุดก่อสร้าง ${ptIdx + 1}`}`
+        : (locateState.siteLabel || 'ศูนย์กลางบริเวณก่อสร้าง');
+
+      const ptT = latLngToTileXY(anchorLat, anchorLng, z);
+      const ax = cw / 2 + (ptT.x - center.x) * 256;
+      const ay = ch / 2 + (ptT.y - center.y) * 256;
+      const u = latLngToUtm(anchorLat, anchorLng);
+
+      // Compute responsive snug box width
+      const maxBoxW = Math.min(350, Math.max(245, cw * 0.33));
+      const padX = 12;
+      const innerMaxW = maxBoxW - padX * 2 - 6;
+
+      // Build DATA PROJECT text entries linked live to Tab 1
+      const entries = [];
+      const pushField = (prefix, val, font, color, lh, maxLines) => {
+        const cleanVal = String(val || '').trim();
+        if (!cleanVal) return;
+        ctx.font = font;
+        wrapThaiCanvasLines(ctx, `${prefix}${cleanVal}`, innerMaxW, maxLines).forEach((ln) => {
+          entries.push({ text: ln, font, color, lh });
+        });
+      };
+
+      pushField('โครงการ: ', projectData.projectName || '-', '700 12px Sarabun, sans-serif', '#0f172a', 16.5, 2);
+      pushField('ที่ตั้ง: ', projectData.location || '-', '600 11px Sarabun, sans-serif', '#1e293b', 15.5, 2);
+      if (projectData.owner && projectData.owner.trim()) {
+        pushField('เจ้าของ/ผู้ขอ: ', projectData.owner, '600 11px Sarabun, sans-serif', '#334155', 15, 1);
+      }
+      if (projectData.dept && projectData.dept.trim()) {
+        pushField('หน่วยงาน: ', projectData.dept, '600 10.8px Sarabun, sans-serif', '#475569', 14.5, 1);
+      }
+      entries.push({
+        text: `พิกัด: ${anchorLat.toFixed(6)}, ${anchorLng.toFixed(6)}`,
+        font: '700 10.8px Sarabun, sans-serif',
+        color: '#0369a1',
+        lh: 15
+      });
+      entries.push({
+        text: `UTM ${u.zone}${u.hemi}: N ${u.northing.toFixed(2)}, E ${u.easting.toFixed(2)}`,
+        font: '700 10.8px Sarabun, sans-serif',
+        color: '#0369a1',
+        lh: 15
+      });
+
+      const headerTitle = hasPts && pts.length > 1
+        ? `DATA PROJECT — ${anchorLabel} (${pts.length} จุด)`
+        : `DATA PROJECT — ${anchorLabel}`;
+      ctx.font = '700 12px Sarabun, sans-serif';
+      const headerSafeText = wrapThaiCanvasLines(ctx, headerTitle, innerMaxW, 1)[0] || 'DATA PROJECT';
+      let contentMaxW = ctx.measureText(headerSafeText).width;
+      entries.forEach((e) => {
+        ctx.font = e.font;
+        const w = ctx.measureText(e.text).width;
+        if (w > contentMaxW) contentMaxW = w;
+      });
+      const boxW = Math.min(maxBoxW, Math.max(240, Math.ceil(contentMaxW + padX * 2 + 10)));
+      const headerH = 26;
+      const contentH = entries.reduce((sum, e) => sum + e.lh, 0);
+      const boxH = headerH + contentH + 14;
+
+      // Smart default placement (upper-left of pin to avoid pin dark badge on right,
+      // compass rose at top-right, and bottom coordinate banner)
+      let bx, by;
+      if (locateState.calloutPosNorm) {
+        bx = locateState.calloutPosNorm.x * cw;
+        by = locateState.calloutPosNorm.y * ch;
+      } else {
+        const candidates = [
+          { x: ax - boxW - 58, y: ay - boxH - 28 },          // upper-left
+          { x: ax - boxW - 58, y: ay - boxH * 0.45 },        // mid-left
+          { x: ax - boxW - 58, y: ay + 24 },                 // lower-left
+          { x: ax + 48,        y: ay - boxH - 36 },          // upper-right (above pin badge)
+          { x: ax + 48,        y: ay + 34 }                  // lower-right (below pin badge)
+        ];
+        const fits = (c) => (
+          c.x >= 14 && c.x + boxW <= cw - 14 &&
+          c.y >= 14 && c.y + boxH <= ch - 44 &&
+          !(c.x + boxW > cw - 86 && c.y < 86) // avoid compass rose
+        );
+        const picked = candidates.find(fits) || candidates[0];
+        bx = picked.x;
+        by = picked.y;
+      }
+
+      bx = Math.max(12, Math.min(cw - boxW - 12, bx));
+      by = Math.max(12, Math.min(ch - boxH - 44, by));
+      if (!locateState.calloutPosNorm && bx + boxW > cw - 86 && by < 86) {
+        bx = Math.max(12, cw - boxW - 90);
+      }
+
+      if (!isExport) {
+        locateState.lastCalloutRectNorm = {
+          x: bx / cw,
+          y: by / ch,
+          w: boxW / cw,
+          h: boxH / ch
+        };
+      }
+
+      // Leader target point on the closest edge of the DATA PROJECT frame
+      let targetX, targetY, elbowX, elbowY;
+      if (ax < bx) {
+        targetX = bx;
+        targetY = Math.max(by + 16, Math.min(by + boxH - 16, ay));
+        elbowX = Math.max(ax + 18, targetX - 24);
+        elbowY = targetY;
+      } else if (ax > bx + boxW) {
+        targetX = bx + boxW;
+        targetY = Math.max(by + 16, Math.min(by + boxH - 16, ay));
+        elbowX = Math.min(ax - 18, targetX + 24);
+        elbowY = targetY;
+      } else if (ay < by) {
+        targetX = Math.max(bx + 22, Math.min(bx + boxW - 22, ax));
+        targetY = by;
+        elbowX = targetX;
+        elbowY = targetY - 18;
+      } else {
+        targetX = Math.max(bx + 22, Math.min(bx + boxW - 22, ax));
+        targetY = by + boxH;
+        elbowX = targetX;
+        elbowY = targetY + 18;
+      }
+
+      // Start leader line cleanly from outer ring edge so pin number stays crisp
+      const startRingR = hasPts ? 17 : 8;
+      const startAng = Math.atan2(elbowY - ay, elbowX - ax);
+      const sx = ax + Math.cos(startAng) * startRingR;
+      const sy = ay + Math.sin(startAng) * startRingR;
+
+      ctx.save();
+
+      // 1) Highlight target ring around the selected site point
+      ctx.beginPath();
+      ctx.arc(ax, ay, startRingR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(ax, ay, startRingR, 0, Math.PI * 2);
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // 2) Leader arrow line (white halo + bold crimson stroke)
+      const traceLeader = () => {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(elbowX, elbowY);
+        ctx.lineTo(targetX, targetY);
+      };
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      traceLeader();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 5.5;
+      ctx.stroke();
+
+      traceLeader();
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // 3) Crisp arrowhead pointing out from coordinate into the DATA PROJECT frame
+      const headAng = Math.atan2(targetY - elbowY, targetX - elbowX);
+      const headLen = 12;
+      ctx.beginPath();
+      ctx.moveTo(targetX, targetY);
+      ctx.lineTo(targetX - headLen * Math.cos(headAng - Math.PI / 6.2), targetY - headLen * Math.sin(headAng - Math.PI / 6.2));
+      ctx.lineTo(targetX - headLen * Math.cos(headAng + Math.PI / 6.2), targetY - headLen * Math.sin(headAng + Math.PI / 6.2));
+      ctx.closePath();
+      ctx.fillStyle = '#dc2626';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // 4) Highlighted DATA PROJECT callout card
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.30)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 3;
+      roundRectPath(ctx, bx, by, boxW, boxH, 8);
+      ctx.fillStyle = 'rgba(254, 249, 195, 0.97)';
+      ctx.fill();
+      ctx.restore();
+
+      roundRectPath(ctx, bx, by, boxW, boxH, 8);
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2.3;
+      ctx.stroke();
+
+      // Header band & left crimson accent stripe clipped inside rounded card
+      ctx.save();
+      roundRectPath(ctx, bx, by, boxW, boxH, 8);
+      ctx.clip();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(bx, by, 6, boxH);
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.97)';
+      ctx.fillRect(bx + 6, by, boxW - 6, headerH);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(bx + 6, by + headerH);
+      ctx.lineTo(bx + boxW, by + headerH);
+      ctx.stroke();
+      ctx.restore();
+
+      // Header text
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#991b1b';
+      ctx.font = '700 12px Sarabun, sans-serif';
+      ctx.fillText(headerSafeText, bx + padX + 4, by + headerH / 2 + 0.5);
+
+      // Project details text
+      ctx.textBaseline = 'alphabetic';
+      let curY = by + headerH + 16;
+      entries.forEach((e) => {
+        ctx.font = e.font;
+        ctx.fillStyle = e.color;
+        ctx.fillText(e.text, bx + padX + 4, curY);
+        curY += e.lh;
+      });
+
+      ctx.restore();
+    }
+
     function renderLocateMap(targetCanvas) {
       const canvas = targetCanvas || document.getElementById('locateCanvas');
       if (!canvas) return;
@@ -4273,6 +4691,9 @@
         });
       }
 
+      // 5.5 Arrow & Highlighted DATA PROJECT Callout Frame
+      drawProjectDataCallout(ctx, cw, ch, center, z, !!targetCanvas);
+
       // 6. North Compass Rose (Top-Right)
       if (locateState.showCompass) {
         ctx.save();
@@ -4349,6 +4770,8 @@
         locateState.showCompass = document.getElementById('chkLocCompass').checked;
         locateState.showGrid = document.getElementById('chkLocGrid').checked;
         locateState.showLabel = document.getElementById('chkLocLabel').checked;
+        const chkCalloutEl = document.getElementById('chkLocCallout');
+        if (chkCalloutEl) locateState.showProjectCallout = chkCalloutEl.checked;
         locateState.color = document.getElementById('locDrawColor').value;
         updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
         renderAllTitleBlocks();
@@ -4389,6 +4812,9 @@
         document.getElementById('locLng').value = '102.1640';
         document.getElementById('locRadius').value = '120';
         locateState.hasConfirmedSite = false;
+        locateState.calloutPosNorm = null;
+        locateState.calloutPointIdx = 0;
+        updateCalloutPointOptions();
         updateFromControls(true);
         if (typeof syncPickerFromMainHook === 'function') {
           syncPickerFromMainHook(14.7325, 102.1640, 400, false);
@@ -4547,9 +4973,25 @@
         loadLocateTiles();
         renderLocateMap();
       });
-      ['locOpacity', 'locSiteLabel', 'chkLocCircle', 'chkLocCompass', 'chkLocGrid', 'chkLocLabel', 'locDrawColor'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', () => updateFromControls(false));
+      ['locOpacity', 'locSiteLabel', 'chkLocCircle', 'chkLocCompass', 'chkLocGrid', 'chkLocLabel', 'chkLocCallout', 'locDrawColor'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => updateFromControls(false));
       });
+      const selCalloutPt = document.getElementById('locCalloutPointSel');
+      if (selCalloutPt) {
+        selCalloutPt.addEventListener('change', () => {
+          locateState.calloutPointIdx = parseInt(selCalloutPt.value, 10) || 0;
+          renderLocateMap();
+        });
+      }
+      const btnResetCallout = document.getElementById('btnResetCalloutPos');
+      if (btnResetCallout) {
+        btnResetCallout.addEventListener('click', () => {
+          locateState.calloutPosNorm = null;
+          renderLocateMap();
+        });
+      }
+      updateCalloutPointOptions();
 
       document.querySelectorAll('.tool-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -4559,7 +5001,7 @@
           locateState.draftShape = null;
           if (statusEl) {
             const tips = {
-              select: 'โหมดเลือก/ย้าย: ลากวัตถุที่วาดไว้เพื่อย้ายตำแหน่ง',
+              select: 'โหมดเลือก/ย้าย: ลากวัตถุที่วาดไว้ หรือลากกรอบไฮไลท์ DATA PROJECT เพื่อย้ายตำแหน่ง',
               line: 'โหมดวาดเส้น: กดค้างและลากบนแผนที่เพื่อวาดเส้นทาง',
               polygon: 'โหมดหลายเหลี่ยม: คลิกทีละจุดแล้วดับเบิลคลิกเพื่อปิดรูป',
               rect: 'โหมดสี่เหลี่ยม: กดค้างและลากเพื่อวาดกรอบพื้นที่',
@@ -4595,6 +5037,12 @@
         };
       }
 
+      function hitTestCallout(p) {
+        const r = locateState.lastCalloutRectNorm;
+        if (!r || !locateState.showProjectCallout) return false;
+        return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+      }
+
       function hitTestShape(p) {
         for (let i = locateState.shapes.length - 1; i >= 0; i--) {
           const s = locateState.shapes[i];
@@ -4614,8 +5062,17 @@
         const txt = document.getElementById('locTextInput').value.trim() || 'จุดตั้งอาคาร';
 
         if (locateState.tool === 'select') {
-          locateState.draggingIdx = hitTestShape(p);
-          locateState.dragLast = p;
+          if (hitTestCallout(p)) {
+            const r = locateState.lastCalloutRectNorm;
+            locateState.draggingCallout = true;
+            locateState.calloutDragOffset = { dx: p.x - r.x, dy: p.y - r.y };
+            locateState.draggingIdx = -1;
+            locateState.dragLast = p;
+          } else {
+            locateState.draggingCallout = false;
+            locateState.draggingIdx = hitTestShape(p);
+            locateState.dragLast = p;
+          }
         } else if (locateState.tool === 'text') {
           locateState.shapes.push({ type: 'text', x: p.x, y: p.y, text: txt, color: col });
           renderLocateMap();
@@ -4637,7 +5094,20 @@
 
       canvas.addEventListener('mousemove', (e) => {
         const p = getNormPos(e);
-        if (locateState.tool === 'select' && locateState.draggingIdx >= 0 && locateState.dragLast) {
+        if (locateState.tool === 'select') {
+          canvas.style.cursor = locateState.draggingCallout
+            ? 'grabbing'
+            : (hitTestCallout(p) ? 'grab' : 'default');
+        } else {
+          canvas.style.cursor = 'crosshair';
+        }
+        if (locateState.tool === 'select' && locateState.draggingCallout && locateState.calloutDragOffset) {
+          locateState.calloutPosNorm = {
+            x: Math.max(0, Math.min(0.95, p.x - locateState.calloutDragOffset.dx)),
+            y: Math.max(0, Math.min(0.92, p.y - locateState.calloutDragOffset.dy))
+          };
+          renderLocateMap();
+        } else if (locateState.tool === 'select' && locateState.draggingIdx >= 0 && locateState.dragLast) {
           const dx = p.x - locateState.dragLast.x;
           const dy = p.y - locateState.dragLast.y;
           const s = locateState.shapes[locateState.draggingIdx];
@@ -4654,6 +5124,8 @@
 
       canvas.addEventListener('mouseup', () => {
         if (locateState.tool === 'select') {
+          locateState.draggingCallout = false;
+          locateState.calloutDragOffset = null;
           locateState.draggingIdx = -1;
           locateState.dragLast = null;
         } else if (locateState.draftShape && locateState.draftShape.type !== 'polygon') {
@@ -4697,8 +5169,17 @@
           locPinchBaseZoom = scaleToZoom(locateState.scale, locateState.basemap);
         } else if (e.touches.length === 1 && locateState.tool === 'select') {
           const p = getNormPos(e);
-          locateState.draggingIdx = hitTestShape(p);
-          locateState.dragLast = p;
+          if (hitTestCallout(p)) {
+            const r = locateState.lastCalloutRectNorm;
+            locateState.draggingCallout = true;
+            locateState.calloutDragOffset = { dx: p.x - r.x, dy: p.y - r.y };
+            locateState.draggingIdx = -1;
+            locateState.dragLast = p;
+          } else {
+            locateState.draggingCallout = false;
+            locateState.draggingIdx = hitTestShape(p);
+            locateState.dragLast = p;
+          }
         }
       }, { passive: true });
 
@@ -4718,6 +5199,14 @@
               setLocateZoom(scaleToZoom(locateState.scale, locateState.basemap) + delta);
             }, 50);
           }
+        } else if (e.touches.length === 1 && locateState.tool === 'select' && locateState.draggingCallout && locateState.calloutDragOffset) {
+          e.preventDefault();
+          const p = getNormPos(e);
+          locateState.calloutPosNorm = {
+            x: Math.max(0, Math.min(0.95, p.x - locateState.calloutDragOffset.dx)),
+            y: Math.max(0, Math.min(0.92, p.y - locateState.calloutDragOffset.dy))
+          };
+          renderLocateMap();
         } else if (e.touches.length === 1 && locateState.tool === 'select' && locateState.draggingIdx >= 0 && locateState.dragLast) {
           e.preventDefault();
           const p = getNormPos(e);
@@ -4734,6 +5223,8 @@
       canvas.addEventListener('touchend', (e) => {
         if (e.touches.length < 2) locPinchDist = null;
         if (e.touches.length === 0) {
+          locateState.draggingCallout = false;
+          locateState.calloutDragOffset = null;
           locateState.draggingIdx = -1;
           locateState.dragLast = null;
         }
@@ -6080,11 +6571,58 @@
         hasCenter: false,
         radiusM: 400,
         points: [],
+        locked: false,
         dragging: false,
         moved: false,
         lastX: 0,
         lastY: 0
       };
+
+      const btnPickerLock = document.getElementById('btnPickerLockMap');
+      const pickerLockedBadge = document.getElementById('pickerLockedBadge');
+
+      function setPickerLocked(isLocked) {
+        pickerState.locked = !!isLocked;
+        if (pickerState.locked) pickerState.dragging = false;
+
+        if (btnPickerLock) {
+          btnPickerLock.classList.toggle('is-locked', pickerState.locked);
+          btnPickerLock.setAttribute('aria-pressed', String(pickerState.locked));
+          btnPickerLock.textContent = pickerState.locked
+            ? '🔒 ปลดล็อกแผนที่ (Locked)'
+            : '🔓 ล็อกแผนที่ (Lock Map)';
+        }
+        if (pickerLockedBadge) {
+          pickerLockedBadge.classList.toggle('show', pickerState.locked);
+        }
+        pickerCanvas.classList.toggle('map-locked', pickerState.locked);
+
+        // Lock controls that alter map view, radius, or points (keep Save & Cancel & Basemap active)
+        [
+          'btnPickerZoomIn', 'btnPickerZoomOut',
+          'btnPickerUseGps', 'btnPickerApplyCoord',
+          'pickerCoordInput', 'pickerMode', 'pickerRadius',
+          'btnPickerClearCenter', 'btnPickerClearPoints'
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.disabled = pickerState.locked;
+        });
+
+        ptsListEl.querySelectorAll('[data-pt-del], [data-pt-label]').forEach((el) => {
+          el.disabled = pickerState.locked;
+        });
+
+        if (gpsStatus) {
+          gpsStatus.textContent = pickerState.locked
+            ? '🔒 ล็อกแผนที่แล้ว — ป้องกันการเลื่อน ซูม หรือปักจุดทับโดยไม่ตั้งใจ'
+            : '🔓 ปลดล็อกแผนที่แล้ว — สามารถเลื่อน ซูม และปักจุดได้ตามปกติ';
+        }
+        renderPickerMap();
+      }
+
+      if (btnPickerLock) {
+        btnPickerLock.addEventListener('click', () => setPickerLocked(!pickerState.locked));
+      }
 
       // Expose sync hooks so main toolbar Update / Reset / OSM fetch keep Picker in sync
       syncPickerFromMainHook = (lat, lng, radiusM, confirmed) => {
@@ -6176,13 +6714,17 @@
           }).join('');
 
           ptsListEl.querySelectorAll('[data-pt-label]').forEach((el) => {
+            el.disabled = pickerState.locked;
             el.addEventListener('input', (e) => {
+              if (pickerState.locked) return;
               const i = parseInt(e.target.dataset.ptLabel, 10);
               if (pickerState.points[i]) pickerState.points[i].label = e.target.value;
             });
           });
           ptsListEl.querySelectorAll('[data-pt-del]').forEach((el) => {
+            el.disabled = pickerState.locked;
             el.addEventListener('click', (e) => {
+              if (pickerState.locked) return;
               const i = parseInt(e.target.dataset.ptDel, 10);
               pickerState.points.splice(i, 1);
               updatePickerReadout();
@@ -6348,19 +6890,41 @@
         });
 
         // Bottom-right Zoom & Mode Indicator
-        const badge = `ซูม Z${pickerState.zoom} · โหมด: ${selMode.value === 'center' ? 'กำหนดศูนย์กลางบริเวณ' : 'เพิ่มจุดที่ตั้งก่อสร้าง'} (ลากเพื่อเลื่อน, แตะเพื่อปักจุด)`;
+        const modeTxt = selMode.value === 'center' ? 'กำหนดศูนย์กลางบริเวณ' : 'เพิ่มจุดที่ตั้งก่อสร้าง';
+        const badge = pickerState.locked
+          ? `ซูม Z${pickerState.zoom} · โหมด: ${modeTxt} · 🔒 ล็อกแผนที่อยู่`
+          : `ซูม Z${pickerState.zoom} · โหมด: ${modeTxt} (ลากเพื่อเลื่อน, แตะเพื่อปักจุด)`;
         ctx.font = '600 12px Sarabun, sans-serif';
         const bw = ctx.measureText(badge).width;
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillStyle = pickerState.locked ? 'rgba(254,226,226,0.94)' : 'rgba(255,255,255,0.9)';
         ctx.fillRect(W - bw - 18, H - 28, bw + 12, 20);
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = pickerState.locked ? '#991b1b' : '#0f172a';
         ctx.textAlign = 'right';
         ctx.fillText(badge, W - 12, H - 14);
+
+        // Top-right LOCKED pill badge
+        if (pickerState.locked) {
+          const lockTag = '🔒 LOCKED';
+          ctx.font = '700 12.5px Sarabun, sans-serif';
+          const lw = ctx.measureText(lockTag).width;
+          roundRectPath(ctx, W - lw - 28, 10, lw + 18, 24, 6);
+          ctx.fillStyle = 'rgba(153, 27, 27, 0.93)';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lockTag, W - 19, 22.5);
+          ctx.textBaseline = 'alphabetic';
+        }
 
         ctx.restore();
       }
 
       function applyPointByMode(lat, lng) {
+        if (pickerState.locked) return;
         if (selMode.value === 'center') {
           pickerState.centerLat = lat;
           pickerState.centerLng = lng;
@@ -6396,16 +6960,19 @@
 
       // Zoom controls
       document.getElementById('btnPickerZoomIn').addEventListener('click', () => {
+        if (pickerState.locked) return;
         pickerState.zoom = Math.min(19, pickerState.zoom + 1);
         renderPickerMap();
       });
       document.getElementById('btnPickerZoomOut').addEventListener('click', () => {
+        if (pickerState.locked) return;
         pickerState.zoom = Math.max(11, pickerState.zoom - 1);
         renderPickerMap();
       });
 
       // Coordinate / Google Maps link input
       function handleCoordApply() {
+        if (pickerState.locked) return;
         const parsed = parseCoordText(inpCoord.value);
         if (!parsed) {
           gpsStatus.textContent = 'ไม่พบพิกัดที่ถูกต้อง กรุณาวางรูปแบบ เช่น 14.679959, 102.147660 หรือลิงก์ Google Maps';
@@ -6423,6 +6990,10 @@
       });
 
       inpRadius.addEventListener('input', () => {
+        if (pickerState.locked) {
+          inpRadius.value = String(pickerState.radiusM);
+          return;
+        }
         updatePickerReadout();
         renderPickerMap();
       });
@@ -6431,6 +7002,7 @@
 
       // GPS Location Button
       btnGps.addEventListener('click', () => {
+        if (pickerState.locked) return;
         if (!navigator.geolocation) {
           gpsStatus.textContent = 'เบราว์เซอร์นี้ไม่รองรับการอ่านพิกัด GPS';
           return;
@@ -6451,6 +7023,7 @@
 
       // Clear Center / Clear All Points
       document.getElementById('btnPickerClearCenter').addEventListener('click', () => {
+        if (pickerState.locked) return;
         pickerState.hasCenter = false;
         locateState.hasConfirmedSite = false;
         selMode.value = 'center';
@@ -6460,6 +7033,7 @@
       });
 
       document.getElementById('btnPickerClearPoints').addEventListener('click', () => {
+        if (pickerState.locked) return;
         pickerState.points = [];
         updatePickerReadout();
         renderPickerMap();
@@ -6467,6 +7041,7 @@
 
       // Interactive Pan & Click on Picker Map Canvas
       pickerCanvas.addEventListener('mousedown', (e) => {
+        if (pickerState.locked) return;
         pickerState.dragging = true;
         pickerState.moved = false;
         pickerState.lastX = e.clientX;
@@ -6474,7 +7049,7 @@
       });
 
       window.addEventListener('mousemove', (e) => {
-        if (!pickerState.dragging) return;
+        if (!pickerState.dragging || pickerState.locked) return;
         const dx = e.clientX - pickerState.lastX;
         const dy = e.clientY - pickerState.lastY;
         if (Math.hypot(dx, dy) > 4) pickerState.moved = true;
@@ -6493,7 +7068,7 @@
       });
 
       pickerCanvas.addEventListener('click', (e) => {
-        if (pickerState.moved) return;
+        if (pickerState.locked || pickerState.moved) return;
         const rect = pickerCanvas.getBoundingClientRect();
         const cx = e.clientX - rect.left;
         const cy = e.clientY - rect.top;
@@ -6507,6 +7082,7 @@
 
       pickerCanvas.addEventListener('wheel', (e) => {
         if (e.ctrlKey || e.metaKey) return;
+        if (pickerState.locked) return;
         e.preventDefault();
         pickerState.zoom = Math.max(11, Math.min(19, pickerState.zoom + (e.deltaY < 0 ? 1 : -1)));
         renderPickerMap();
@@ -6515,6 +7091,7 @@
       // Touch pan (1 finger) & Pinch-to-Zoom (2 fingers) on #pickerMapCanvas
       let pkPinchDist = null;
       pickerCanvas.addEventListener('touchstart', (e) => {
+        if (pickerState.locked) return;
         if (e.touches.length === 2) {
           pickerState.dragging = false;
           pkPinchDist = Math.hypot(
@@ -6530,6 +7107,7 @@
       }, { passive: true });
 
       pickerCanvas.addEventListener('touchmove', (e) => {
+        if (pickerState.locked) return;
         if (e.touches.length === 2 && pkPinchDist) {
           e.preventDefault();
           const dist = Math.hypot(
@@ -6582,11 +7160,13 @@
         locateState.radiusM = pickerState.radiusM;
         document.getElementById('locRadius').value = String(pickerState.radiusM);
         locateState.sitePoints = pickerState.points.map((pt) => ({ ...pt }));
+        updateCalloutPointOptions();
 
         updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
         updatePickerReadout();
         renderPickerMap();
         updateDxfMeta();
+        renderLocateMap();
         loadLocateTiles();
         const u = latLngToUtm(locateState.lat, locateState.lng);
         const statusEl = document.getElementById('locateStatus');
