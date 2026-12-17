@@ -542,6 +542,122 @@
       color: #475569;
     }
 
+    /* UTM (N, E) Coordinate Row under Lat/Lng */
+    .locate-utm-row {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .utm-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    /* OpenStreetMap Overpass Vector Database Controls */
+    .locate-osm-bar {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .osm-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .osm-layer-checks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .osm-layer-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .osm-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid rgba(15, 23, 42, 0.35);
+      flex-shrink: 0;
+    }
+
+    .osm-swatch.line {
+      height: 4px;
+      border-radius: 2px;
+      border: none;
+    }
+
+    .osm-swatch.dot {
+      border-radius: 50%;
+    }
+
+    .loc-btn.osm-fetch {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+
+    .loc-btn.osm-fetch:hover {
+      background: #0369a1;
+    }
+
+    .loc-btn.osm-fetch:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .osm-counts-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .osm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 9px;
+      color: #334155;
+      font-weight: 600;
+    }
+
     /* Dedicated Export Site Map Panel (below Sheet L-01) */
     .loc-export-wrap {
       max-width: 1360px;
@@ -1516,7 +1632,10 @@
               <option value="vector">ออฟไลน์ (เวกเตอร์)</option>
             </select>
           </label>
-          <span id="pickerTileStatus" style="font-size:12.5px;color:#334155;"></span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <button type="button" class="loc-btn osm-fetch" id="btnPickerFetchOsm" style="padding:5px 11px;font-size:13px;">🌐 ดึงข้อมูล OSM ลงแผนที่</button>
+            <span id="pickerTileStatus" style="font-size:12.5px;color:#334155;"></span>
+          </div>
         </div>
 
         <div class="picker-layout-grid">
@@ -1530,7 +1649,7 @@
 
           <div class="picker-side-panel">
             <div class="picker-readout" id="pickerReadout">
-              <div><strong>ศูนย์กลางบริเวณ:</strong> <span id="pickerCenterTxt">14.732500, 102.164000 · UTM 48N E 194503 N 1630519</span></div>
+              <div><strong>ศูนย์กลางบริเวณ:</strong> <span id="pickerCenterTxt">ยังไม่ได้กำหนด — เลือกโหมด "กำหนดศูนย์กลางบริเวณก่อสร้าง" แล้วแตะแผนที่/วางพิกัด</span></div>
               <div><strong>รัศมี</strong> <span id="pickerRadiusTxt">400 ม. (กว้างประมาณ 800 ม.)</span></div>
               <div class="muted">มุมกรอบบริเวณ: <span id="pickerBboxTxt">เหนือ-ตะวันตก — · ใต้-ตะวันออก —</span></div>
               <div style="margin-top:6px;">
@@ -1595,6 +1714,26 @@
           <button type="button" class="loc-btn" id="btnLocResetCenter">⌖ รีเซ็ตจุดตั้ง</button>
         </div>
 
+        <!-- UTM (N, E) Coordinate Row (WGS84) -->
+        <div class="locate-utm-row" aria-label="ระบบพิกัด UTM (N, E)">
+          <span class="utm-badge">พิกัด UTM (WGS84)</span>
+          <label class="loc-field">N (Northing, ม.):
+            <input type="number" id="locUtmN" step="0.01" style="width:142px;background:#ffffff;" title="ค่า Northing (เหนือ) ในระบบพิกัด UTM หน่วยเมตร">
+          </label>
+          <label class="loc-field">E (Easting, ม.):
+            <input type="number" id="locUtmE" step="0.01" style="width:142px;background:#ffffff;" title="ค่า Easting (ตะวันออก) ในระบบพิกัด UTM หน่วยเมตร">
+          </label>
+          <label class="loc-field">Zone:
+            <select id="locUtmZone" style="width:84px;background:#ffffff;" title="โซน UTM (ประเทศไทยใช้ Zone 47N และ 48N)">
+              <option value="47N">47N</option>
+              <option value="48N" selected>48N</option>
+            </select>
+          </label>
+          <button type="button" class="loc-btn" id="btnLocApplyUtm" title="แปลงค่าพิกัด N, E กลับเป็น Lat/Lng และกำหนดจุดตั้งบนแผนที่">⇄ ใช้พิกัด N,E</button>
+          <button type="button" class="loc-btn" id="btnLocCopyCoords" title="คัดลอกพิกัดทั้ง Lat/Lng และ UTM (N, E)">📋 คัดลอกพิกัด</button>
+          <span id="locUtmInfo" style="font-size:12px;color:#0369a1;font-weight:600;"></span>
+        </div>
+
         <!-- Basemap, Scale, Opacity & Layers Row -->
         <div class="locate-row">
           <label class="loc-field">มาตราส่วน:
@@ -1639,6 +1778,45 @@
           </div>
         </div>
 
+        <!-- OpenStreetMap Vector Database (Overpass API) Row -->
+        <div class="locate-osm-bar" aria-label="ดึงข้อมูลเวกเตอร์จากฐานข้อมูล OpenStreetMap">
+          <div class="locate-row" style="gap:8px;">
+            <span class="osm-badge">🌐 ฐานข้อมูล OpenStreetMap (Overpass API)</span>
+            <label class="loc-field" style="font-size:13px;">
+              <input type="checkbox" id="chkOsmShow" checked> แสดงชั้นข้อมูล OSM บนแผนที่
+            </label>
+            <label class="loc-field" style="font-size:13px;">
+              <input type="checkbox" id="chkOsmLabels" checked> แสดงชื่อถนน/สถานที่
+            </label>
+            <label class="loc-field" style="font-size:13px;">ขอบเขตดึงข้อมูล:
+              <select id="osmRadiusSel" style="padding:4px 8px;font-size:13px;">
+                <option value="view" selected>ตามกรอบแผนที่ปัจจุบัน</option>
+                <option value="250">รัศมี 250 ม.</option>
+                <option value="500">รัศมี 500 ม.</option>
+                <option value="800">รัศมี 800 ม.</option>
+                <option value="1200">รัศมี 1,200 ม.</option>
+                <option value="2000">รัศมี 2,000 ม.</option>
+              </select>
+            </label>
+            <button type="button" class="loc-btn osm-fetch" id="btnFetchOsm">🌐 ดึงข้อมูล OSM</button>
+            <button type="button" class="loc-btn" id="btnExportOsmGeoJson" title="ส่งออกข้อมูล OpenStreetMap ที่ดึงมาเป็นไฟล์ GeoJSON (เปิดใน QGIS/Google Earth ได้)">↓ GeoJSON</button>
+            <button type="button" class="loc-btn danger" id="btnClearOsm">ล้าง OSM</button>
+          </div>
+          <div class="osm-layer-checks">
+            <span style="font-size:12.5px;color:#475569;">ชั้นข้อมูล:</span>
+            <label><input type="checkbox" id="chkOsmRoads" checked><span class="osm-swatch line" style="background:#f59e0b;"></span> ถนน/ซอย</label>
+            <label><input type="checkbox" id="chkOsmBuildings" checked><span class="osm-swatch" style="background:rgba(245,158,11,0.55);border-color:#78350f;"></span> อาคาร/สิ่งปลูกสร้าง</label>
+            <label><input type="checkbox" id="chkOsmWater" checked><span class="osm-swatch" style="background:rgba(56,189,248,0.65);border-color:#0284c7;"></span> แหล่งน้ำ/คลอง</label>
+            <label><input type="checkbox" id="chkOsmPoi" checked><span class="osm-swatch dot" style="background:#dc2626;"></span> สถานที่สำคัญ/POI</label>
+            <label><input type="checkbox" id="chkOsmLanduse"><span class="osm-swatch" style="background:rgba(34,197,94,0.35);border-color:#15803d;"></span> พื้นที่สีเขียว/การใช้ที่ดิน</label>
+            <label><input type="checkbox" id="chkOsmInfra"><span class="osm-swatch line" style="background:#9333ea;"></span> ไฟฟ้า/รถไฟ/โครงสร้างฯ</label>
+          </div>
+          <div class="osm-counts-row">
+            <span id="osmStatus" style="color:#166534;font-weight:600;">ยังไม่ได้ดึงข้อมูล — กดปุ่ม "🌐 ดึงข้อมูล OSM" เพื่อโหลดถนน อาคาร แหล่งน้ำ และสถานที่สำคัญจาก OpenStreetMap</span>
+            <span id="osmCounts" style="display:inline-flex;flex-wrap:wrap;gap:5px;"></span>
+          </div>
+        </div>
+
         <!-- Drawing Tools Row -->
         <div class="loc-tool-bar" aria-label="เครื่องมือวาดบนแผนที่สังเขป">
           <button type="button" class="tool-btn active" data-tool="select">👆 เลือก/ย้าย</button>
@@ -1656,7 +1834,7 @@
           <button type="button" class="loc-btn danger" id="btnLocClearDraw">ล้างที่วาดทั้งหมด</button>
         </div>
 
-        <div class="locate-status" id="locateStatus">พร้อมใช้งาน — คลิกหรือลากบนแผนที่ด้านล่างเพื่อวาดวัตถุตามเครื่องมือที่เลือก (ข้อมูล Title Block ด้านขวาดึงอัตโนมัติจากแท็บ ① DATA PROJECT)</div>
+        <div class="locate-status" id="locateStatus">พร้อมใช้งาน — ยังไม่ได้กำหนดจุดพิกัดสถานที่ (วงกลมสีแดงเส้นประจะแสดงหลังกด "อัปเดตแผนที่ตามพิกัด", "ใช้พิกัด N,E" หรือ "บันทึกและสร้างแผนที่สังเขป")</div>
       </div>
     </div>
 
@@ -1753,7 +1931,7 @@
             </div>
           </div>
           <div class="loc-checks">
-            <label><input type="checkbox" id="chkExpDxfContext" checked> รวมข้อมูลสภาพแวดล้อม / เส้นกริดและขอบเขตอ้างอิง (OSM_*)</label>
+            <label><input type="checkbox" id="chkExpDxfContext" checked> รวมเส้นกริด/กรอบแผนที่ และชั้นข้อมูล OpenStreetMap ที่ดึงไว้ (OSM_ROADS, OSM_BUILDINGS, OSM_WATER, OSM_LANDUSE, OSM_INFRA, OSM_POI)</label>
             <label><input type="checkbox" id="chkExpDxfDrawings" checked> รวมสิ่งที่วาดเอง (เส้น รูปทรง ข้อความ หมุด — ANN_*)</label>
           </div>
           <button type="button" class="loc-export-btn" id="btnExpSiteDxf">↓ ดาวน์โหลด .dxf</button>
@@ -2971,8 +3149,779 @@
       tiles: {},
       customImage: null,
       tileLoadFailed: false,
-      zoomLevel: null
+      zoomLevel: null,
+      hasConfirmedSite: false,
+      osm: {
+        visible: true,
+        showLabels: true,
+        layers: {
+          roads: true,
+          buildings: true,
+          water: true,
+          poi: true,
+          landuse: false,
+          infra: false
+        },
+        elements: [],
+        bbox: null,
+        fetchedAt: null,
+        loading: false,
+        counts: { roads: 0, buildings: 0, water: 0, poi: 0, landuse: 0, infra: 0 },
+        statusText: 'ยังไม่ได้ดึงข้อมูล — กดปุ่ม "🌐 ดึงข้อมูล OSM" เพื่อโหลดถนน อาคาร แหล่งน้ำ และสถานที่สำคัญจาก OpenStreetMap',
+        abortCtrl: null
+      }
     };
+
+    // Global WGS84 <-> UTM Transverse Mercator Conversion (meters)
+    function latLngToUtm(lat, lng) {
+      const a = 6378137.0;
+      const f = 1 / 298.257223563;
+      const e2 = 2 * f - f * f;
+      const ep2 = e2 / (1 - e2);
+      const k0 = 0.9996;
+      const clampedLng = Math.max(-180, Math.min(180, lng));
+      const zone = Math.min(60, Math.max(1, Math.floor((clampedLng + 180) / 6) + 1));
+      const lon0 = ((zone - 1) * 6 - 180 + 3) * (Math.PI / 180);
+      const phi = lat * (Math.PI / 180);
+      const lam = clampedLng * (Math.PI / 180);
+      const N = a / Math.sqrt(1 - e2 * Math.sin(phi) * Math.sin(phi));
+      const T = Math.tan(phi) * Math.tan(phi);
+      const C = ep2 * Math.cos(phi) * Math.cos(phi);
+      const A = Math.cos(phi) * (lam - lon0);
+      const M = a * (
+        (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 * e2 * e2) / 256) * phi
+        - ((3 * e2) / 8 + (3 * e2 * e2) / 32 + (45 * e2 * e2 * e2) / 1024) * Math.sin(2 * phi)
+        + ((15 * e2 * e2) / 256 + (45 * e2 * e2 * e2) / 1024) * Math.sin(4 * phi)
+        - ((35 * e2 * e2 * e2) / 3072) * Math.sin(6 * phi)
+      );
+      const easting = 500000 + k0 * N * (
+        A + ((1 - T + C) * Math.pow(A, 3)) / 6
+        + ((5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(A, 5)) / 120
+      );
+      let northing = k0 * (
+        M + N * Math.tan(phi) * (
+          (A * A) / 2
+          + ((5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4)) / 24
+          + ((61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(A, 6)) / 720
+        )
+      );
+      const hemi = lat >= 0 ? 'N' : 'S';
+      if (lat < 0) northing += 10000000;
+      return { zone, hemi, easting, northing };
+    }
+
+    function utmToLatLng(easting, northing, zone, hemi = 'N') {
+      const a = 6378137.0;
+      const f = 1 / 298.257223563;
+      const e2 = 2 * f - f * f;
+      const ep2 = e2 / (1 - e2);
+      const k0 = 0.9996;
+      const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+      const x = easting - 500000.0;
+      const y = northing - (hemi === 'S' ? 10000000.0 : 0.0);
+      const M = y / k0;
+      const mu = M / (a * (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 * e2 * e2) / 256));
+      const phi1 = mu
+        + ((3 * e1) / 2 - (27 * Math.pow(e1, 3)) / 32) * Math.sin(2 * mu)
+        + ((21 * e1 * e1) / 16 - (55 * Math.pow(e1, 4)) / 32) * Math.sin(4 * mu)
+        + ((151 * Math.pow(e1, 3)) / 96) * Math.sin(6 * mu)
+        + ((1097 * Math.pow(e1, 4)) / 512) * Math.sin(8 * mu);
+      const sinP = Math.sin(phi1);
+      const cosP = Math.cos(phi1);
+      const tanP = Math.tan(phi1);
+      const N1 = a / Math.sqrt(1 - e2 * sinP * sinP);
+      const T1 = tanP * tanP;
+      const C1 = ep2 * cosP * cosP;
+      const R1 = (a * (1 - e2)) / Math.pow(1 - e2 * sinP * sinP, 1.5);
+      const D = x / (N1 * k0);
+      const lat = phi1 - ((N1 * tanP) / R1) * (
+        (D * D) / 2
+        - ((5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * Math.pow(D, 4)) / 24
+        + ((61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * Math.pow(D, 6)) / 720
+      );
+      const lon0 = ((zone - 1) * 6 - 180 + 3) * (Math.PI / 180);
+      const lng = lon0 + (
+        D
+        - ((1 + 2 * T1 + C1) * Math.pow(D, 3)) / 6
+        + ((5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * Math.pow(D, 5)) / 120
+      ) / cosP;
+      return {
+        lat: (lat * 180) / Math.PI,
+        lng: (lng * 180) / Math.PI
+      };
+    }
+
+    function updateUtmInputsFromLatLng(lat, lng) {
+      const inpN = document.getElementById('locUtmN');
+      const inpE = document.getElementById('locUtmE');
+      const selZ = document.getElementById('locUtmZone');
+      const infoEl = document.getElementById('locUtmInfo');
+      if (!inpN || !inpE || !selZ) return null;
+      const utm = latLngToUtm(lat, lng);
+      inpN.value = utm.northing.toFixed(2);
+      inpE.value = utm.easting.toFixed(2);
+      const zKey = `${utm.zone}${utm.hemi}`;
+      if (!Array.from(selZ.options).some((o) => o.value === zKey)) {
+        const opt = document.createElement('option');
+        opt.value = zKey;
+        opt.textContent = zKey;
+        selZ.appendChild(opt);
+      }
+      selZ.value = zKey;
+      if (infoEl) {
+        infoEl.textContent = `UTM ${zKey}: N ${utm.northing.toLocaleString('en-US', { maximumFractionDigits: 2 })}, E ${utm.easting.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+      }
+      return utm;
+    }
+
+    // Shared Hook so Picker & Main Locate tab stay synced
+    let syncPickerFromMainHook = null;
+    let renderPickerFromMainHook = null;
+
+    // =========================================================================
+    // OPENSTREETMAP OVERPASS API VECTOR DATABASE ENGINE
+    // =========================================================================
+    const OVERPASS_MIRRORS = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+      'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+    ];
+
+    function osmPickName(tags) {
+      if (!tags) return '';
+      return tags['name:th'] || tags.name || tags.ref || tags['name:en'] || '';
+    }
+
+    function isClosedCoords(coords) {
+      if (!coords || coords.length < 4) return false;
+      const a = coords[0], b = coords[coords.length - 1];
+      return Math.abs(a[0] - b[0]) < 1e-7 && Math.abs(a[1] - b[1]) < 1e-7;
+    }
+
+    function classifyOsmElement(el) {
+      const t = el.tags || {};
+      if (el.type === 'node') {
+        if (t.power === 'tower' || t.power === 'substation' || t.man_made === 'tower' || t.railway === 'station' || t.railway === 'halt') {
+          return { layer: 'infra', subtype: t.power || t.railway || t.man_made || 'infra', kind: 'point' };
+        }
+        if (t.amenity || t.healthcare || t.tourism || t.shop || t.office || t.education || (t.place && ['city', 'town', 'village', 'hamlet', 'suburb', 'neighbourhood'].includes(t.place))) {
+          return { layer: 'poi', subtype: t.amenity || t.healthcare || t.tourism || t.shop || t.office || t.place || 'poi', kind: 'point' };
+        }
+        if (t.highway === 'bus_stop' || t.public_transport === 'platform' || t.public_transport === 'station') {
+          return { layer: 'poi', subtype: 'transit', kind: 'point' };
+        }
+        return null;
+      }
+      if (el.type === 'way' || el.type === 'relation') {
+        if (t.building) return { layer: 'buildings', subtype: t.building, kind: 'polygon' };
+        if (t.highway && !['bus_stop'].includes(t.highway)) return { layer: 'roads', subtype: t.highway, kind: 'line' };
+        if (t.waterway) return { layer: 'water', subtype: t.waterway, kind: (t.waterway === 'riverbank' ? 'polygon' : 'line') };
+        if (t.natural === 'water' || t.landuse === 'reservoir' || t.landuse === 'basin' || t.water) return { layer: 'water', subtype: 'water_area', kind: 'polygon' };
+        if (t.power === 'line' || t.power === 'minor_line' || t.railway) return { layer: 'infra', subtype: t.railway || t.power, kind: 'line' };
+        if (t.landuse || t.leisure || t.natural === 'wood' || t.natural === 'scrub' || t.natural === 'grassland') {
+          return { layer: 'landuse', subtype: t.landuse || t.leisure || t.natural, kind: 'polygon' };
+        }
+        if (t.amenity || t.healthcare || t.office || t.tourism) {
+          return { layer: 'poi', subtype: t.amenity || t.healthcare || t.office || t.tourism, kind: 'point' };
+        }
+      }
+      return null;
+    }
+
+    function parseOverpassElements(rawElements) {
+      const features = [];
+      const counts = { roads: 0, buildings: 0, water: 0, poi: 0, landuse: 0, infra: 0 };
+      const seen = new Set();
+
+      (rawElements || []).forEach((el) => {
+        const uid = `${el.type}_${el.id}`;
+        if (seen.has(uid)) return;
+        const cls = classifyOsmElement(el);
+        if (!cls) return;
+        const tags = el.tags || {};
+        const name = osmPickName(tags);
+
+        if (el.type === 'node' && typeof el.lat === 'number' && typeof el.lon === 'number') {
+          seen.add(uid);
+          features.push({
+            id: uid,
+            layer: cls.layer,
+            subtype: cls.subtype,
+            kind: 'point',
+            lat: el.lat,
+            lng: el.lon,
+            name,
+            ref: tags.ref || '',
+            tags
+          });
+          counts[cls.layer]++;
+        } else if (el.type === 'way' && Array.isArray(el.geometry) && el.geometry.length >= 2) {
+          const coords = el.geometry.map((p) => [p.lat, p.lon]);
+          const closed = isClosedCoords(coords);
+          seen.add(uid);
+          if (cls.kind === 'point') {
+            const cLat = coords.reduce((s, p) => s + p[0], 0) / coords.length;
+            const cLng = coords.reduce((s, p) => s + p[1], 0) / coords.length;
+            features.push({ id: uid, layer: cls.layer, subtype: cls.subtype, kind: 'point', lat: cLat, lng: cLng, name, ref: tags.ref || '', tags });
+          } else {
+            const kind = (cls.kind === 'polygon' || (closed && cls.layer !== 'roads' && cls.layer !== 'infra')) ? 'polygon' : 'line';
+            features.push({ id: uid, layer: cls.layer, subtype: cls.subtype, kind, coords, name, ref: tags.ref || '', tags });
+          }
+          counts[cls.layer]++;
+        } else if (el.type === 'relation' && Array.isArray(el.members)) {
+          // Extract outer ways from multipolygon relations (large lakes, parks, buildings)
+          const outerWays = el.members.filter((m) => m.type === 'way' && m.role === 'outer' && Array.isArray(m.geometry) && m.geometry.length >= 2);
+          if (outerWays.length > 0) {
+            seen.add(uid);
+            outerWays.forEach((mw, idx) => {
+              const coords = mw.geometry.map((p) => [p.lat, p.lon]);
+              features.push({
+                id: `${uid}_m${idx}`,
+                layer: cls.layer,
+                subtype: cls.subtype,
+                kind: cls.kind === 'line' ? 'line' : 'polygon',
+                coords,
+                name: idx === 0 ? name : '',
+                ref: tags.ref || '',
+                tags
+              });
+            });
+            counts[cls.layer]++;
+          } else if (el.center && cls.kind === 'point') {
+            seen.add(uid);
+            features.push({
+              id: uid,
+              layer: cls.layer,
+              subtype: cls.subtype,
+              kind: 'point',
+              lat: el.center.lat,
+              lng: el.center.lon,
+              name,
+              ref: tags.ref || '',
+              tags
+            });
+            counts[cls.layer]++;
+          }
+        }
+      });
+
+      return { features, counts };
+    }
+
+    function updateOsmStatusUI(msgOverride) {
+      const stEl = document.getElementById('osmStatus');
+      const cntEl = document.getElementById('osmCounts');
+      const pkSt = document.getElementById('pickerTileStatus');
+      const msg = msgOverride || locateState.osm.statusText;
+      locateState.osm.statusText = msg;
+      if (stEl) stEl.textContent = msg;
+      if (pkSt && (locateState.osm.loading || locateState.osm.elements.length > 0)) {
+        pkSt.textContent = msg;
+      }
+      if (cntEl) {
+        const c = locateState.osm.counts;
+        const defs = [
+          { key: 'roads', label: 'ถนน', color: '#f59e0b' },
+          { key: 'buildings', label: 'อาคาร', color: '#b45309' },
+          { key: 'water', label: 'แหล่งน้ำ', color: '#0284c7' },
+          { key: 'poi', label: 'POI', color: '#dc2626' },
+          { key: 'landuse', label: 'ที่ดิน/สีเขียว', color: '#15803d' },
+          { key: 'infra', label: 'โครงสร้างฯ', color: '#9333ea' }
+        ];
+        const total = Object.values(c).reduce((a, b) => a + b, 0);
+        if (total === 0) {
+          cntEl.innerHTML = '';
+        } else {
+          cntEl.innerHTML = defs.filter((d) => c[d.key] > 0 || locateState.osm.layers[d.key]).map((d) => (
+            `<span class="osm-pill" style="${locateState.osm.layers[d.key] ? '' : 'opacity:0.45;'}"><span class="osm-swatch dot" style="background:${d.color};border:none;width:8px;height:8px;"></span>${d.label}: ${c[d.key].toLocaleString()}</span>`
+          )).join('');
+        }
+      }
+    }
+
+    function computeOsmBbox(latCenter, lngCenter, radiusMode, canvasEl, zoomLevel) {
+      let s, w, n, e;
+      if (radiusMode === 'view' && canvasEl && canvasEl.clientWidth > 50 && canvasEl.clientHeight > 50) {
+        const mpp = metersPerPixel(latCenter, zoomLevel);
+        const halfWm = (canvasEl.clientWidth * mpp) / 2;
+        const halfHm = (canvasEl.clientHeight * mpp) / 2;
+        const dLat = halfHm / 111320;
+        const dLng = halfWm / (111320 * Math.cos((latCenter * Math.PI) / 180));
+        s = latCenter - dLat;
+        n = latCenter + dLat;
+        w = lngCenter - dLng;
+        e = lngCenter + dLng;
+      } else {
+        const radM = radiusMode === 'view' ? 500 : (parseFloat(radiusMode) || 500);
+        const dLat = radM / 111320;
+        const dLng = radM / (111320 * Math.cos((latCenter * Math.PI) / 180));
+        s = latCenter - dLat;
+        n = latCenter + dLat;
+        w = lngCenter - dLng;
+        e = lngCenter + dLng;
+      }
+      // Clamp bbox to max ±0.025 deg (~2.7 km) so Overpass stays responsive
+      const maxSpan = 0.025;
+      if (n - latCenter > maxSpan) n = latCenter + maxSpan;
+      if (latCenter - s > maxSpan) s = latCenter - maxSpan;
+      if (e - lngCenter > maxSpan) e = lngCenter + maxSpan;
+      if (lngCenter - w > maxSpan) w = lngCenter - maxSpan;
+      return { south: s, west: w, north: n, east: e };
+    }
+
+    async function fetchOsmData(options = {}) {
+      const osm = locateState.osm;
+      if (osm.abortCtrl) {
+        osm.abortCtrl.abort();
+        osm.abortCtrl = null;
+      }
+
+      const latCenter = typeof options.lat === 'number' ? options.lat : locateState.lat;
+      const lngCenter = typeof options.lng === 'number' ? options.lng : locateState.lng;
+      const zoomLevel = typeof options.zoom === 'number' ? options.zoom : scaleToZoom(locateState.scale, locateState.basemap);
+      const canvasEl = options.canvas || document.getElementById('locateCanvas');
+      const radSel = document.getElementById('osmRadiusSel');
+      const radMode = options.radiusMode || (radSel ? radSel.value : 'view');
+      const bboxObj = computeOsmBbox(latCenter, lngCenter, radMode, canvasEl, zoomLevel);
+      const bbox = `${bboxObj.south.toFixed(6)},${bboxObj.west.toFixed(6)},${bboxObj.north.toFixed(6)},${bboxObj.east.toFixed(6)}`;
+
+      const layers = osm.layers;
+      const clauses = [];
+      if (layers.roads) {
+        clauses.push(`way["highway"](${bbox});`);
+      }
+      if (layers.buildings) {
+        clauses.push(`way["building"](${bbox});`);
+        clauses.push(`relation["building"](${bbox});`);
+      }
+      if (layers.water) {
+        clauses.push(`way["waterway"](${bbox});`);
+        clauses.push(`way["natural"="water"](${bbox});`);
+        clauses.push(`relation["natural"="water"](${bbox});`);
+        clauses.push(`way["landuse"="reservoir"](${bbox});`);
+      }
+      if (layers.poi) {
+        clauses.push(`node["amenity"~"hospital|clinic|doctors|pharmacy|school|university|college|kindergarten|place_of_worship|townhall|police|fire_station|post_office|bank|fuel|marketplace|restaurant|cafe|community_centre|library|parking"](${bbox});`);
+        clauses.push(`node["healthcare"](${bbox});`);
+        clauses.push(`node["tourism"~"attraction|hotel|museum|viewpoint|resort"](${bbox});`);
+        clauses.push(`node["place"~"city|town|village|hamlet|suburb"](${bbox});`);
+        clauses.push(`node["highway"="bus_stop"](${bbox});`);
+        clauses.push(`way["amenity"~"hospital|school|university|place_of_worship|townhall|marketplace|fuel"](${bbox});`);
+      }
+      if (layers.landuse) {
+        clauses.push(`way["landuse"~"residential|commercial|industrial|farmland|orchard|grass|forest|meadow|recreation_ground|cemetery|religious"](${bbox});`);
+        clauses.push(`way["leisure"~"park|pitch|stadium|garden|playground|sports_centre"](${bbox});`);
+        clauses.push(`way["natural"~"wood|scrub|grassland"](${bbox});`);
+      }
+      if (layers.infra) {
+        clauses.push(`way["power"~"line|minor_line"](${bbox});`);
+        clauses.push(`node["power"~"tower|substation"](${bbox});`);
+        clauses.push(`way["railway"](${bbox});`);
+        clauses.push(`node["railway"~"station|halt"](${bbox});`);
+      }
+
+      if (clauses.length === 0) {
+        updateOsmStatusUI('กรุณาติ๊กเลือกชั้นข้อมูล OpenStreetMap อย่างน้อย 1 ชั้นก่อนกดดึงข้อมูล');
+        return;
+      }
+
+      const btnMain = document.getElementById('btnFetchOsm');
+      const btnPk = document.getElementById('btnPickerFetchOsm');
+      osm.loading = true;
+      if (btnMain) btnMain.disabled = true;
+      if (btnPk) btnPk.disabled = true;
+
+      const query = `[out:json][timeout:25];(${clauses.join('')});out geom;`;
+      const ctrl = new AbortController();
+      osm.abortCtrl = ctrl;
+
+      let lastErr = null;
+      let loaded = false;
+
+      for (let i = 0; i < OVERPASS_MIRRORS.length; i++) {
+        const endpoint = OVERPASS_MIRRORS[i];
+        const hostName = endpoint.replace(/^https?:\/\//, '').split('/')[0];
+        updateOsmStatusUI(`กำลังดึงข้อมูลจาก OpenStreetMap (${hostName})...`);
+        const timer = setTimeout(() => ctrl.abort(), 20000);
+        try {
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+            body: 'data=' + encodeURIComponent(query),
+            signal: ctrl.signal
+          });
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          const parsed = parseOverpassElements(data.elements || []);
+          osm.elements = parsed.features;
+          osm.counts = parsed.counts;
+          osm.bbox = bboxObj;
+          osm.visible = true;
+          osm.fetchedAt = new Date();
+          const chkShow = document.getElementById('chkOsmShow');
+          if (chkShow) chkShow.checked = true;
+          const total = parsed.features.length;
+          const tStr = osm.fetchedAt.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          updateOsmStatusUI(`✓ ดึงข้อมูล OSM สำเร็จ ${total.toLocaleString()} รายการ (${hostName}, เวลา ${tStr})`);
+          const stEl = document.getElementById('locateStatus');
+          if (stEl) stEl.textContent = `โหลดข้อมูลเวกเตอร์จาก OpenStreetMap แล้ว ${total.toLocaleString()} รายการ — พร้อมส่งออกทั้ง PNG, SVG, HTML, GeoJSON และ AutoCAD DXF (เลเยอร์ OSM_*)`;
+          loaded = true;
+          break;
+        } catch (err) {
+          clearTimeout(timer);
+          lastErr = err;
+          if (ctrl.signal.aborted && i < OVERPASS_MIRRORS.length - 1) {
+            // Re-create AbortController for fallback mirror only if timed out internally
+            break;
+          }
+        }
+      }
+
+      osm.loading = false;
+      osm.abortCtrl = null;
+      if (btnMain) btnMain.disabled = false;
+      if (btnPk) btnPk.disabled = false;
+
+      if (!loaded) {
+        updateOsmStatusUI(`ดึงข้อมูล OpenStreetMap ไม่สำเร็จ (${lastErr ? lastErr.message : 'ไม่สามารถเชื่อมต่อได้'}) — กรุณาตรวจสอบอินเทอร์เน็ต หรือลดขอบเขตดึงข้อมูลแล้วลองใหม่`);
+      }
+
+      renderLocateMap();
+      if (typeof renderPickerFromMainHook === 'function') renderPickerFromMainHook();
+    }
+
+    function getRoadStyle(subtype) {
+      if (['motorway', 'motorway_link', 'trunk', 'trunk_link'].includes(subtype)) {
+        return { color: '#ef4444', casing: '#7f1d1d', width: 4.6, rank: 4 };
+      }
+      if (['primary', 'primary_link'].includes(subtype)) {
+        return { color: '#f59e0b', casing: '#78350f', width: 3.8, rank: 3 };
+      }
+      if (['secondary', 'secondary_link'].includes(subtype)) {
+        return { color: '#facc15', casing: '#713f12', width: 3.2, rank: 2 };
+      }
+      if (['tertiary', 'tertiary_link'].includes(subtype)) {
+        return { color: '#ffffff', casing: '#334155', width: 2.8, rank: 2 };
+      }
+      if (['footway', 'path', 'cycleway', 'steps'].includes(subtype)) {
+        return { color: '#cbd5e1', casing: '#475569', width: 1.4, dash: [4, 3], rank: 0 };
+      }
+      return { color: '#f1f5f9', casing: '#475569', width: 2.0, rank: 1 };
+    }
+
+    function getPoiBadge(subtype) {
+      if (['hospital', 'clinic', 'doctors', 'pharmacy'].includes(subtype)) return { color: '#dc2626', sym: 'H' };
+      if (['place_of_worship'].includes(subtype)) return { color: '#d97706', sym: 'ว' };
+      if (['school', 'university', 'college', 'kindergarten'].includes(subtype)) return { color: '#4f46e5', sym: 'ร' };
+      if (['townhall', 'police', 'fire_station', 'post_office', 'courthouse', 'government'].includes(subtype)) return { color: '#0f172a', sym: 'รช' };
+      if (['fuel'].includes(subtype)) return { color: '#0284c7', sym: 'น' };
+      if (['marketplace'].includes(subtype)) return { color: '#059669', sym: 'ต' };
+      if (['restaurant', 'cafe'].includes(subtype)) return { color: '#ea580c', sym: 'อ' };
+      if (['bus_stop', 'transit'].includes(subtype)) return { color: '#0369a1', sym: 'รถ' };
+      if (['city', 'town', 'village', 'hamlet', 'suburb'].includes(subtype)) return { color: '#334155', sym: 'บ' };
+      return { color: '#e11d48', sym: '•' };
+    }
+
+    // Exact Web Mercator OSM Vector Overlay Renderer (sub-pixel aligned with XYZ tiles!)
+    function drawOsmOverlay(ctx, W, H, viewLat, viewLng, z) {
+      const osm = locateState.osm;
+      if (!osm || !osm.visible || !osm.elements || osm.elements.length === 0) return;
+
+      const center = latLngToTileXY(viewLat, viewLng, z);
+      const proj = (lat, lng) => {
+        const t = latLngToTileXY(lat, lng, z);
+        return {
+          x: W / 2 + (t.x - center.x) * 256,
+          y: H / 2 + (t.y - center.y) * 256
+        };
+      };
+
+      const isVisiblePt = (p, pad = 60) => p.x >= -pad && p.x <= W + pad && p.y >= -pad && p.y <= H + pad;
+      const inViewPoly = (pts) => pts.some((p) => isVisiblePt(p, 80));
+
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      // 1) Landuse / Green areas
+      if (osm.layers.landuse) {
+        osm.elements.forEach((f) => {
+          if (f.layer !== 'landuse' || !f.coords) return;
+          const pts = f.coords.map((c) => proj(c[0], c[1]));
+          if (!inViewPoly(pts)) return;
+          let fill = 'rgba(34, 197, 94, 0.16)';
+          let stroke = 'rgba(21, 128, 61, 0.45)';
+          if (['forest', 'wood'].includes(f.subtype)) fill = 'rgba(21, 128, 61, 0.24)';
+          else if (['commercial'].includes(f.subtype)) { fill = 'rgba(244, 114, 182, 0.14)'; stroke = 'rgba(190, 24, 93, 0.35)'; }
+          else if (['industrial'].includes(f.subtype)) { fill = 'rgba(148, 163, 184, 0.22)'; stroke = 'rgba(71, 85, 105, 0.45)'; }
+          else if (['residential'].includes(f.subtype)) { fill = 'rgba(251, 191, 36, 0.10)'; stroke = 'rgba(180, 83, 9, 0.25)'; }
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          if (f.kind === 'polygon') ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+      }
+
+      // 2) Water bodies & waterways
+      if (osm.layers.water) {
+        osm.elements.forEach((f) => {
+          if (f.layer !== 'water' || !f.coords) return;
+          const pts = f.coords.map((c) => proj(c[0], c[1]));
+          if (!inViewPoly(pts)) return;
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          if (f.kind === 'polygon') {
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
+            ctx.fill();
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = f.subtype === 'river' ? 3.8 : (f.subtype === 'canal' ? 2.6 : 1.8);
+            ctx.stroke();
+          }
+        });
+      }
+
+      // 3) Building footprints
+      if (osm.layers.buildings) {
+        osm.elements.forEach((f) => {
+          if (f.layer !== 'buildings' || !f.coords) return;
+          const pts = f.coords.map((c) => proj(c[0], c[1]));
+          if (!inViewPoly(pts)) return;
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          if (f.kind === 'polygon') {
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.38)';
+            ctx.fill();
+          }
+          ctx.strokeStyle = 'rgba(120, 53, 15, 0.85)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        });
+      }
+
+      // 4) Infrastructure (Power lines / Railways / Towers)
+      if (osm.layers.infra) {
+        osm.elements.forEach((f) => {
+          if (f.layer !== 'infra') return;
+          if (f.kind === 'point') {
+            const p = proj(f.lat, f.lng);
+            if (!isVisiblePt(p)) return;
+            ctx.fillStyle = '#7e22ce';
+            ctx.fillRect(p.x - 3.5, p.y - 3.5, 7, 7);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(p.x - 3.5, p.y - 3.5, 7, 7);
+          } else if (f.coords) {
+            const pts = f.coords.map((c) => proj(c[0], c[1]));
+            if (!inViewPoly(pts)) return;
+            ctx.beginPath();
+            pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+            if (f.tags && f.tags.railway) {
+              ctx.setLineDash([7, 5]);
+              ctx.strokeStyle = '#0f172a';
+              ctx.lineWidth = 2.4;
+              ctx.stroke();
+              ctx.setLineDash([]);
+            } else {
+              ctx.setLineDash([5, 4]);
+              ctx.strokeStyle = '#9333ea';
+              ctx.lineWidth = 1.8;
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+          }
+        });
+      }
+
+      // 5) Roads (2-pass casing + colored fill, sorted minor -> major)
+      const labelBoxes = [];
+      const canPlaceBox = (x1, y1, x2, y2) => {
+        if (x1 < 6 || y1 < 6 || x2 > W - 6 || y2 > H - 40) return false;
+        for (const b of labelBoxes) {
+          if (!(x2 < b[0] || x1 > b[2] || y2 < b[1] || y1 > b[3])) return false;
+        }
+        labelBoxes.push([x1, y1, x2, y2]);
+        return true;
+      };
+
+      if (osm.layers.roads) {
+        const roadItems = osm.elements
+          .filter((f) => f.layer === 'roads' && f.coords)
+          .map((f) => ({ f, st: getRoadStyle(f.subtype), pts: f.coords.map((c) => proj(c[0], c[1])) }))
+          .filter((o) => inViewPoly(o.pts))
+          .sort((a, b) => a.st.rank - b.st.rank);
+
+        // Pass A: Casing
+        roadItems.forEach(({ st, pts }) => {
+          if (st.dash) return;
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.strokeStyle = st.casing;
+          ctx.lineWidth = st.width + 1.8;
+          ctx.stroke();
+        });
+        // Pass B: Inner fill
+        roadItems.forEach(({ st, pts }) => {
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          if (st.dash) ctx.setLineDash(st.dash);
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = st.width;
+          ctx.stroke();
+          if (st.dash) ctx.setLineDash([]);
+        });
+
+        // Road Labels (major named roads / refs)
+        if (osm.showLabels) {
+          const namedRoads = roadItems.filter((o) => (o.f.name || o.f.ref) && o.st.rank >= 1).sort((a, b) => b.st.rank - a.st.rank);
+          const placedNames = new Set();
+          ctx.font = '700 11px Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          namedRoads.forEach(({ f, st, pts }) => {
+            const lbl = f.name || f.ref;
+            if (!lbl || placedNames.has(lbl)) return;
+            const mid = pts[Math.floor(pts.length / 2)];
+            if (!isVisiblePt(mid, -25)) return;
+            const tw = ctx.measureText(lbl).width;
+            const bx1 = mid.x - tw / 2 - 4, bx2 = mid.x + tw / 2 + 4;
+            const by1 = mid.y - 8, by2 = mid.y + 8;
+            if (!canPlaceBox(bx1, by1, bx2, by2)) return;
+            placedNames.add(lbl);
+            ctx.fillStyle = st.rank >= 3 ? 'rgba(255,251,235,0.92)' : 'rgba(255,255,255,0.88)';
+            ctx.fillRect(bx1, by1, bx2 - bx1, by2 - by1);
+            ctx.strokeStyle = st.casing;
+            ctx.lineWidth = 0.8;
+            ctx.strokeRect(bx1, by1, bx2 - bx1, by2 - by1);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText(lbl, mid.x, mid.y + 0.5);
+          });
+        }
+      }
+
+      // 6) POIs & Important Places
+      if (osm.layers.poi) {
+        const poiItems = osm.elements.filter((f) => f.layer === 'poi' && f.kind === 'point');
+        poiItems.forEach((f) => {
+          const p = proj(f.lat, f.lng);
+          if (!isVisiblePt(p, 20)) return;
+          const badge = getPoiBadge(f.subtype);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = badge.color;
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.font = '700 8.5px Sarabun, sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(badge.sym, p.x, p.y + 0.4);
+
+          if (osm.showLabels && f.name) {
+            ctx.font = '700 11px Sarabun, sans-serif';
+            const tw = ctx.measureText(f.name).width;
+            const lx = p.x + 10, ly = p.y;
+            if (canPlaceBox(lx - 2, ly - 8, lx + tw + 6, ly + 8)) {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+              ctx.fillRect(lx - 2, ly - 8, tw + 8, 16);
+              ctx.fillStyle = '#0f172a';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(f.name, lx + 2, ly + 0.5);
+            }
+          }
+        });
+      }
+
+      // Water name labels
+      if (osm.layers.water && osm.showLabels) {
+        ctx.font = 'italic 700 11px Sarabun, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const placedWater = new Set();
+        osm.elements.forEach((f) => {
+          if (f.layer !== 'water' || !f.name || !f.coords || placedWater.has(f.name)) return;
+          const mid = proj(f.coords[Math.floor(f.coords.length / 2)][0], f.coords[Math.floor(f.coords.length / 2)][1]);
+          if (!isVisiblePt(mid, -20)) return;
+          const tw = ctx.measureText(f.name).width;
+          if (!canPlaceBox(mid.x - tw / 2 - 3, mid.y - 7, mid.x + tw / 2 + 3, mid.y + 7)) return;
+          placedWater.add(f.name);
+          ctx.fillStyle = 'rgba(240, 249, 255, 0.90)';
+          ctx.fillRect(mid.x - tw / 2 - 3, mid.y - 7, tw + 6, 14);
+          ctx.fillStyle = '#0369a1';
+          ctx.fillText(f.name, mid.x, mid.y + 0.5);
+        });
+      }
+
+      ctx.restore();
+    }
+
+    function exportOsmGeoJson() {
+      const osm = locateState.osm;
+      if (!osm.elements || osm.elements.length === 0) {
+        updateOsmStatusUI('ยังไม่มีข้อมูล OpenStreetMap ให้ส่งออก — กรุณากดปุ่ม "🌐 ดึงข้อมูล OSM" ก่อน');
+        return;
+      }
+      const features = osm.elements
+        .filter((f) => osm.layers[f.layer])
+        .map((f) => {
+          let geometry = null;
+          if (f.kind === 'point') {
+            geometry = { type: 'Point', coordinates: [f.lng, f.lat] };
+          } else if (f.kind === 'polygon' && f.coords) {
+            const ring = f.coords.map((c) => [c[1], c[0]]);
+            if (ring.length >= 3 && (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1])) {
+              ring.push([...ring[0]]);
+            }
+            geometry = { type: 'Polygon', coordinates: [ring] };
+          } else if (f.coords) {
+            geometry = { type: 'LineString', coordinates: f.coords.map((c) => [c[1], c[0]]) };
+          }
+          if (!geometry) return null;
+          return {
+            type: 'Feature',
+            properties: {
+              id: f.id,
+              layer: f.layer,
+              subtype: f.subtype,
+              name: f.name || '',
+              ref: f.ref || '',
+              ...(f.tags || {})
+            },
+            geometry
+          };
+        })
+        .filter(Boolean);
+
+      const fc = {
+        type: 'FeatureCollection',
+        name: 'OSM_Site_Map_L01',
+        crs: { type: 'name', properties: { name: 'urn:ogc:def:crs:OGC:1.3:CRS84' } },
+        features
+      };
+      const blob = new Blob([JSON.stringify(fc, null, 2)], { type: 'application/geo+json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `OSM_SiteMap_L01_${locateState.lat.toFixed(4)}_${locateState.lng.toFixed(4)}.geojson`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
 
     function scaleToZoom(scaleStr, providerKey) {
       let z = 16;
@@ -3231,10 +4180,13 @@
         ctx.restore();
       }
 
-      // 3. Site Boundary Dashed Circle
+      // 2.5 OpenStreetMap Vector Database Overlay (Roads / Buildings / Water / POIs / Landuse / Infra)
+      drawOsmOverlay(ctx, cw, ch, locateState.lat, locateState.lng, z);
+
+      // 3. Site Boundary Dashed Circle (shown ONLY after site coordinates are confirmed)
       const mpp = metersPerPixel(locateState.lat, z);
       const radPx = Math.max(24, Math.min(Math.min(cw, ch) * 0.44, locateState.radiusM / mpp));
-      if (locateState.showCircle) {
+      if (locateState.showCircle && locateState.hasConfirmedSite) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(cw / 2, ch / 2, radPx, 0, Math.PI * 2);
@@ -3245,17 +4197,19 @@
         ctx.lineWidth = 3;
         ctx.stroke();
         ctx.setLineDash([]);
-        // Center crosshair
+        // Subtle center dot (no obstructing large pin)
         ctx.beginPath();
-        ctx.moveTo(cw / 2 - 10, ch / 2); ctx.lineTo(cw / 2 + 10, ch / 2);
-        ctx.moveTo(cw / 2, ch / 2 - 10); ctx.lineTo(cw / 2, ch / 2 + 10);
-        ctx.lineWidth = 2;
+        ctx.arc(cw / 2, ch / 2, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#dc2626';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();
       }
 
-      // 4. Site Label Pill
-      if (locateState.showLabel && locateState.siteLabel) {
+      // 4. Site Label Pill (shown when site coordinates are confirmed)
+      if (locateState.showLabel && locateState.siteLabel && locateState.hasConfirmedSite) {
         ctx.save();
         ctx.font = '700 15px Sarabun, sans-serif';
         const tw = ctx.measureText(locateState.siteLabel).width;
@@ -3277,15 +4231,13 @@
       if (locateState.draftShape) drawLocateShape(ctx, locateState.draftShape, cw, ch);
 
       if (locateState.sitePoints && locateState.sitePoints.length > 0) {
-        const mPerDegLat = 111320;
-        const mPerDegLng = 111320 * Math.cos((locateState.lat * Math.PI) / 180);
         locateState.sitePoints.forEach((pt, idx) => {
-          const dxM = (pt.lng - locateState.lng) * mPerDegLng;
-          const dyM = (pt.lat - locateState.lat) * mPerDegLat;
-          const px = cw / 2 + dxM / mpp;
-          const py = ch / 2 - dyM / mpp;
+          const ptT = latLngToTileXY(pt.lat, pt.lng, z);
+          const px = cw / 2 + (ptT.x - center.x) * 256;
+          const py = ch / 2 + (ptT.y - center.y) * 256;
+          const pUtm = latLngToUtm(pt.lat, pt.lng);
           ctx.save();
-          // Pin shadow & circle badge
+          // Pin circle badge
           ctx.beginPath();
           ctx.arc(px, py, 13, 0, Math.PI * 2);
           ctx.fillStyle = '#dc2626';
@@ -3299,15 +4251,24 @@
           ctx.textBaseline = 'middle';
           ctx.fillText(String(idx + 1), px, py + 0.5);
 
-          // Coordinate & label tag
-          const tag = `#${idx + 1} ${pt.label || 'จุดก่อสร้าง'} (${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)})`;
-          ctx.font = '700 12px Sarabun, sans-serif';
-          const tw = ctx.measureText(tag).width;
+          // Coordinate & UTM N,E tag (2 crisp lines)
+          const line1 = `#${idx + 1} ${pt.label || 'จุดก่อสร้าง'} (${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)})`;
+          const line2 = `UTM ${pUtm.zone}${pUtm.hemi} · N ${pUtm.northing.toFixed(1)}, E ${pUtm.easting.toFixed(1)}`;
+          ctx.font = '700 11.5px Sarabun, sans-serif';
+          const w1 = ctx.measureText(line1).width;
+          ctx.font = '600 10.5px Sarabun, sans-serif';
+          const w2 = ctx.measureText(line2).width;
+          const tw = Math.max(w1, w2);
           ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-          ctx.fillRect(px + 16, py - 11, tw + 12, 22);
+          ctx.fillRect(px + 16, py - 18, tw + 12, 34);
           ctx.fillStyle = '#ffffff';
           ctx.textAlign = 'left';
-          ctx.fillText(tag, px + 22, py + 0.5);
+          ctx.textBaseline = 'alphabetic';
+          ctx.font = '700 11.5px Sarabun, sans-serif';
+          ctx.fillText(line1, px + 22, py - 4);
+          ctx.fillStyle = '#bae6fd';
+          ctx.font = '600 10.5px Sarabun, sans-serif';
+          ctx.fillText(line2, px + 22, py + 11);
           ctx.restore();
         });
       }
@@ -3336,18 +4297,23 @@
         ctx.restore();
       }
 
-      // 7. Bottom Coordinate & Scale Bar Banner + Attribution Credit
+      // 7. Bottom Coordinate (Lat/Lng + UTM N,E) & Scale Bar Banner + Attribution Credit
       ctx.save();
-      const coordTxt = `พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | รัศมี ${locateState.radiusM} ม. | มาตราส่วน ${locateState.scale}`;
-      ctx.font = '700 13px Sarabun, sans-serif';
+      const curUtm = latLngToUtm(locateState.lat, locateState.lng);
+      const coordTxt = locateState.hasConfirmedSite
+        ? `พิกัด: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | UTM ${curUtm.zone}${curUtm.hemi} N ${curUtm.northing.toFixed(1)}, E ${curUtm.easting.toFixed(1)} | รัศมี ${locateState.radiusM} ม. | ${locateState.scale}`
+        : `ยังไม่กำหนดจุดตั้ง (มุมมอง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | UTM ${curUtm.zone}${curUtm.hemi} N ${curUtm.northing.toFixed(1)}, E ${curUtm.easting.toFixed(1)}) | ${locateState.scale}`;
+      ctx.font = '700 12px Sarabun, sans-serif';
       const cwTxt = ctx.measureText(coordTxt).width;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
-      ctx.fillRect(10, ch - 34, cwTxt + 20, 24);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+      ctx.fillRect(10, ch - 34, cwTxt + 18, 24);
       ctx.fillStyle = '#f8fafc';
-      ctx.fillText(coordTxt, 20, ch - 18);
+      ctx.fillText(coordTxt, 19, ch - 18);
 
       const prov = FREE_MAP_PROVIDERS[locateState.basemap];
-      const creditTxt = prov ? prov.credit : (locateState.basemap === 'custom' ? 'ภาพแผนที่นำเข้าจากผู้ใช้' : 'แผนที่สังเขปเวกเตอร์ (ออฟไลน์)');
+      const baseCredit = prov ? prov.credit : (locateState.basemap === 'custom' ? 'ภาพแผนที่นำเข้าจากผู้ใช้' : 'แผนที่สังเขปเวกเตอร์ (ออฟไลน์)');
+      const hasOsm = locateState.osm.visible && locateState.osm.elements.length > 0;
+      const creditTxt = (hasOsm && !baseCredit.includes('OpenStreetMap')) ? `${baseCredit} · เวกเตอร์ © OpenStreetMap` : baseCredit;
       ctx.font = '600 11.5px Sarabun, sans-serif';
       const crW = ctx.measureText(creditTxt).width;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
@@ -3384,18 +4350,174 @@
         locateState.showGrid = document.getElementById('chkLocGrid').checked;
         locateState.showLabel = document.getElementById('chkLocLabel').checked;
         locateState.color = document.getElementById('locDrawColor').value;
+        updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
         renderAllTitleBlocks();
         if (reloadTiles) loadLocateTiles();
         else renderLocateMap();
       }
 
-      document.getElementById('btnLocUpdate').addEventListener('click', () => updateFromControls(true));
+      // Live Lat/Lng -> UTM N,E synchronization as user types
+      ['locLat', 'locLng'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', () => {
+            const la = parseFloat(document.getElementById('locLat').value);
+            const ln = parseFloat(document.getElementById('locLng').value);
+            if (!Number.isNaN(la) && !Number.isNaN(ln) && la >= -85 && la <= 85 && ln >= -180 && ln <= 180) {
+              updateUtmInputsFromLatLng(la, ln);
+            }
+          });
+        }
+      });
+
+      // Confirm site location & show red dashed circle
+      document.getElementById('btnLocUpdate').addEventListener('click', () => {
+        locateState.hasConfirmedSite = true;
+        updateFromControls(true);
+        if (typeof syncPickerFromMainHook === 'function') {
+          syncPickerFromMainHook(locateState.lat, locateState.lng, locateState.radiusM, true);
+        }
+        if (statusEl) {
+          const u = latLngToUtm(locateState.lat, locateState.lng);
+          statusEl.textContent = `✓ กำหนดจุดพิกัดสถานที่แล้ว (${locateState.lat.toFixed(6)}, ${locateState.lng.toFixed(6)} | UTM ${u.zone}${u.hemi} N ${u.northing.toFixed(2)}, E ${u.easting.toFixed(2)} | รัศมี ${locateState.radiusM} ม.)`;
+        }
+      });
+
+      // Reset location: clear red dashed circle & pin back to initial clean state
       document.getElementById('btnLocResetCenter').addEventListener('click', () => {
         document.getElementById('locLat').value = '14.7325';
         document.getElementById('locLng').value = '102.1640';
         document.getElementById('locRadius').value = '120';
+        locateState.hasConfirmedSite = false;
         updateFromControls(true);
+        if (typeof syncPickerFromMainHook === 'function') {
+          syncPickerFromMainHook(14.7325, 102.1640, 400, false);
+        }
+        if (statusEl) {
+          statusEl.textContent = 'รีเซ็ตจุดตั้งเรียบร้อย — ยกเลิกวงกลมสีแดงเส้นประแล้ว (กำหนดพิกัดใหม่แล้วกด "อัปเดตแผนที่ตามพิกัด" เมื่อเสร็จสิ้น)';
+        }
       });
+
+      // Apply UTM (N, E, Zone) -> Lat/Lng & confirm site
+      const btnApplyUtm = document.getElementById('btnLocApplyUtm');
+      if (btnApplyUtm) {
+        btnApplyUtm.addEventListener('click', () => {
+          const nVal = parseFloat(document.getElementById('locUtmN').value);
+          const eVal = parseFloat(document.getElementById('locUtmE').value);
+          const zStr = document.getElementById('locUtmZone').value || '48N';
+          const m = zStr.match(/^(\d+)([NS])$/i);
+          if (Number.isNaN(nVal) || Number.isNaN(eVal) || !m) {
+            const infoEl = document.getElementById('locUtmInfo');
+            if (infoEl) infoEl.textContent = 'กรุณากรอกค่า N, E เป็นตัวเลขให้ถูกต้อง';
+            return;
+          }
+          const zone = parseInt(m[1], 10);
+          const hemi = m[2].toUpperCase();
+          const ll = utmToLatLng(eVal, nVal, zone, hemi);
+          if (Number.isNaN(ll.lat) || Number.isNaN(ll.lng) || ll.lat < -85 || ll.lat > 85 || ll.lng < -180 || ll.lng > 180) {
+            const infoEl = document.getElementById('locUtmInfo');
+            if (infoEl) infoEl.textContent = 'ค่าพิกัด UTM อยู่นอกช่วงที่รองรับ';
+            return;
+          }
+          document.getElementById('locLat').value = ll.lat.toFixed(6);
+          document.getElementById('locLng').value = ll.lng.toFixed(6);
+          locateState.hasConfirmedSite = true;
+          updateFromControls(true);
+          if (typeof syncPickerFromMainHook === 'function') {
+            syncPickerFromMainHook(locateState.lat, locateState.lng, locateState.radiusM, true);
+          }
+          if (statusEl) {
+            statusEl.textContent = `✓ แปลงพิกัด UTM ${zone}${hemi} (N ${nVal.toFixed(2)}, E ${eVal.toFixed(2)}) → Lat ${ll.lat.toFixed(6)}, Lng ${ll.lng.toFixed(6)} เรียบร้อย`;
+          }
+        });
+      }
+
+      // Copy both Lat/Lng and UTM N,E coordinates to clipboard
+      const btnCopyCoords = document.getElementById('btnLocCopyCoords');
+      if (btnCopyCoords) {
+        btnCopyCoords.addEventListener('click', () => {
+          const u = latLngToUtm(locateState.lat, locateState.lng);
+          const text = `Lat: ${locateState.lat.toFixed(6)}, Lng: ${locateState.lng.toFixed(6)} | UTM Zone ${u.zone}${u.hemi}: N ${u.northing.toFixed(2)}, E ${u.easting.toFixed(2)}`;
+          const infoEl = document.getElementById('locUtmInfo');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              if (infoEl) infoEl.textContent = '✓ คัดลอกพิกัดแล้ว';
+            }).catch(() => {
+              if (infoEl) infoEl.textContent = text;
+            });
+          } else if (infoEl) {
+            infoEl.textContent = text;
+          }
+        });
+      }
+
+      // Bind OpenStreetMap Overpass API UI Controls
+      const bindOsmToggle = (id, key) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => {
+          locateState.osm.layers[key] = el.checked;
+          updateOsmStatusUI();
+          renderLocateMap();
+          if (typeof renderPickerFromMainHook === 'function') renderPickerFromMainHook();
+        });
+      };
+      bindOsmToggle('chkOsmRoads', 'roads');
+      bindOsmToggle('chkOsmBuildings', 'buildings');
+      bindOsmToggle('chkOsmWater', 'water');
+      bindOsmToggle('chkOsmPoi', 'poi');
+      bindOsmToggle('chkOsmLanduse', 'landuse');
+      bindOsmToggle('chkOsmInfra', 'infra');
+
+      const chkOsmShow = document.getElementById('chkOsmShow');
+      if (chkOsmShow) {
+        chkOsmShow.addEventListener('change', () => {
+          locateState.osm.visible = chkOsmShow.checked;
+          renderLocateMap();
+          if (typeof renderPickerFromMainHook === 'function') renderPickerFromMainHook();
+        });
+      }
+      const chkOsmLabels = document.getElementById('chkOsmLabels');
+      if (chkOsmLabels) {
+        chkOsmLabels.addEventListener('change', () => {
+          locateState.osm.showLabels = chkOsmLabels.checked;
+          renderLocateMap();
+          if (typeof renderPickerFromMainHook === 'function') renderPickerFromMainHook();
+        });
+      }
+      const btnFetchOsm = document.getElementById('btnFetchOsm');
+      if (btnFetchOsm) {
+        btnFetchOsm.addEventListener('click', () => {
+          fetchOsmData({
+            lat: locateState.lat,
+            lng: locateState.lng,
+            zoom: scaleToZoom(locateState.scale, locateState.basemap),
+            canvas: document.getElementById('locateCanvas')
+          });
+        });
+      }
+      const btnClearOsm = document.getElementById('btnClearOsm');
+      if (btnClearOsm) {
+        btnClearOsm.addEventListener('click', () => {
+          if (locateState.osm.abortCtrl) {
+            locateState.osm.abortCtrl.abort();
+            locateState.osm.abortCtrl = null;
+          }
+          locateState.osm.elements = [];
+          locateState.osm.bbox = null;
+          locateState.osm.counts = { roads: 0, buildings: 0, water: 0, poi: 0, landuse: 0, infra: 0 };
+          updateOsmStatusUI('ล้างข้อมูล OpenStreetMap แล้ว — กดปุ่ม "🌐 ดึงข้อมูล OSM" เพื่อดึงใหม่');
+          renderLocateMap();
+          if (typeof renderPickerFromMainHook === 'function') renderPickerFromMainHook();
+        });
+      }
+      const btnExportGeoJson = document.getElementById('btnExportOsmGeoJson');
+      if (btnExportGeoJson) {
+        btnExportGeoJson.addEventListener('click', exportOsmGeoJson);
+      }
+
+      // Initialize UTM N,E display immediately on load
+      updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
       document.getElementById('locScale').addEventListener('change', () => {
         locateState.zoomLevel = null;
         updateFromControls(true);
@@ -3722,7 +4844,8 @@
   <text x="${tbX + 14}" y="450" font-family="Sarabun, sans-serif" font-size="15" fill="#1e293b">อนุมัติ: ${escapeHtml(projectData.approveName || '....................')}</text>
   <text x="${tbX + 14}" y="${H - 160}" font-family="Sarabun, sans-serif" font-size="17" font-weight="700" fill="#0f172a">ผังบริเวณและแผนที่สังเขป</text>
   <text x="${tbX + 14}" y="${H - 130}" font-family="Sarabun, sans-serif" font-size="15" fill="#334155">มาตราส่วน: ${escapeHtml(locateState.scale)}</text>
-  <text x="${tbX + 14}" y="${H - 104}" font-family="Sarabun, sans-serif" font-size="13" fill="#475569">พิกัด: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</text>
+  <text x="${tbX + 14}" y="${H - 108}" font-family="Sarabun, sans-serif" font-size="12.5" fill="#475569">Lat/Lng: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</text>
+  <text x="${tbX + 14}" y="${H - 88}" font-family="Sarabun, sans-serif" font-size="12" fill="#0369a1">UTM ${latLngToUtm(locateState.lat, locateState.lng).zone}${latLngToUtm(locateState.lat, locateState.lng).hemi}: N ${latLngToUtm(locateState.lat, locateState.lng).northing.toFixed(1)}, E ${latLngToUtm(locateState.lat, locateState.lng).easting.toFixed(1)}</text>
   <text x="${tbX + 68}" y="${H - 54}" font-family="Sarabun, sans-serif" font-size="30" font-weight="700" fill="#0f172a">L-01 / 08</text>
 </svg>`;
           const blob = new Blob([svgDoc], { type: 'image/svg+xml;charset=utf-8' });
@@ -4531,42 +5654,7 @@
         metaEl.textContent = `ขนาดไฟล์ภาพ: ${w.toLocaleString()} × ${h.toLocaleString()} พิกเซล · ประมาณ ${mp} ล้านพิกเซล`;
       }
 
-      // Accurate WGS84 -> UTM Transverse Mercator Conversion (meters)
-      function latLngToUtm(lat, lng) {
-        const a = 6378137.0;
-        const f = 1 / 298.257223563;
-        const e2 = 2 * f - f * f;
-        const ep2 = e2 / (1 - e2);
-        const k0 = 0.9996;
-        const zone = Math.floor((lng + 180) / 6) + 1;
-        const lon0 = ((zone - 1) * 6 - 180 + 3) * (Math.PI / 180);
-        const phi = lat * (Math.PI / 180);
-        const lam = lng * (Math.PI / 180);
-        const N = a / Math.sqrt(1 - e2 * Math.sin(phi) * Math.sin(phi));
-        const T = Math.tan(phi) * Math.tan(phi);
-        const C = ep2 * Math.cos(phi) * Math.cos(phi);
-        const A = Math.cos(phi) * (lam - lon0);
-        const M = a * (
-          (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 * e2 * e2) / 256) * phi
-          - ((3 * e2) / 8 + (3 * e2 * e2) / 32 + (45 * e2 * e2 * e2) / 1024) * Math.sin(2 * phi)
-          + ((15 * e2 * e2) / 256 + (45 * e2 * e2 * e2) / 1024) * Math.sin(4 * phi)
-          - ((35 * e2 * e2 * e2) / 3072) * Math.sin(6 * phi)
-        );
-        const easting = 500000 + k0 * N * (
-          A + ((1 - T + C) * Math.pow(A, 3)) / 6
-          + ((5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(A, 5)) / 120
-        );
-        let northing = k0 * (
-          M + N * Math.tan(phi) * (
-            (A * A) / 2
-            + ((5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4)) / 24
-            + ((61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(A, 6)) / 720
-          )
-        );
-        const hemi = lat >= 0 ? 'N' : 'S';
-        if (lat < 0) northing += 10000000;
-        return { zone, hemi, easting, northing };
-      }
+      // (Uses global latLngToUtm / utmToLatLng defined above)
 
       function updateDxfMeta() {
         const utm = latLngToUtm(locateState.lat, locateState.lng);
@@ -4771,15 +5859,17 @@
         // 1. Site Boundary Circle (PL_BOUNDARY) & Site Center Crosshair (PL_CENTER)
         const cx0 = toX(0.5), cy0 = toY(0.5);
         const radCad = crs === 'paper_a3' ? Math.min(110, Math.max(25, (locateState.radiusM / spanXm) * 300)) : locateState.radiusM;
-        if (locateState.showCircle) {
+        if (locateState.showCircle && locateState.hasConfirmedSite) {
           addCircle(cx0, cy0, radCad, 'PL_BOUNDARY');
         }
-        const chSize = radCad * 0.12;
-        addLine(cx0 - chSize, cy0, cx0 + chSize, cy0, 'PL_CENTER');
-        addLine(cx0, cy0 - chSize, cx0, cy0 + chSize, 'PL_CENTER');
-        addCircle(cx0, cy0, chSize * 0.35, 'PL_CENTER');
-        if (locateState.showLabel && locateState.siteLabel) {
-          addText(cx0 - radCad * 0.45, cy0 + radCad + txtH * 0.8, locateState.siteLabel, txtH * 1.15, 'PL_BOUNDARY');
+        if (locateState.hasConfirmedSite) {
+          const chSize = radCad * 0.12;
+          addLine(cx0 - chSize, cy0, cx0 + chSize, cy0, 'PL_CENTER');
+          addLine(cx0, cy0 - chSize, cx0, cy0 + chSize, 'PL_CENTER');
+          addCircle(cx0, cy0, chSize * 0.35, 'PL_CENTER');
+          if (locateState.showLabel && locateState.siteLabel) {
+            addText(cx0 - radCad * 0.45, cy0 + radCad + txtH * 0.8, locateState.siteLabel, txtH * 1.15, 'PL_BOUNDARY');
+          }
         }
         addText(toX(0.02), toY(0.96), `พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} (UTM ${utm.zone}${utm.hemi} E:${utm.easting.toFixed(1)} N:${utm.northing.toFixed(1)}) | รัศมี ${locateState.radiusM} ม.`, txtH * 0.9, 'PL_CENTER');
 
@@ -4794,6 +5884,56 @@
               addLine(xMin, toY(t), xMax, toY(t), 'OSM_GRID');
             }
           }
+          // Export fetched OpenStreetMap vector layers (OSM_ROADS, OSM_BUILDINGS, OSM_WATER, OSM_LANDUSE, OSM_INFRA, OSM_POI)
+          if (locateState.osm && locateState.osm.visible && locateState.osm.elements.length > 0) {
+            const centerTile = latLngToTileXY(locateState.lat, locateState.lng, z);
+            const mPerDegLatD = 111320;
+            const mPerDegLngD = 111320 * Math.cos((locateState.lat * Math.PI) / 180);
+            const llToCad = (lat, lng) => {
+              if (crs === 'utm') {
+                const u = latLngToUtm(lat, lng);
+                return { x: u.easting, y: u.northing };
+              } else if (crs === 'local') {
+                return {
+                  x: (lng - locateState.lng) * mPerDegLngD,
+                  y: (lat - locateState.lat) * mPerDegLatD
+                };
+              }
+              const ptT = latLngToTileXY(lat, lng, z);
+              const nx = 0.5 + ((ptT.x - centerTile.x) * 256) / viewW;
+              const ny = 0.5 + ((ptT.y - centerTile.y) * 256) / viewH;
+              return { x: toX(nx), y: toY(ny) };
+            };
+            const layerMap = {
+              roads: 'OSM_ROADS',
+              buildings: 'OSM_BUILDINGS',
+              water: 'OSM_WATER',
+              landuse: 'OSM_LANDUSE',
+              infra: 'OSM_INFRA',
+              poi: 'OSM_POI'
+            };
+            locateState.osm.elements.forEach((f) => {
+              if (!locateState.osm.layers[f.layer]) return;
+              const dLayer = layerMap[f.layer] || 'OSM_FRAME';
+              if (f.kind === 'point') {
+                const p = llToCad(f.lat, f.lng);
+                addCircle(p.x, p.y, txtH * 0.45, dLayer);
+                if (f.name) addText(p.x + txtH * 0.65, p.y, f.name, txtH * 0.78, dLayer);
+              } else if (f.coords && f.coords.length >= 2) {
+                for (let i = 0; i < f.coords.length - 1; i++) {
+                  const p1 = llToCad(f.coords[i][0], f.coords[i][1]);
+                  const p2 = llToCad(f.coords[i + 1][0], f.coords[i + 1][1]);
+                  addLine(p1.x, p1.y, p2.x, p2.y, dLayer);
+                }
+                if (f.kind === 'polygon' && f.coords.length >= 3) {
+                  const pA = llToCad(f.coords[f.coords.length - 1][0], f.coords[f.coords.length - 1][1]);
+                  const pB = llToCad(f.coords[0][0], f.coords[0][1]);
+                  addLine(pA.x, pA.y, pB.x, pB.y, dLayer);
+                }
+              }
+            });
+          }
+
           // North arrow in top-right corner
           if (locateState.showCompass) {
             const nx = toX(0.92), ny = toY(0.12), nr = radCad * 0.14;
@@ -4879,6 +6019,12 @@
           PL_CENTER: 1,
           OSM_FRAME: 7,
           OSM_GRID: 8,
+          OSM_ROADS: 30,
+          OSM_BUILDINGS: 40,
+          OSM_WATER: 5,
+          OSM_LANDUSE: 3,
+          OSM_INFRA: 6,
+          OSM_POI: 2,
           ANN_LINE: 3,
           ANN_POLY: 5,
           ANN_TEXT: 2,
@@ -4931,7 +6077,7 @@
         zoom: 15,
         centerLat: locateState.lat,
         centerLng: locateState.lng,
-        hasCenter: true,
+        hasCenter: false,
         radiusM: 400,
         points: [],
         dragging: false,
@@ -4939,6 +6085,34 @@
         lastX: 0,
         lastY: 0
       };
+
+      // Expose sync hooks so main toolbar Update / Reset / OSM fetch keep Picker in sync
+      syncPickerFromMainHook = (lat, lng, radiusM, confirmed) => {
+        pickerState.viewLat = lat;
+        pickerState.viewLng = lng;
+        pickerState.centerLat = lat;
+        pickerState.centerLng = lng;
+        pickerState.hasCenter = !!confirmed;
+        if (typeof radiusM === 'number' && radiusM >= 20) {
+          pickerState.radiusM = radiusM;
+          if (inpRadius) inpRadius.value = String(radiusM);
+        }
+        updatePickerReadout();
+        renderPickerMap();
+      };
+      renderPickerFromMainHook = () => renderPickerMap();
+
+      const btnPickerFetchOsm = document.getElementById('btnPickerFetchOsm');
+      if (btnPickerFetchOsm) {
+        btnPickerFetchOsm.addEventListener('click', () => {
+          fetchOsmData({
+            lat: pickerState.viewLat,
+            lng: pickerState.viewLng,
+            zoom: pickerState.zoom,
+            canvas: pickerCanvas
+          });
+        });
+      }
 
       function parseCoordText(raw) {
         if (!raw) return null;
@@ -4970,7 +6144,7 @@
 
         if (pickerState.hasCenter) {
           const utm = latLngToUtm(pickerState.centerLat, pickerState.centerLng);
-          centerTxt.textContent = `${pickerState.centerLat.toFixed(6)}, ${pickerState.centerLng.toFixed(6)} · UTM ${utm.zone}${utm.hemi} E ${Math.round(utm.easting)} N ${Math.round(utm.northing)}`;
+          centerTxt.textContent = `${pickerState.centerLat.toFixed(6)}, ${pickerState.centerLng.toFixed(6)} · UTM ${utm.zone}${utm.hemi} N ${utm.northing.toFixed(2)}, E ${utm.easting.toFixed(2)}`;
           const dLat = r / 111320;
           const dLng = r / (111320 * Math.cos((pickerState.centerLat * Math.PI) / 180));
           const nwLat = pickerState.centerLat + dLat;
@@ -4994,7 +6168,7 @@
                 <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:220px;">
                   <span class="picker-pt-badge">${idx + 1}</span>
                   <input type="text" data-pt-label="${idx}" value="${escapeHtml(pt.label)}" style="font-family:var(--font-th);font-size:13.5px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:5px;width:150px;">
-                  <span style="color:#334155;font-size:12.8px;">${pt.lat.toFixed(6)}, ${pt.lng.toFixed(6)} · UTM ${u.zone}${u.hemi} E ${Math.round(u.easting)} N ${Math.round(u.northing)}</span>
+                  <span style="color:#334155;font-size:12.8px;">${pt.lat.toFixed(6)}, ${pt.lng.toFixed(6)} · UTM ${u.zone}${u.hemi} N ${u.northing.toFixed(2)}, E ${u.easting.toFixed(2)}</span>
                 </div>
                 <button type="button" class="loc-btn danger" data-pt-del="${idx}" style="padding:4px 10px;font-size:12.5px;">ลบ</button>
               </div>
@@ -5104,16 +6278,18 @@
           drawVectorFallbackMap(ctx, W, H);
         }
 
+        const pkCenterTile = latLngToTileXY(pickerState.viewLat, pickerState.viewLng, pickerState.zoom);
         const mpp = metersPerPixel(pickerState.viewLat, pickerState.zoom);
-        const mPerDegLat = 111320;
-        const mPerDegLng = 111320 * Math.cos((pickerState.viewLat * Math.PI) / 180);
 
-        const latLngToPx = (lat, lng) => ({
-          x: W / 2 + ((lng - pickerState.viewLng) * mPerDegLng) / mpp,
-          y: H / 2 - ((lat - pickerState.viewLat) * mPerDegLat) / mpp
-        });
+        const latLngToPx = (lat, lng) => {
+          const ptT = latLngToTileXY(lat, lng, pickerState.zoom);
+          return {
+            x: W / 2 + (ptT.x - pkCenterTile.x) * 256,
+            y: H / 2 + (ptT.y - pkCenterTile.y) * 256
+          };
+        };
 
-        // Coordinate grid + Lat/Lng edge labels
+        // Coordinate grid
         ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
         ctx.lineWidth = 1;
         for (let gx = 90; gx < W; gx += 90) {
@@ -5123,14 +6299,17 @@
           ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
         }
 
-        // Draw Site Center + Dashed Red Area Circle
+        // OpenStreetMap Vector Overlay on Picker Map
+        drawOsmOverlay(ctx, W, H, pickerState.viewLat, pickerState.viewLng, pickerState.zoom);
+
+        // Draw Dashed Red Area Circle ONLY after site coordinates are defined (NO blue pin covering map labels)
         if (pickerState.hasCenter) {
           const cp = latLngToPx(pickerState.centerLat, pickerState.centerLng);
           const radPx = Math.max(14, pickerState.radiusM / mpp);
           ctx.save();
           ctx.beginPath();
           ctx.arc(cp.x, cp.y, radPx, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.10)';
           ctx.fill();
           ctx.setLineDash([8, 5]);
           ctx.strokeStyle = '#dc2626';
@@ -5138,20 +6317,14 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Blue map teardrop pin at center
+          // Small clean center dot (instead of large blue teardrop pin)
           ctx.beginPath();
-          ctx.arc(cp.x, cp.y - 16, 10, Math.PI, 0, false);
-          ctx.lineTo(cp.x, cp.y);
-          ctx.closePath();
-          ctx.fillStyle = '#2563eb';
+          ctx.arc(cp.x, cp.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#dc2626';
           ctx.fill();
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.5;
           ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(cp.x, cp.y - 16, 3.8, 0, Math.PI * 2);
-          ctx.fillStyle = '#ffffff';
-          ctx.fill();
           ctx.restore();
         }
 
@@ -5200,11 +6373,6 @@
             lng,
             label: `จุดก่อสร้าง ${pickerState.points.length + 1}`
           });
-          if (!pickerState.hasCenter) {
-            pickerState.centerLat = lat;
-            pickerState.centerLng = lng;
-            pickerState.hasCenter = true;
-          }
           pickerState.viewLat = lat;
           pickerState.viewLng = lng;
         }
@@ -5284,9 +6452,11 @@
       // Clear Center / Clear All Points
       document.getElementById('btnPickerClearCenter').addEventListener('click', () => {
         pickerState.hasCenter = false;
+        locateState.hasConfirmedSite = false;
         selMode.value = 'center';
         updatePickerReadout();
         renderPickerMap();
+        renderLocateMap();
       });
 
       document.getElementById('btnPickerClearPoints').addEventListener('click', () => {
@@ -5393,11 +6563,19 @@
         if (e.touches.length === 0) pickerState.dragging = false;
       }, { passive: true });
 
-      // Save & Build Site Map Sheet L-01
+      // Save & Build Site Map Sheet L-01 (completes site coordinate selection -> show red dashed circle)
       document.getElementById('btnPickerSave').addEventListener('click', () => {
+        if (!pickerState.hasCenter && pickerState.points.length > 0) {
+          const avgLat = pickerState.points.reduce((s, p) => s + p.lat, 0) / pickerState.points.length;
+          const avgLng = pickerState.points.reduce((s, p) => s + p.lng, 0) / pickerState.points.length;
+          pickerState.centerLat = avgLat;
+          pickerState.centerLng = avgLng;
+          pickerState.hasCenter = true;
+        }
         if (pickerState.hasCenter) {
           locateState.lat = pickerState.centerLat;
           locateState.lng = pickerState.centerLng;
+          locateState.hasConfirmedSite = true;
           document.getElementById('locLat').value = pickerState.centerLat.toFixed(6);
           document.getElementById('locLng').value = pickerState.centerLng.toFixed(6);
         }
@@ -5405,11 +6583,15 @@
         document.getElementById('locRadius').value = String(pickerState.radiusM);
         locateState.sitePoints = pickerState.points.map((pt) => ({ ...pt }));
 
+        updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
+        updatePickerReadout();
+        renderPickerMap();
         updateDxfMeta();
-        renderLocateMap();
+        loadLocateTiles();
+        const u = latLngToUtm(locateState.lat, locateState.lng);
         const statusEl = document.getElementById('locateStatus');
         if (statusEl) {
-          statusEl.textContent = `บันทึกบริเวณก่อสร้าง (${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} รัศมี ${locateState.radiusM} ม.) และจุดที่ตั้ง ${locateState.sitePoints.length} จุด ลงบนแผ่น L-01 เรียบร้อยแล้ว`;
+          statusEl.textContent = `✓ บันทึกบริเวณก่อสร้าง (${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | UTM ${u.zone}${u.hemi} N ${u.northing.toFixed(1)}, E ${u.easting.toFixed(1)} | รัศมี ${locateState.radiusM} ม.) และจุดที่ตั้ง ${locateState.sitePoints.length} จุด — แสดงวงกลมสีแดงเส้นประบนแผ่น L-01 แล้ว`;
         }
         const sheetL01 = document.getElementById('sheet-l01');
         if (sheetL01) sheetL01.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5457,17 +6639,24 @@
         mapDataUrl = tmp.toDataURL('image/png');
       }
 
+      const centerUtm = latLngToUtm(locateState.lat, locateState.lng);
       const ptsRows = (locateState.sitePoints && locateState.sitePoints.length > 0)
-        ? locateState.sitePoints.map((pt, i) => `
+        ? locateState.sitePoints.map((pt, i) => {
+            const pu = latLngToUtm(pt.lat, pt.lng);
+            return `
             <tr>
               <td style="text-align:center;font-weight:700;">${i + 1}</td>
               <td>${escapeHtml(pt.label || 'จุดก่อสร้าง')}</td>
               <td style="text-align:center;">${pt.lat.toFixed(6)}, ${pt.lng.toFixed(6)}</td>
-            </tr>`).join('')
-        : `<tr><td colspan="3" style="text-align:center;color:#64748b;">ใช้พิกัดศูนย์กลางบริเวณ (${locateState.lat.toFixed(6)}, ${locateState.lng.toFixed(6)})</td></tr>`;
+              <td style="text-align:center;">Zone ${pu.zone}${pu.hemi} · N ${pu.northing.toFixed(2)}, E ${pu.easting.toFixed(2)}</td>
+            </tr>`;
+          }).join('')
+        : `<tr><td colspan="4" style="text-align:center;color:#64748b;">ศูนย์กลางบริเวณ: ${locateState.lat.toFixed(6)}, ${locateState.lng.toFixed(6)} | UTM Zone ${centerUtm.zone}${centerUtm.hemi} · N ${centerUtm.northing.toFixed(2)}, E ${centerUtm.easting.toFixed(2)}</td></tr>`;
 
+      const osmTotal = locateState.osm.elements.length;
+      const osmNote = osmTotal > 0 ? ` · ชั้นข้อมูล OpenStreetMap: ${osmTotal.toLocaleString()} รายการ (© OpenStreetMap contributors)` : '';
       const prov = FREE_MAP_PROVIDERS[locateState.basemap];
-      const provName = prov ? prov.name : (locateState.basemap === 'custom' ? 'ภาพนำเข้าจากผู้ใช้' : 'แผนที่เวกเตอร์ (ออฟไลน์)');
+      const provName = (prov ? prov.name : (locateState.basemap === 'custom' ? 'ภาพนำเข้าจากผู้ใช้' : 'แผนที่เวกเตอร์ (ออฟไลน์)')) + osmNote;
 
       const standaloneHtml = `<!doctype html>
 <html lang="th">
@@ -5516,7 +6705,7 @@
       <div class="map-col">
         <img src="${mapDataUrl}" alt="แผนที่สังเขปบริเวณก่อสร้าง L-01">
         <table>
-          <thead><tr><th style="width:60px;">จุดที่</th><th>รายละเอียดจุดที่ตั้ง</th><th style="width:220px;">พิกัด (Lat, Lng)</th></tr></thead>
+          <thead><tr><th style="width:55px;">จุดที่</th><th>รายละเอียดจุดที่ตั้ง</th><th style="width:200px;">พิกัด (Lat, Lng)</th><th style="width:260px;">พิกัด UTM (N, E)</th></tr></thead>
           <tbody>${ptsRows}</tbody>
         </table>
       </div>
@@ -5534,7 +6723,7 @@
           <div class="tb-lbl">ชื่อแบบก่อสร้าง</div>
           <div class="tb-val">ผังบริเวณและแผนที่สังเขปสถานที่ก่อสร้าง</div>
         </div>
-        <div><div class="tb-val">มาตราส่วน: ${escapeHtml(locateState.scale)}</div><div style="font-size:12px;color:#475569;">พิกัดศูนย์กลาง: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | รัศมี ${locateState.radiusM} ม.</div></div>
+        <div><div class="tb-val">มาตราส่วน: ${escapeHtml(locateState.scale)}</div><div style="font-size:12px;color:#475569;">Lat/Lng: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</div><div style="font-size:11.5px;color:#0369a1;font-weight:700;">UTM ${centerUtm.zone}${centerUtm.hemi}: N ${centerUtm.northing.toFixed(1)}, E ${centerUtm.easting.toFixed(1)}</div><div style="font-size:11.5px;color:#475569;">รัศมีบริเวณ: ${locateState.radiusM} ม.</div></div>
         <div style="text-align:center;background:#f1f5f9;"><div class="tb-lbl">แผ่นที่ (SHEET NO.)</div><div style="font-size:24px;font-weight:700;">L-01 / 08</div></div>
       </aside>
     </div>
