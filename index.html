@@ -37,6 +37,7 @@
       font-family: var(--font-th);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
     }
 
     /* Top Control Bar */
@@ -1667,6 +1668,11 @@
             <div class="draw-area" style="padding:10px;">
               <div class="locate-canvas-box">
                 <canvas id="locateCanvas" aria-label="แผนที่สังเขปบริเวณก่อสร้าง"></canvas>
+                <div class="picker-zoom-btns" aria-label="ซูมแผนที่สังเขป L-01" style="z-index:10;">
+                  <button type="button" id="btnLocateZoomIn" title="ซูมเข้า (+)">+</button>
+                  <button type="button" id="btnLocateZoomOut" title="ซูมออก (−)">−</button>
+                  <button type="button" id="btnLocateZoomReset" title="รีเซ็ตระดับซูมตามมาตราส่วน" style="font-size:14px;border-top:1px solid #cbd5e1;">⌖</button>
+                </div>
               </div>
             </div>
             <aside class="title-block" data-tb-no="L-01" data-tb-title="ผังบริเวณ และแผนที่สังเขปสถานที่ก่อสร้าง" data-tb-scale="1 : 5,000"></aside>
@@ -2964,7 +2970,8 @@
       dragLast: null,
       tiles: {},
       customImage: null,
-      tileLoadFailed: false
+      tileLoadFailed: false,
+      zoomLevel: null
     };
 
     function scaleToZoom(scaleStr, providerKey) {
@@ -2973,9 +2980,12 @@
       else if (scaleStr === '1:2500') z = 17;
       else if (scaleStr === '1:5000') z = 16;
       else z = 15; // 1:10000
+      if (typeof locateState !== 'undefined' && locateState.zoomLevel !== null) {
+        z = locateState.zoomLevel;
+      }
       const prov = FREE_MAP_PROVIDERS[providerKey];
-      if (prov && prov.maxZoom) z = Math.min(z, prov.maxZoom);
-      return z;
+      const maxZ = (prov && prov.maxZoom) ? prov.maxZoom : 19;
+      return Math.max(11, Math.min(maxZ, z));
     }
 
     function latLngToTileXY(lat, lng, z) {
@@ -3386,8 +3396,34 @@
         document.getElementById('locRadius').value = '120';
         updateFromControls(true);
       });
-      ['locScale', 'locBasemap'].forEach((id) => {
-        document.getElementById(id).addEventListener('change', () => updateFromControls(true));
+      document.getElementById('locScale').addEventListener('change', () => {
+        locateState.zoomLevel = null;
+        updateFromControls(true);
+      });
+      document.getElementById('locBasemap').addEventListener('change', () => updateFromControls(true));
+
+      function setLocateZoom(newZ) {
+        const prov = FREE_MAP_PROVIDERS[locateState.basemap];
+        const maxZ = (prov && prov.maxZoom) ? prov.maxZoom : 19;
+        const clamped = Math.max(11, Math.min(maxZ, newZ));
+        const curZ = scaleToZoom(locateState.scale, locateState.basemap);
+        if (clamped === curZ && locateState.zoomLevel !== null) return;
+        locateState.zoomLevel = clamped;
+        const statusEl = document.getElementById('locateStatus');
+        if (statusEl) statusEl.textContent = `ระดับซูมแผนที่สังเขป: Z${clamped} (รองรับลูกล้อเมาส์ และใช้นิ้วถ่างขยาย 2 นิ้วบน Tablet)`;
+        loadLocateTiles();
+        renderLocateMap();
+      }
+
+      const btnLocZIn = document.getElementById('btnLocateZoomIn');
+      const btnLocZOut = document.getElementById('btnLocateZoomOut');
+      const btnLocZReset = document.getElementById('btnLocateZoomReset');
+      if (btnLocZIn) btnLocZIn.addEventListener('click', () => setLocateZoom(scaleToZoom(locateState.scale, locateState.basemap) + 1));
+      if (btnLocZOut) btnLocZOut.addEventListener('click', () => setLocateZoom(scaleToZoom(locateState.scale, locateState.basemap) - 1));
+      if (btnLocZReset) btnLocZReset.addEventListener('click', () => {
+        locateState.zoomLevel = null;
+        loadLocateTiles();
+        renderLocateMap();
       });
       ['locOpacity', 'locSiteLabel', 'chkLocCircle', 'chkLocCompass', 'chkLocGrid', 'chkLocLabel', 'locDrawColor'].forEach((id) => {
         document.getElementById(id).addEventListener('input', () => updateFromControls(false));
@@ -3513,6 +3549,73 @@
           renderLocateMap();
         }
       });
+
+      // Mouse wheel zoom on #locateCanvas (allow Ctrl/Cmd+wheel for browser page zoom)
+      let locWheelTimer = null;
+      canvas.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        clearTimeout(locWheelTimer);
+        locWheelTimer = setTimeout(() => {
+          const curZ = scaleToZoom(locateState.scale, locateState.basemap);
+          setLocateZoom(curZ + (e.deltaY < 0 ? 1 : -1));
+        }, 60);
+      }, { passive: false });
+
+      // 2-finger Pinch-to-Zoom & 1-finger touch drag/draw on #locateCanvas (Tablet / Mobile)
+      let locPinchDist = null;
+      let locPinchBaseZoom = null;
+      let locPinchTimer = null;
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          locPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          locPinchBaseZoom = scaleToZoom(locateState.scale, locateState.basemap);
+        } else if (e.touches.length === 1 && locateState.tool === 'select') {
+          const p = getNormPos(e);
+          locateState.draggingIdx = hitTestShape(p);
+          locateState.dragLast = p;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && locPinchDist) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const ratio = dist / locPinchDist;
+          if (ratio > 1.25 || ratio < 0.78) {
+            const delta = ratio > 1.25 ? 1 : -1;
+            locPinchDist = dist;
+            clearTimeout(locPinchTimer);
+            locPinchTimer = setTimeout(() => {
+              setLocateZoom(scaleToZoom(locateState.scale, locateState.basemap) + delta);
+            }, 50);
+          }
+        } else if (e.touches.length === 1 && locateState.tool === 'select' && locateState.draggingIdx >= 0 && locateState.dragLast) {
+          e.preventDefault();
+          const p = getNormPos(e);
+          const dx = p.x - locateState.dragLast.x;
+          const dy = p.y - locateState.dragLast.y;
+          const s = locateState.shapes[locateState.draggingIdx];
+          if (s.type === 'text' || s.type === 'pin') { s.x += dx; s.y += dy; }
+          else if (s.x1 !== undefined) { s.x1 += dx; s.y1 += dy; s.x2 += dx; s.y2 += dy; }
+          locateState.dragLast = p;
+          renderLocateMap();
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) locPinchDist = null;
+        if (e.touches.length === 0) {
+          locateState.draggingIdx = -1;
+          locateState.dragLast = null;
+        }
+      }, { passive: true });
 
       window.addEventListener('resize', () => {
         if (activeMainTab === 'panel-locate') renderLocateMap();
@@ -4303,17 +4406,42 @@
       window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
       window.addEventListener('mouseup', onUp);
 
+      let m3dPinchDist = null;
+      let m3dPinchStartZoom = 1.0;
       canvas.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+        if (e.touches.length === 2) {
+          m3dState.dragging = false;
+          m3dPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          m3dPinchStartZoom = m3dState.zoom;
+        } else if (e.touches.length === 1) {
+          onDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
       }, { passive: true });
       canvas.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-      canvas.addEventListener('touchend', onUp);
+        if (e.touches.length === 2 && m3dPinchDist) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          m3dState.zoom = Math.max(0.5, Math.min(2.5, m3dPinchStartZoom * (dist / m3dPinchDist)));
+          render3DModel();
+        } else if (e.touches.length === 1) {
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      canvas.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) m3dPinchDist = null;
+        if (e.touches.length === 0) onUp();
+      });
 
       canvas.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey) return;
         e.preventDefault();
-        m3dState.zoom = Math.max(0.65, Math.min(1.75, m3dState.zoom - e.deltaY * 0.001));
+        m3dState.zoom = Math.max(0.5, Math.min(2.5, m3dState.zoom - e.deltaY * 0.001));
         render3DModel();
       }, { passive: false });
 
@@ -5208,10 +5336,62 @@
       });
 
       pickerCanvas.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey) return;
         e.preventDefault();
         pickerState.zoom = Math.max(11, Math.min(19, pickerState.zoom + (e.deltaY < 0 ? 1 : -1)));
         renderPickerMap();
       }, { passive: false });
+
+      // Touch pan (1 finger) & Pinch-to-Zoom (2 fingers) on #pickerMapCanvas
+      let pkPinchDist = null;
+      pickerCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          pickerState.dragging = false;
+          pkPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        } else if (e.touches.length === 1) {
+          pickerState.dragging = true;
+          pickerState.moved = false;
+          pickerState.lastX = e.touches[0].clientX;
+          pickerState.lastY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      pickerCanvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pkPinchDist) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const ratio = dist / pkPinchDist;
+          if (ratio > 1.25 || ratio < 0.78) {
+            pickerState.zoom = Math.max(11, Math.min(19, pickerState.zoom + (ratio > 1.25 ? 1 : -1)));
+            pkPinchDist = dist;
+            renderPickerMap();
+          }
+        } else if (e.touches.length === 1 && pickerState.dragging) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - pickerState.lastX;
+          const dy = e.touches[0].clientY - pickerState.lastY;
+          if (Math.hypot(dx, dy) > 4) pickerState.moved = true;
+          pickerState.lastX = e.touches[0].clientX;
+          pickerState.lastY = e.touches[0].clientY;
+          const mpp = metersPerPixel(pickerState.viewLat, pickerState.zoom);
+          const mPerDegLat = 111320;
+          const mPerDegLng = 111320 * Math.cos((pickerState.viewLat * Math.PI) / 180);
+          pickerState.viewLng -= (dx * mpp) / mPerDegLng;
+          pickerState.viewLat += (dy * mpp) / mPerDegLat;
+          renderPickerMap();
+        }
+      }, { passive: false });
+
+      pickerCanvas.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) pkPinchDist = null;
+        if (e.touches.length === 0) pickerState.dragging = false;
+      }, { passive: true });
 
       // Save & Build Site Map Sheet L-01
       document.getElementById('btnPickerSave').addEventListener('click', () => {
