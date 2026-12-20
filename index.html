@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HOME-85K_v9 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
+  <link rel="icon" href="data:,">
+  <title>HOME-85K_v10 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2118,7 +2119,7 @@
   <!-- Top Navigation & Export Toolbar -->
   <header class="toolbar">
     <div class="toolbar-brand">
-      <div class="toolbar-title">HOME-85K_v9 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
+      <div class="toolbar-title">HOME-85K_v10 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
       <div class="toolbar-sub">ต้นฉบับคงฟังก์ชันเดิม | วงเงินค่าวัสดุเป้าหมาย ≤ 85,000 บาท | ตรวจสอบแบบและ BOQ ก่อนใช้งานจริง</div>
     </div>
 
@@ -8438,7 +8439,7 @@
       return createDefaultPriceDbState();
     }
 
-    let priceDbState = loadPriceDbState();
+    var priceDbState = loadPriceDbState();
     let pdbFilterCat = 'ALL';
     let pdbSearchTerm = '';
 
@@ -8506,6 +8507,7 @@
     }
 
     function getDynamicSheetTitle(sheetNo, fallback) {
+      if (typeof priceDbState === 'undefined' || !priceDbState) return fallback;
       const p = getActiveProfile();
       const priced = !!priceDbState.showPricesInSheets;
       if (sheetNo === 'Q-01') {
@@ -10059,7 +10061,7 @@ ${res.html}</body></html>`;
       bind('btnBbModalClose', () => document.getElementById('boqBookModal').classList.remove('open'));
     })();
 
-    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v9)
+    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v10)
     (function initQuickGpsButtons() {
       const btnPkQuick = document.getElementById('btnPickerGpsQuick');
       const btnPkOrig = document.getElementById('btnPickerUseGps');
