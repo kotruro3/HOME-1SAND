@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HOME-85K V8 | ระบบสร้างแบบก่อสร้าง ผังบริเวณ &amp; ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
+  <title>HOME-85K v5 | ระบบสร้างแบบก่อสร้าง ผังบริเวณ &amp; ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1490,11 +1490,14 @@
   <!-- Top Navigation & Export Toolbar -->
   <header class="toolbar">
     <div class="toolbar-brand">
-      <div class="toolbar-title">HOME-85K V8 | ระบบออกแบบบ้าน ผังบริเวณ &amp; ควบคุม BOQ ≤ 85,000 ฿ (A4 แนวนอน)</div>
-      <div class="toolbar-sub">บ้านพักอาศัย 6.00 × 6.00 ม. (36.00 ตร.ม. | ช่วงเสา 3.00 ม. ≤ 3.50 ม.) — แก้ไขบั๊ก Syntax &amp; BOQ Book เรียบร้อย</div>
+      <div class="toolbar-title">HOME-85K v5 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง &amp; ควบคุม BOQ ≤ 85,000 ฿</div>
+      <div class="toolbar-sub">บ้านพักอาศัย 6.00 × 6.00 ม. (36.00 ตร.ม. | ช่วงเสา 3.00 ม. ≤ 3.50 ม.) — เวอร์ชัน v5 (A4 แนวนอน)</div>
     </div>
 
     <div class="toolbar-actions">
+      <button class="action-btn" id="btnExportAppHtml" style="background:#4f46e5;color:#ffffff;" title="บันทึกไฟล์ Web App นี้ลงเครื่องเป็น HOME-85K_v5.html">
+        💾 ดาวน์โหลด HTML (v5)
+      </button>
       <button class="action-btn btn-png" id="btnExportPng" title="ส่งออกแผ่นแบบที่กำลังแสดงเป็นไฟล์ภาพ PNG">
         🖼️ Export PNG
       </button>
@@ -1768,19 +1771,26 @@
               <option value="1:10000">1 : 10,000</option>
             </select>
           </label>
-          <label class="loc-field">ผู้ให้บริการแผนที่ฟรี (ไม่ต้องใช้ API Key):
+          <label class="loc-field">ภาพพื้นหลังแผนที่ (ฟรีตลอดไป ไม่ต้องใช้ API Key):
             <select id="locBasemap">
-              <option value="esri_img" selected>Esri ภาพถ่ายดาวเทียม (World Imagery)</option>
-              <option value="esri_street">Esri แผนที่ถนน (World Street Map)</option>
-              <option value="esri_topo">Esri แผนที่ภูมิประเทศ (World Topo)</option>
-              <option value="osm">OpenStreetMap แผนที่ถนนมาตรฐาน</option>
-              <option value="opentopo">OpenTopoMap ภูมิประเทศ + เส้นชั้นความสูง</option>
-              <option value="carto_light">CARTO Positron (สีอ่อนเรียบง่าย เหมาะพิมพ์แบบ)</option>
-              <option value="google_hybrid">Google Satellite Hybrid (ดาวเทียม + ชื่อถนน)</option>
-              <option value="google_road">Google Roadmap (แผนที่ถนน)</option>
+              <option value="vector">ไม่ใช้ (ใช้พื้นสีสังเขป / ออฟไลน์)</option>
+              <option value="osm">OpenStreetMap มาตรฐาน</option>
+              <option value="esri_topo">Esri World Topo (ภูมิประเทศ)</option>
+              <option value="esri_street">Esri World Street (ถนน)</option>
+              <option value="esri_img" selected>Esri ภาพถ่ายดาวเทียม</option>
+              <option value="esri_gray">Esri เทาอ่อน (พื้นหลังเรียบ)</option>
+              <option value="opentopo">OpenTopoMap (เส้นชั้นความสูง)</option>
+              <option value="carto_voyager">CARTO Voyager (ถนนสะอาด)</option>
+              <option value="carto_light">CARTO Positron (สีอ่อนเรียบง่าย)</option>
+              <option value="osm_hot">OpenStreetMap HOT (เน้นอาคารและทางเท้า)</option>
+              <option value="cyclosm">CyclOSM (ทางสัญจร/ชุมชน/ภูมิประเทศ)</option>
+              <option value="carto_dark">CARTO Dark Matter (พื้นหลังโทนเข้ม)</option>
               <option value="sentinel2">Sentinel-2 Cloudless EOX (ดาวเทียมไร้เมฆ)</option>
+              <option value="google_hybrid">Google Satellite Hybrid (ดาวเทียม+ชื่อถนน)</option>
+              <option value="google_sat">Google Satellite (ดาวเทียมอย่างเดียว)</option>
+              <option value="google_road">Google Roadmap (ถนนภาษาไทย)</option>
+              <option value="google_terrain">Google Terrain (ภูมิประเทศ)</option>
               <option value="custom">ภาพแผนที่ที่นำเข้าจากเครื่อง</option>
-              <option value="vector">แผนที่สังเขปเวกเตอร์ (โหมดออฟไลน์)</option>
             </select>
           </label>
           <label class="loc-field">ความเข้มภาพ:
@@ -3260,57 +3270,99 @@
     // =========================================================================
     const FREE_MAP_PROVIDERS = {
       esri_img: {
-        name: 'Esri World Imagery',
+        name: 'Esri ภาพถ่ายดาวเทียม (World Imagery)',
         credit: '© Esri, Maxar, Earthstar Geographics',
-        maxZoom: 18,
+        maxZoom: 19,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       },
       esri_street: {
-        name: 'Esri World Street Map',
+        name: 'Esri World Street (ถนน)',
         credit: '© Esri, HERE, Garmin, OpenStreetMap',
-        maxZoom: 18,
+        maxZoom: 19,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       },
       esri_topo: {
-        name: 'Esri World Topographic',
+        name: 'Esri World Topo (ภูมิประเทศ)',
         credit: '© Esri, USGS, NOAA, OpenStreetMap',
-        maxZoom: 18,
+        maxZoom: 19,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       },
-      osm: {
-        name: 'OpenStreetMap Standard',
-        credit: '© OpenStreetMap contributors (ODbL)',
-        maxZoom: 18,
-        url: (z, x, y) => `about:invalid#zPythonSafez`
-      },
-      opentopo: {
-        name: 'OpenTopoMap',
-        credit: '© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)',
+      esri_gray: {
+        name: 'Esri เทาอ่อน (พื้นหลังเรียบ)',
+        credit: '© Esri, HERE, Garmin, OpenStreetMap',
         maxZoom: 16,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       },
-      carto_light: {
-        name: 'CARTO Positron Light',
+      osm: {
+        name: 'OpenStreetMap มาตรฐาน',
+        credit: '© OpenStreetMap contributors (ODbL)',
+        maxZoom: 19,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      osm_hot: {
+        name: 'OpenStreetMap HOT (เน้นอาคารและทางเท้า)',
+        credit: '© OpenStreetMap contributors, Humanitarian OSM Team',
+        maxZoom: 19,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      opentopo: {
+        name: 'OpenTopoMap (เส้นชั้นความสูง)',
+        credit: '© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)',
+        maxZoom: 17,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      cyclosm: {
+        name: 'CyclOSM (ทางสัญจร/ชุมชน/ภูมิประเทศ)',
+        credit: '© OpenStreetMap contributors | CyclOSM',
+        maxZoom: 19,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      carto_voyager: {
+        name: 'CARTO Voyager (ถนนสะอาด)',
         credit: '© OpenStreetMap contributors | © CARTO',
-        maxZoom: 18,
+        maxZoom: 19,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       },
-      google_hybrid: {
-        name: 'Google Satellite Hybrid',
-        credit: 'Map data © Google',
-        maxZoom: 18,
+      carto_light: {
+        name: 'CARTO Positron (สีอ่อนเรียบง่าย)',
+        credit: '© OpenStreetMap contributors | © CARTO',
+        maxZoom: 19,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       },
-      google_road: {
-        name: 'Google Roadmap',
-        credit: 'Map data © Google',
-        maxZoom: 18,
+      carto_dark: {
+        name: 'CARTO Dark Matter (พื้นหลังโทนเข้ม)',
+        credit: '© OpenStreetMap contributors | © CARTO',
+        maxZoom: 19,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       },
       sentinel2: {
-        name: 'Sentinel-2 Cloudless (EOX)',
+        name: 'Sentinel-2 Cloudless EOX (ดาวเทียมไร้เมฆ)',
         credit: 'Sentinel-2 cloudless by EOX (CC BY 4.0)',
         maxZoom: 14,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      google_hybrid: {
+        name: 'Google Satellite Hybrid (ดาวเทียม+ชื่อถนน)',
+        credit: 'Map data © Google',
+        maxZoom: 20,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      google_sat: {
+        name: 'Google Satellite (ดาวเทียมอย่างเดียว)',
+        credit: 'Map data © Google',
+        maxZoom: 20,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      google_road: {
+        name: 'Google Roadmap (ถนนภาษาไทย)',
+        credit: 'Map data © Google',
+        maxZoom: 20,
+        url: (z, x, y) => `about:invalid#zPythonSafez`
+      },
+      google_terrain: {
+        name: 'Google Terrain (ภูมิประเทศ)',
+        credit: 'Map data © Google',
+        maxZoom: 18,
         url: (z, x, y) => `about:invalid#zPythonSafez`
       }
     };
@@ -6341,6 +6393,26 @@
       bind('btnBbModalPrint', printVector);
       bind('btnBbModalXlsx', exportXlsx);
       bind('btnBbModalClose', () => document.getElementById('boqBookModal').classList.remove('open'));
+    })();
+
+    // =========================================================================
+    // 11. VERSIONED HTML APP DOWNLOAD (HOME-85K_v5.html)
+    // =========================================================================
+    (function initAppHtmlExport() {
+      const btn = document.getElementById('btnExportAppHtml');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const htmlDoc = '<!doctype html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'HOME-85K_v5.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      });
     })();
   </script>
 </body>
