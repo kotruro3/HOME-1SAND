@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HOME-85K v5 | ระบบสร้างแบบก่อสร้าง ผังบริเวณ &amp; ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
+  <title>HOME-85K_v7 | ระบบสร้างแบบก่อสร้าง ผังบริเวณ &amp; ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1490,13 +1490,13 @@
   <!-- Top Navigation & Export Toolbar -->
   <header class="toolbar">
     <div class="toolbar-brand">
-      <div class="toolbar-title">HOME-85K v5 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง &amp; ควบคุม BOQ ≤ 85,000 ฿</div>
-      <div class="toolbar-sub">บ้านพักอาศัย 6.00 × 6.00 ม. (36.00 ตร.ม. | ช่วงเสา 3.00 ม. ≤ 3.50 ม.) — เวอร์ชัน v5 (A4 แนวนอน)</div>
+      <div class="toolbar-title">HOME-85K_v7 | ระบบออกแบบบ้าน ผังบริเวณ (เลือก/เพิ่มชุดแผนที่ใน Picker) &amp; ควบคุม BOQ ≤ 85,000 ฿</div>
+      <div class="toolbar-sub">บ้านพักอาศัย 6.00 × 6.00 ม. (36.00 ตร.ม. | ช่วงเสา 3.00 ม. ≤ 3.50 ม.) — เวอร์ชัน HOME-85K_v7 (A4 แนวนอน)</div>
     </div>
 
     <div class="toolbar-actions">
-      <button class="action-btn" id="btnExportAppHtml" style="background:#4f46e5;color:#ffffff;" title="บันทึกไฟล์ Web App นี้ลงเครื่องเป็น HOME-85K_v5.html">
-        💾 ดาวน์โหลด HTML (v5)
+      <button class="action-btn" id="btnExportAppHtml" style="background:#4f46e5;color:#ffffff;" title="บันทึกไฟล์ Web App นี้ลงเครื่องเป็น HOME-85K_v7.html">
+        💾 ดาวน์โหลด HOME-85K_v7.html
       </button>
       <button class="action-btn btn-png" id="btnExportPng" title="ส่งออกแผ่นแบบที่กำลังแสดงเป็นไฟล์ภาพ PNG">
         🖼️ Export PNG
@@ -1666,6 +1666,31 @@
 
         <div class="picker-tip">
           <strong>เลือกจุดด้วย Google Maps (ไม่ต้องใช้ key):</strong> เปิด Google Maps บนมือถือหรือเบราว์เซอร์ → กดค้างที่ตำแหน่งจนมีหมุดแดง → แตะตัวเลขพิกัดเพื่อคัดลอก → กลับมาวางในช่องพิกัดด้านบน (ระบบจะแยกพิกัดจากตัวเลขหรือลิงก์และตั้งจุดให้อัตโนมัติตามโหมดที่เลือก)
+        </div>
+
+        <!-- Map Dataset Selector + Custom XYZ Tile URL + Local Image Upload inside Picker -->
+        <div style="background:#ffffff;border:1px solid #93c5d8;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+          <div class="picker-row" style="justify-content:space-between;">
+            <label class="loc-field">🗺️ ชุดข้อมูลแผนที่:
+              <select id="pickerBasemap" style="min-width:250px;">
+                <option value="vector" selected>แผนที่สังเขปเวกเตอร์ (ออฟไลน์)</option>
+                <option value="custom">ภาพแผนที่ที่นำเข้าจากเครื่อง</option>
+                <option value="custom_url">🌐 โหลดจาก XYZ Tile URL (วางลิงก์ด้านล่าง)</option>
+              </select>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <label class="loc-btn" style="cursor:pointer;" title="นำเข้าภาพถ่ายดาวเทียมหรือภาพแผนที่จากเครื่อง">
+                🖼️ นำเข้าภาพแผนที่
+                <input type="file" id="pickerCustomImgInput" accept="image/*" style="display:none;">
+              </label>
+              <span id="pickerTileStatus" style="font-size:12.5px;color:#0369a1;font-weight:600;">โหมดเวกเตอร์ออฟไลน์พร้อมใช้งาน</span>
+            </div>
+          </div>
+          <div class="picker-row" style="gap:6px;">
+            <input type="text" id="pickerCustomUrlName" placeholder="ชื่อชุดแผนที่ (เช่น OSM ถนน)" style="font-family:var(--font-th);font-size:13px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:6px;width:185px;">
+            <input type="text" id="pickerCustomTileUrl" placeholder="วาง XYZ Tile URL ที่มี {z}, {x}, {y} เช่น .../tile/{z}/{y}/{x} หรือ .../{z}/{x}/{y}.png" style="font-family:var(--font-th);font-size:13px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:6px;flex:1;min-width:240px;">
+            <button type="button" class="loc-btn primary" id="btnPickerLoadCustomUrl">↻ โหลด &amp; บันทึกชุดแผนที่</button>
+          </div>
         </div>
 
         <div class="picker-map-wrap">
@@ -5314,6 +5339,45 @@
         }
       }
 
+      const pickerTileCache = {};
+      function drawPickerCustomTiles(ctx, W, H, urlTpl) {
+        if (!urlTpl) return false;
+        const z = pickerState.zoom;
+        const center = latLngToTileXY(pickerState.viewLat, pickerState.viewLng, z);
+        const cx = Math.floor(center.x), cy = Math.floor(center.y);
+        const offX = (center.x - cx) * 256, offY = (center.y - cy) * 256;
+        const maxTile = Math.pow(2, z);
+        const halfC = Math.ceil(W / 512) + 1, halfR = Math.ceil(H / 512) + 1;
+        const stEl = document.getElementById('pickerTileStatus');
+        let drewAny = false;
+        for (let dx = -halfC; dx <= halfC; dx++) {
+          for (let dy = -halfR; dy <= halfR; dy++) {
+            const tx = (cx + dx + maxTile) % maxTile, ty = cy + dy;
+            if (ty < 0 || ty >= maxTile) continue;
+            const url = urlTpl.replace(/\{z\}/gi, z).replace(/\{x\}/gi, tx).replace(/\{y\}/gi, ty);
+            let img = pickerTileCache[url];
+            if (!img) {
+              img = new Image();
+              img.crossOrigin = 'anonymous';
+              img.onload = () => {
+                if (stEl) stEl.textContent = '✓ โหลดไทล์แผนที่จาก URL สำเร็จ';
+                renderPickerMap();
+              };
+              img.onerror = () => {
+                if (stEl) stEl.textContent = 'ไม่สามารถโหลดไทล์จาก URL นี้ (ตรวจสอบรูปแบบ {z}/{x}/{y} หรือการเชื่อมต่อ)';
+              };
+              img.src = url;
+              pickerTileCache[url] = img;
+            }
+            if (img.complete && img.naturalWidth > 0) {
+              ctx.drawImage(img, W / 2 - offX + dx * 256, H / 2 - offY + dy * 256, 256, 256);
+              drewAny = true;
+            }
+          }
+        }
+        return drewAny;
+      }
+
       function renderPickerMap() {
         const rect = pickerCanvas.getBoundingClientRect();
         if (rect.width < 10 || rect.height < 10) return;
@@ -5325,16 +5389,24 @@
         ctx.scale(dpr, dpr);
         const W = rect.width, H = rect.height;
 
-        // Background: Custom uploaded map if present, otherwise clean schematic topographic map
-        if (locateState.basemap === 'custom' && locateState.customImage) {
+        const selPkBase = document.getElementById('pickerBasemap');
+        const pkBaseKey = selPkBase ? selPkBase.value : 'vector';
+        const provObj = FREE_MAP_PROVIDERS[pkBaseKey];
+        let drewBg = false;
+
+        if (pkBaseKey === 'custom' && locateState.customImage) {
           const img = locateState.customImage;
           const scFit = Math.max(W / img.width, H / img.height);
           const dw = img.width * scFit, dh = img.height * scFit;
           ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        } else {
+          drewBg = true;
+        } else if (provObj && provObj.tpl) {
+          drewBg = drawPickerCustomTiles(ctx, W, H, provObj.tpl);
+        }
+
+        if (!drewBg) {
           ctx.fillStyle = '#f2f5ee';
           ctx.fillRect(0, 0, W, H);
-          // Subtle topographic context blocks & schematic roads
           ctx.fillStyle = '#e4ede0';
           ctx.fillRect(W * 0.04, H * 0.06, W * 0.30, H * 0.40);
           ctx.fillRect(W * 0.62, H * 0.50, W * 0.33, H * 0.42);
@@ -6396,23 +6468,123 @@
     })();
 
     // =========================================================================
-    // 11. VERSIONED HTML APP DOWNLOAD (HOME-85K_v5.html)
+    // 11. PICKER MAP DATASET MANAGER (XYZ TILE URLs + LOCAL IMAGE) & v6 EXPORT
     // =========================================================================
-    (function initAppHtmlExport() {
+    (function initPickerBasemapAndV6Export() {
+      const STORAGE_KEY = 'home85k_custom_maps_v6';
+      const selPk = document.getElementById('pickerBasemap');
+      const selMain = document.getElementById('locBasemap');
+      const inpName = document.getElementById('pickerCustomUrlName');
+      const inpUrl = document.getElementById('pickerCustomTileUrl');
+      const btnLoadUrl = document.getElementById('btnPickerLoadCustomUrl');
+      const imgInp = document.getElementById('pickerCustomImgInput');
+      const stEl = document.getElementById('pickerTileStatus');
+
+      function registerCustomDataset(id, name, tpl) {
+        FREE_MAP_PROVIDERS[id] = {
+          name,
+          credit: name,
+          maxZoom: 19,
+          tpl,
+          url: (z, x, y) => tpl.replace(/\{z\}/gi, z).replace(/\{x\}/gi, x).replace(/\{y\}/gi, y)
+        };
+        [selPk, selMain].forEach((sel) => {
+          if (!sel) return;
+          let opt = sel.querySelector(`option[value="${id}"]`);
+          if (!opt) {
+            opt = document.createElement('option');
+            opt.value = id;
+            sel.appendChild(opt);
+          }
+          opt.textContent = `🌐 ${name}`;
+        });
+      }
+
+      // Restore user-saved XYZ tile datasets from localStorage
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) {
+          saved.forEach((m) => { if (m && m.id && m.tpl) registerCustomDataset(m.id, m.name || m.id, m.tpl); });
+        }
+      } catch (e) {}
+
+      if (selPk) {
+        selPk.addEventListener('change', () => {
+          const val = selPk.value;
+          if (selMain && selMain.querySelector(`option[value="${val}"]`)) selMain.value = val;
+          locateState.basemap = val;
+          if (stEl) {
+            stEl.textContent = val === 'vector'
+              ? 'โหมดเวกเตอร์ออฟไลน์พร้อมใช้งาน'
+              : (val === 'custom' ? (locateState.customImage ? 'แสดงภาพแผนที่ที่นำเข้าจากเครื่อง' : 'กดปุ่ม "🖼️ นำเข้าภาพแผนที่" ด้านขวาเพื่อเลือกภาพ') : 'กำลังโหลดไทล์แผนที่...');
+          }
+          loadLocateTiles();
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+
+      if (btnLoadUrl && inpUrl) {
+        btnLoadUrl.addEventListener('click', () => {
+          const tpl = inpUrl.value.trim();
+          if (!tpl || !/\{z\}/i.test(tpl) || !/\{x\}/i.test(tpl) || !/\{y\}/i.test(tpl)) {
+            if (stEl) stEl.textContent = 'กรุณาวางลิงก์ XYZ Tile URL ที่มี {z}, {x}, {y} ให้ครบถ้วน';
+            return;
+          }
+          const name = (inpName && inpName.value.trim()) || `ชุดแผนที่กำหนดเอง #${Object.keys(FREE_MAP_PROVIDERS).length + 1}`;
+          const id = 'usr_map_' + Date.now();
+          registerCustomDataset(id, name, tpl);
+          try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            saved.push({ id, name, tpl });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+          if (selPk) selPk.value = id;
+          if (selMain) selMain.value = id;
+          locateState.basemap = id;
+          if (stEl) stEl.textContent = `✓ บันทึกและกำลังโหลด "${name}" ลงทั้งแผนที่เลือกจุดและแผ่น L-01`;
+          loadLocateTiles();
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+
+      if (imgInp) {
+        imgInp.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              locateState.customImage = img;
+              locateState.basemap = 'custom';
+              if (selPk) selPk.value = 'custom';
+              if (selMain) selMain.value = 'custom';
+              if (stEl) stEl.textContent = `✓ นำเข้าภาพ "${file.name}" สำเร็จ — แสดงบนแผนที่เลือกจุดและแผ่น L-01 แล้ว`;
+              renderLocateMap();
+              window.dispatchEvent(new Event('resize'));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Versioned HTML App Download (HOME-85K_v7.html)
       const btn = document.getElementById('btnExportAppHtml');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        const htmlDoc = '<!doctype html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'HOME-85K_v5.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-      });
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const htmlDoc = '<!doctype html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'HOME-85K_v7.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        });
+      }
     })();
   </script>
 </body>
