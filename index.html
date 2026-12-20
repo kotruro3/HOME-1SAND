@@ -2112,14 +2112,14 @@
     }
 
   </style>
-</head>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
 
   <!-- Top Navigation & Export Toolbar -->
   <header class="toolbar">
     <div class="toolbar-brand">
-      <div class="toolbar-title">ระบบสร้างแบบก่อสร้าง ผังบริเวณ &amp; Price DB v7 (A4 แนวนอน + BOQ Book PDF/Excel)</div>
-      <div class="toolbar-sub">บ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย 6.00 × 6.00 ม. (36.00 ตร.ม. | วงเงินคุมงบ ≤ 85,000 บาท)</div>
+      <div class="toolbar-title">HOME-85K V8 | ระบบออกแบบบ้านและควบคุม BOQ (ต่อยอดจากต้นฉบับ)</div>
+      <div class="toolbar-sub">ต้นฉบับคงฟังก์ชันเดิม | วงเงินค่าวัสดุเป้าหมาย ≤ 85,000 บาท | ตรวจสอบแบบและ BOQ ก่อนใช้งานจริง</div>
     </div>
 
     <div class="toolbar-actions">
@@ -2405,7 +2405,6 @@
           <label class="loc-field">Radius (m):
             <input type="number" id="locRadius" class="loc-inp-sm" step="10" min="10" max="2000" value="120">
           </label>
-          <button type="button" class="loc-btn primary" id="btnLocCurrentPos" title="ดึงพิกัด GPS ปัจจุบันเพื่อตั้งที่ตั้งโครงการทันที">📍 ที่ตั้งปัจจุบัน</button>
           <button type="button" class="loc-btn primary" id="btnLocUpdate">↻ Update Map</button>
           <button type="button" class="loc-btn" id="btnLocResetCenter">⌖ Reset Site</button>
         </div>
@@ -2457,8 +2456,6 @@
               <option value="google_sat">Google Satellite (ดาวเทียมล้วน)</option>
               <option value="google_road">Google Roadmap (แผนที่ถนนภาษาไทย)</option>
               <option value="google_terrain">Google Terrain (ภูมิประเทศ)</option>
-              <option value="usgs_topo">USGS Topo / Terrain (แผนที่ภูมิประเทศ)</option>
-              <option value="wikimedia">Wikimedia Maps (แผนที่ชุมชน)</option>
               <option value="sentinel2">Sentinel-2 Cloudless EOX (ดาวเทียมไร้เมฆ)</option>
               <option value="vector">แผนที่สังเขปเวกเตอร์ (โหมดออฟไลน์)</option>
             </select>
@@ -4084,18 +4081,6 @@
         maxZoom: 18,
         url: (z, x, y) => `https://mt1.google.com/vt/lyrs=p&x=${x}&y=${y}&z=${z}`
       },
-      usgs_topo: {
-        name: 'USGS Topo / Terrain (แผนที่ภูมิประเทศ)',
-        credit: '© USGS National Map',
-        maxZoom: 16,
-        url: (z, x, y) => `https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/${z}/${y}/${x}`
-      },
-      wikimedia: {
-        name: 'Wikimedia Maps (แผนที่ชุมชน)',
-        credit: '© OpenStreetMap contributors | Wikimedia',
-        maxZoom: 18,
-        url: (z, x, y) => `https://maps.wikimedia.org/osm-intl/${z}/${x}/${y}.png`
-      },
       sentinel2: {
         name: 'Sentinel-2 Cloudless EOX (ดาวเทียมไร้เมฆ)',
         credit: 'Sentinel-2 cloudless by EOX (CC BY 4.0)',
@@ -5715,50 +5700,6 @@
           statusEl.textContent = `✓ กำหนดจุดพิกัดสถานที่แล้ว (${locateState.lat.toFixed(6)}, ${locateState.lng.toFixed(6)} | UTM ${u.zone}${u.hemi} N ${u.northing.toFixed(2)}, E ${u.easting.toFixed(2)} | รัศมี ${locateState.radiusM} ม.)`;
         }
       });
-
-      // Use current GPS location directly from tab ② LOCATE
-      const btnLocCurrentPos = document.getElementById('btnLocCurrentPos');
-      if (btnLocCurrentPos) {
-        btnLocCurrentPos.addEventListener('click', () => {
-          const gpsStatusEl = document.getElementById('pickerGpsStatus');
-          const setMsg = (msg) => {
-            if (statusEl) statusEl.textContent = msg;
-            if (gpsStatusEl) gpsStatusEl.textContent = msg;
-          };
-          if (!navigator.geolocation) {
-            setMsg('เบราว์เซอร์นี้ไม่รองรับการอ่านพิกัด GPS');
-            return;
-          }
-          setMsg('กำลังดึงพิกัดที่ตั้งปัจจุบัน (GPS)...');
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              const lat = Number(pos.coords.latitude.toFixed(6));
-              const lng = Number(pos.coords.longitude.toFixed(6));
-              const inpLat = document.getElementById('locLat');
-              const inpLng = document.getElementById('locLng');
-              if (inpLat) inpLat.value = lat.toFixed(6);
-              if (inpLng) inpLng.value = lng.toFixed(6);
-              if (typeof updateUtmInputsFromLatLng === 'function') {
-                updateUtmInputsFromLatLng(lat, lng);
-              }
-              locateState.hasConfirmedSite = true;
-              updateFromControls(true);
-              if (typeof syncPickerFromMainHook === 'function') {
-                syncPickerFromMainHook(locateState.lat, locateState.lng, locateState.radiusM, true);
-              }
-              const u = latLngToUtm(locateState.lat, locateState.lng);
-              setMsg(`✓ ตั้งที่ตั้งโครงการจากตำแหน่งปัจจุบันแล้ว (${locateState.lat.toFixed(6)}, ${locateState.lng.toFixed(6)} | UTM ${u.zone}${u.hemi} N ${u.northing.toFixed(2)}, E ${u.easting.toFixed(2)} | ±${Math.round(pos.coords.accuracy)} ม.)`);
-            },
-            (err) => {
-              const reason = err && err.code === 1
-                ? 'ถูกปฏิเสธสิทธิ์การเข้าถึงตำแหน่ง'
-                : (err && err.code === 3 ? 'หมดเวลาในการค้นหา GPS' : 'ไม่สามารถเข้าถึง GPS ได้ในบริบทนี้ (ต้องเปิดผ่าน HTTPS หรืออนุญาต Location)');
-              setMsg(`${reason} — สามารถวางพิกัดจาก Google Maps แทนได้`);
-            },
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-          );
-        });
-      }
 
       // Reset location: clear red dashed circle & pin back to initial clean state
       document.getElementById('btnLocResetCenter').addEventListener('click', () => {
@@ -8722,6 +8663,868 @@
 
   <!-- v7: BOQ Book Print Root & Preview Modal -->
   <div id="boqBookPrintRoot" aria-hidden="true"></div>
+  <div id="boqBookModal" class="bb-modal" role="dialog" aria-modal="true" aria-label="ตัวอย่างรูปเล่ม BOQ A4 แนวนอน">
+    <div class="bb-modal-bar">
+      <div class="bb-modal-title" id="bbModalTitle">ตัวอย่างรูปเล่มประมาณราคา (A4 แนวนอน)</div>
+      <div class="bb-modal-actions">
+        <button type="button" class="bb-btn bb-btn-print" id="btnBbModalPrint">🖨️ Print / บันทึก PDF (Vector)</button>
+        <button type="button" class="bb-btn bb-btn-pdf" id="btnBbModalPdf">📕 Export PDF</button>
+        <button type="button" class="bb-btn bb-btn-xlsx" id="btnBbModalXlsx">📊 Export Excel (.xlsx)</button>
+        <button type="button" class="bb-modal-close" id="btnBbModalClose">✕ ปิด</button>
+      </div>
+    </div>
+    <div class="bb-modal-scroll" id="bbModalScroll"></div>
+  </div>
+
+
+  <script>
+    /* ========================================================================= */
+    /* v7: OFFLINE BOQ BOOK EXPORT ENGINE (A4 LANDSCAPE COVER / PDF / XLSX)      */
+    /* ========================================================================= */
+    (function initBoqBookEngine() {
+      const CAT_LABELS = {
+        STR: '1. หมวดงานโครงสร้าง (STR)',
+        ARC: '2. หมวดงานสถาปัตยกรรม (ARC)',
+        SAN: '3. หมวดงานสุขาภิบาล (SAN)',
+        ELE: '4. หมวดงานไฟฟ้า (ELE)',
+        CON: '5. หมวดงานเบ็ดเตล็ด/ดำเนินการ (CON)'
+      };
+      const CAT_ORDER = ['STR', 'ARC', 'SAN', 'ELE', 'CON'];
+
+      function escHtml(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function boqXmlEsc(s) {
+        return String(s ?? '')
+          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+      }
+      function fmtNum(v, d = 2) {
+        const n = Number(v);
+        if (!isFinite(n)) return '0.00';
+        return n.toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function getOptions() {
+        return {
+          mode: (document.getElementById('bbModeSelect') || {}).value || 'priced',
+          rowsPerPage: parseInt((document.getElementById('bbRowsPerPage') || {}).value || '16', 10) || 16,
+          sigMode: (document.getElementById('bbSigMode') || {}).value || '5'
+        };
+      }
+
+      function getSafeProject() {
+        const pd = (typeof projectData === 'object' && projectData) ? projectData : {};
+        return {
+          projectName: pd.projectName || 'โครงการบ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย 6.00 × 6.00 ม.',
+          owner: pd.owner || '-',
+          location: pd.location || '-',
+          org: pd.org || pd.agency || 'หน่วยงานเจ้าของโครงการ',
+          date: pd.date || new Date().toLocaleDateString('th-TH'),
+          logoDataUrl: pd.logoDataUrl || '',
+          designer: pd.drawnBy || pd.designer || 'ผู้เขียนแบบ/ประมาณราคา',
+          engineer: pd.engineer || pd.structEng || 'วิศวกรโครงสร้าง',
+          checker: pd.checkedBy || pd.checker || 'ผู้ตรวจสอบ',
+          reviewer: pd.reviewedBy || pd.reviewer || 'ผู้เห็นชอบ',
+          approver: pd.approvedBy || pd.approver || 'ผู้อนุมัติ'
+        };
+      }
+
+      function getBoqModel() {
+        const state = (typeof priceDbState === 'object' && priceDbState) ? priceDbState : { budgetCap: 85000, profiles: [] };
+        const profiles = Array.isArray(state.profiles) ? state.profiles : [];
+        const prof = profiles.find(p => p.id === state.activeProfileId) || profiles[0] || { name: 'ชุดราคามาตรฐาน', area: '-', isDemo: true, items: [] };
+        const rawItems = Array.isArray(prof.items) ? prof.items : [];
+        const budgetCap = Number(state.budgetCap) || 85000;
+        const areaAdjPct = Number(prof.areaAdjPct) || 0;
+        const transportCost = Number(prof.transportCost) || 0;
+        const laborCost = Number(prof.laborCost) || 0;
+        const factorF = Number(prof.factorF) || 1.0;
+        const vatPct = Number(prof.vatPct) || 0;
+
+        const items = rawItems.map((it, idx) => {
+          const qty = Number(it.qty) || 0;
+          const wastePct = Number(it.wastePct) || 0;
+          const netQty = qty * (1 + wastePct / 100);
+          const unitPrice = Number(it.unitPrice) || 0;
+          const total = netQty * unitPrice;
+          return {
+            idx: idx + 1,
+            no: it.no || String(idx + 1),
+            cat: CAT_ORDER.includes(it.cat) ? it.cat : 'CON',
+            desc: it.desc || '-',
+            qty,
+            unit: it.unit || '-',
+            wastePct,
+            netQty,
+            unitPrice,
+            total,
+            note: it.note || ''
+          };
+        });
+
+        const catTotals = {};
+        CAT_ORDER.forEach(c => { catTotals[c] = 0; });
+        items.forEach(it => { catTotals[it.cat] = (catTotals[it.cat] || 0) + it.total; });
+        const matSubtotal = Object.values(catTotals).reduce((a, b) => a + b, 0);
+        const adjAmount = matSubtotal * (areaAdjPct / 100);
+        const subBeforeFF = matSubtotal + adjAmount + transportCost + laborCost;
+        const afterFF = subBeforeFF * factorF;
+        const vatAmount = afterFF * (vatPct / 100);
+        const grandTotal = afterFF + vatAmount;
+        const diffBudget = budgetCap - grandTotal;
+        const top3 = [...items].sort((a, b) => b.total - a.total).slice(0, 3);
+
+        return {
+          proj: getSafeProject(),
+          prof,
+          profiles,
+          budgetCap,
+          areaAdjPct,
+          transportCost,
+          laborCost,
+          factorF,
+          vatPct,
+          items,
+          catTotals,
+          matSubtotal,
+          adjAmount,
+          subBeforeFF,
+          afterFF,
+          vatAmount,
+          grandTotal,
+          diffBudget,
+          perSqm: grandTotal / 36.0,
+          utilPct: budgetCap > 0 ? (grandTotal / budgetCap) * 100 : 0,
+          top3
+        };
+      }
+
+      function renderProjHeader(model, pageTitle, pageNo, totalPages, isPriced) {
+        const p = model.proj;
+        return `
+          <div class="bb-proj-hdr">
+            <div>
+              <div class="bb-hdr-badge">${escHtml(pageTitle)}</div>
+              <div class="bb-hdr-title">${escHtml(p.projectName)}</div>
+              <div class="bb-hdr-sub">เจ้าของโครงการ: ${escHtml(p.owner)}</div>
+            </div>
+            <div>
+              <div><strong>สถานที่ก่อสร้าง:</strong> ${escHtml(p.location)}</div>
+              <div><strong>ชุดราคาอ้างอิง:</strong> ${escHtml(model.prof.name)} ${model.prof.area ? '(' + escHtml(model.prof.area) + ')' : ''}</div>
+              <div><strong>โหมดเอกสาร:</strong> ${isPriced ? 'รวมราคาวัสดุ (BOQ)' : 'ไม่รวมราคา (ยื่นขออนุญาตฯ)'} · พื้นที่ใช้สอย 36.00 ตร.ม.</div>
+            </div>
+            <div style="text-align:right;">
+              <div><strong>วันที่จัดทำ:</strong> ${escHtml(p.date)}</div>
+              <div><strong>วงเงินคุมงบ:</strong> ${fmtNum(model.budgetCap)} บาท</div>
+              <div style="font-weight:800;color:#0f2942;margin-top:0.6mm;">แผ่นที่ ${pageNo} / ${totalPages}</div>
+            </div>
+          </div>`;
+      }
+
+      function renderSigBlock(proj, sigMode) {
+        const cols5 = [
+          { role: 'ผู้เขียนแบบ/ประมาณราคา', name: proj.designer },
+          { role: 'วิศวกรโครงสร้าง', name: proj.engineer },
+          { role: 'ผู้ตรวจสอบ', name: proj.checker },
+          { role: 'ผู้เห็นชอบ', name: proj.reviewer },
+          { role: 'ผู้อนุมัติ', name: proj.approver }
+        ];
+        const cols = sigMode === '3' ? [cols5[0], cols5[2], cols5[4]] : cols5;
+        return `<div class="bb-sig-row" style="grid-template-columns: repeat(${cols.length}, 1fr);">
+          ${cols.map(c => `
+            <div class="bb-sig-box">
+              <div class="bb-sig-line"></div>
+              <div>(${escHtml(c.name)})</div>
+              <div class="bb-sig-role">${escHtml(c.role)}</div>
+            </div>`).join('')}
+        </div>`;
+      }
+
+      function paginateDetailItems(items, rowsPerPage) {
+        const pages = [];
+        let cur = [];
+        let count = 0;
+        let lastCat = null;
+        CAT_ORDER.forEach(cat => {
+          const catItems = items.filter(it => it.cat === cat);
+          if (!catItems.length) return;
+          catItems.forEach((it, idx) => {
+            const needCatHdr = (it.cat !== lastCat);
+            // Prevent orphan category header at bottom of page
+            if (needCatHdr && count >= rowsPerPage - 1 && cur.length > 0) {
+              pages.push(cur);
+              cur = [];
+              count = 0;
+            }
+            if (count >= rowsPerPage && cur.length > 0) {
+              pages.push(cur);
+              cur = [];
+              count = 0;
+              lastCat = null;
+            }
+            if (it.cat !== lastCat) {
+              cur.push({ type: 'cat', cat });
+              lastCat = it.cat;
+              count += 1;
+            }
+            cur.push({ type: 'item', item: it });
+            count += 1;
+            if (idx === catItems.length - 1) {
+              cur.push({ type: 'sub', cat });
+            }
+          });
+        });
+        if (cur.length) pages.push(cur);
+        if (!pages.length) pages.push([]);
+        return pages;
+      }
+
+      function buildBoqBookHtml(opts) {
+        const o = opts || getOptions();
+        const isPriced = o.mode === 'priced';
+        const m = getBoqModel();
+        const detailPages = paginateDetailItems(m.items, o.rowsPerPage);
+        const totalPages = 2 + detailPages.length; // Cover + Summary + Detail pages
+
+        const statusOk = m.diffBudget >= 0;
+        const logoHtml = m.proj.logoDataUrl
+          ? `<img src="${m.proj.logoDataUrl}" class="bb-cover-logo" alt="Logo">`
+          : `<div style="width:24mm;height:20mm;border:1.2pt solid #fde68a;border-radius:2mm;display:flex;align-items:center;justify-content:center;color:#fde68a;font-weight:800;font-size:9pt;text-align:center;">HOME<br>1SAND</div>`;
+
+        // PAGE 1: COVER
+        const coverHtml = `
+          <div class="bb-page">
+            <div class="bb-cover-frame">
+              <div class="bb-cover-inner">
+                <div class="bb-cover-banner">
+                  <div>
+                    <div class="bb-cover-org">${escHtml(m.proj.org)}</div>
+                    <h1 class="bb-cover-title">${isPriced ? 'ใบประมาณราคาค่าก่อสร้าง (BOQ)' : 'บัญชีแสดงปริมาณวัสดุก่อสร้าง (ไม่รวมราคา)'}</h1>
+                    <div class="bb-cover-sub">${escHtml(m.proj.projectName)}</div>
+                  </div>
+                  ${logoHtml}
+                </div>
+                <div class="bb-cover-body">
+                  <div class="bb-cover-grid">
+                    <table class="bb-meta-table">
+                      <tr><th>ชื่อโครงการ</th><td>${escHtml(m.proj.projectName)}</td></tr>
+                      <tr><th>เจ้าของโครงการ</th><td>${escHtml(m.proj.owner)}</td></tr>
+                      <tr><th>สถานที่ก่อสร้าง</th><td>${escHtml(m.proj.location)}</td></tr>
+                      <tr><th>พื้นที่ใช้สอยอาคาร</th><td>36.00 ตารางเมตร (6.00 × 6.00 ม.)</td></tr>
+                      <tr><th>ชุดราคาอ้างอิง</th><td>${escHtml(m.prof.name)} ${m.prof.area ? '(' + escHtml(m.prof.area) + ')' : ''}</td></tr>
+                      <tr><th>วันที่จัดทำเอกสาร</th><td>${escHtml(m.proj.date)}</td></tr>
+                      <tr><th>จำนวนหน้าทั้งเล่ม</th><td>${totalPages} แผ่น (กระดาษ A4 แนวนอน · ปกรูปเล่ม + ปร.5 + ปร.4)</td></tr>
+                    </table>
+                    <div class="bb-kpi-grid">
+                      <div class="bb-kpi-box gold">
+                        <div class="bb-kpi-lbl">วงเงินงบประมาณ (Budget Cap)</div>
+                        <div class="bb-kpi-val">${fmtNum(m.budgetCap)} ฿</div>
+                        <div class="bb-kpi-sub">เกณฑ์คุมงบประมาณโครงการ</div>
+                      </div>
+                      <div class="bb-kpi-box ${isPriced ? (statusOk ? 'ok' : 'over') : ''}">
+                        <div class="bb-kpi-lbl">${isPriced ? 'ยอดรวมสุทธิทั้งโครงการ' : 'จำนวนรายการวัสดุทั้งหมด'}</div>
+                        <div class="bb-kpi-val">${isPriced ? fmtNum(m.grandTotal) + ' ฿' : m.items.length + ' รายการ'}</div>
+                        <div class="bb-kpi-sub">${isPriced ? 'ใช้งบ ' + fmtNum(m.utilPct, 1) + '% ของวงเงิน' : 'โหมดยื่นขออนุญาตฯ (ไม่แสดงราคา)'}</div>
+                      </div>
+                      <div class="bb-kpi-box">
+                        <div class="bb-kpi-lbl">${isPriced ? 'เฉลี่ยต่อตารางเมตร' : 'พื้นที่ก่อสร้าง'}</div>
+                        <div class="bb-kpi-val">${isPriced ? fmtNum(m.perSqm) + ' ฿' : '36.00 ตร.ม.'}</div>
+                        <div class="bb-kpi-sub">${isPriced ? 'คิดจากพื้นที่ 36.00 ตร.ม.' : 'แบบมาตรฐาน 6.00 × 6.00 ม.'}</div>
+                      </div>
+                      <div class="bb-kpi-box ${isPriced ? (statusOk ? 'ok' : 'over') : ''}">
+                        <div class="bb-kpi-lbl">${isPriced ? (statusOk ? 'คงเหลืองบประมาณ' : 'เกินงบประมาณ') : 'สถานะเอกสาร'}</div>
+                        <div class="bb-kpi-val">${isPriced ? fmtNum(Math.abs(m.diffBudget)) + ' ฿' : 'พร้อมยื่น'}</div>
+                        <div class="bb-kpi-sub">${isPriced ? (statusOk ? 'อยู่ในกรอบงบประมาณ' : 'โปรดทบทวนราคา/ปริมาณ') : 'ครบทุกหมวด STR–CON'}</div>
+                      </div>
+                    </div>
+                  </div>
+                  ${m.prof.isDemo ? `<div class="bb-warn-box"><strong>หมายเหตุ:</strong> ชุดราคาปัจจุบันเป็นข้อมูลตัวอย่าง (DEMO) โปรดตรวจสอบและปรับปรุงราคาต่อหน่วยให้ตรงกับราคากลางจังหวัด/อำเภอก่อนนำไปใช้เบิกจ่ายจริง</div>` : ''}
+                </div>
+                ${renderSigBlock(m.proj, o.sigMode)}
+              </div>
+            </div>
+            <div class="bb-foot"><span>${escHtml(m.proj.projectName)}</span><span>แผ่นที่ 1 / ${totalPages} (ปกรูปเล่ม)</span></div>
+          </div>`;
+
+        // PAGE 2: SUMMARY (ปร.5)
+        const maxCat = Math.max(1, ...CAT_ORDER.map(c => m.catTotals[c] || 0));
+        const barsHtml = CAT_ORDER.map(c => {
+          const val = m.catTotals[c] || 0;
+          const pct = m.matSubtotal > 0 ? (val / m.matSubtotal) * 100 : 0;
+          const w = Math.max(2, (val / maxCat) * 100);
+          return `<div class="bb-bar-row">
+            <div>${c}</div>
+            <div class="bb-bar-track"><div class="bb-bar-fill" style="width:${w.toFixed(1)}%;"></div></div>
+            <div class="bb-num">${isPriced ? fmtNum(pct, 1) + '%' : '-'}</div>
+          </div>`;
+        }).join('');
+
+        const sumRows = CAT_ORDER.map((c, idx) => {
+          const val = m.catTotals[c] || 0;
+          const cnt = m.items.filter(i => i.cat === c).length;
+          return `<tr>
+            <td class="bb-ctr">${idx + 1}</td>
+            <td>${CAT_LABELS[c]}</td>
+            <td class="bb-ctr">${cnt}</td>
+            ${isPriced ? `<td class="bb-num">${fmtNum(val)}</td><td class="bb-num">${m.matSubtotal > 0 ? fmtNum((val / m.matSubtotal) * 100, 1) + '%' : '0.0%'}</td>` : `<td class="bb-ctr">ตามแบบ ปร.4</td>`}
+          </tr>`;
+        }).join('');
+
+        const summaryHtml = `
+          <div class="bb-page">
+            <div class="bb-frame">
+              ${renderProjHeader(m, 'สรุปประมาณราคา (ปร.5)', 2, totalPages, isPriced)}
+              <div class="bb-content">
+                <div class="bb-sum-split">
+                  <table class="bb-table">
+                    <thead>
+                      <tr>
+                        <th style="width:12mm;">ลำดับ</th>
+                        <th>หมวดงานก่อสร้าง</th>
+                        <th style="width:18mm;">จำนวนรายการ</th>
+                        ${isPriced ? `<th style="width:32mm;">รวมเป็นเงิน (บาท)</th><th style="width:20mm;">สัดส่วน (%)</th>` : `<th style="width:34mm;">หมายเหตุ</th>`}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${sumRows}
+                      ${isPriced ? `
+                      <tr class="bb-sub-row"><td colspan="3" style="text-align:right;">รวมค่างานต้นทุน (วัสดุหลัก 5 หมวด)</td><td class="bb-num">${fmtNum(m.matSubtotal)}</td><td class="bb-num">100.0%</td></tr>
+                      <tr><td colspan="3" style="text-align:right;">ปรับราคาพื้นที่ (${fmtNum(m.areaAdjPct, 1)}%)</td><td class="bb-num">${fmtNum(m.adjAmount)}</td><td class="bb-ctr">-</td></tr>
+                      <tr><td colspan="3" style="text-align:right;">ค่าขนส่ง / ค่าแรงดำเนินการ</td><td class="bb-num">${fmtNum(m.transportCost + m.laborCost)}</td><td class="bb-ctr">-</td></tr>
+                      <tr><td colspan="3" style="text-align:right;">Factor F (${fmtNum(m.factorF, 4)})</td><td class="bb-num">${fmtNum(m.afterFF)}</td><td class="bb-ctr">-</td></tr>
+                      <tr><td colspan="3" style="text-align:right;">ภาษีมูลค่าเพิ่ม VAT (${fmtNum(m.vatPct, 1)}%)</td><td class="bb-num">${fmtNum(m.vatAmount)}</td><td class="bb-ctr">-</td></tr>
+                      <tr class="bb-grand-row"><td colspan="3" style="text-align:right;">ยอดรวมสุทธิทั้งโครงการ</td><td class="bb-num">${fmtNum(m.grandTotal)}</td><td class="bb-ctr">บาท</td></tr>` : ''}
+                    </tbody>
+                  </table>
+                  <div style="display:flex;flex-direction:column;gap:3mm;">
+                    <div style="border:0.7pt solid #cbd5e1;padding:2.5mm;border-radius:1mm;background:#f8fafc;">
+                      <div style="font-weight:800;font-size:8pt;color:#0f2942;margin-bottom:2mm;">สัดส่วนงบประมาณแยกตามหมวด</div>
+                      ${barsHtml}
+                    </div>
+                    ${isPriced ? `
+                    <div style="border:0.7pt solid #cbd5e1;padding:2.5mm;border-radius:1mm;">
+                      <div style="font-weight:800;font-size:8pt;color:#0f2942;margin-bottom:1.5mm;">Top 3 รายการมูลค่าสูงสุด</div>
+                      ${m.top3.map((t, i) => `<div style="font-size:7.2pt;margin-bottom:1mm;"><strong>${i + 1}.</strong> ${escHtml(t.desc)} <span style="float:right;font-weight:700;">${fmtNum(t.total)} ฿</span></div>`).join('')}
+                    </div>` : ''}
+                  </div>
+                </div>
+                <div class="bb-warn-box">
+                  <strong>ข้อกำหนดและการตรวจสอบ:</strong> ${m.prof.isDemo ? 'ข้อมูลชุดราคานี้เป็นค่าเริ่มต้น (DEMO) ' : ''}กรุณาตรวจสอบปริมาณงานกับแบบก่อสร้างแผ่น A-01 ถึง S-02 และใช้ราคากลางทางราชการ/ใบเสนอราคาท้องถิ่นประกอบการอนุมัติงบประมาณ
+                </div>
+              </div>
+              ${renderSigBlock(m.proj, '3')}
+            </div>
+            <div class="bb-foot"><span>${escHtml(m.proj.projectName)}</span><span>แผ่นที่ 2 / ${totalPages} (สรุปประมาณราคา ปร.5)</span></div>
+          </div>`;
+
+        // PAGES 3..N: DETAIL (ปร.4)
+        const detailHtmls = detailPages.map((rows, pIdx) => {
+          const pageNo = 3 + pIdx;
+          const isLast = (pIdx === detailPages.length - 1);
+          const bodyRows = rows.map(r => {
+            if (r.type === 'cat') {
+              return `<tr class="bb-cat-row"><td colspan="${isPriced ? 8 : 6}">${CAT_LABELS[r.cat]}</td></tr>`;
+            }
+            if (r.type === 'sub') {
+              if (!isPriced) return '';
+              return `<tr class="bb-sub-row"><td colspan="6" style="text-align:right;">รวมย่อย${CAT_LABELS[r.cat]}</td><td class="bb-num">${fmtNum(m.catTotals[r.cat])}</td><td></td></tr>`;
+            }
+            const it = r.item;
+            return `<tr>
+              <td class="bb-ctr">${escHtml(it.no)}</td>
+              <td>${escHtml(it.desc)}</td>
+              <td class="bb-num">${fmtNum(it.qty)}</td>
+              <td class="bb-ctr">${escHtml(it.unit)}</td>
+              <td class="bb-num">${fmtNum(it.wastePct, 1)}%</td>
+              <td class="bb-num">${fmtNum(it.netQty)}</td>
+              ${isPriced ? `<td class="bb-num">${fmtNum(it.unitPrice)}</td><td class="bb-num">${fmtNum(it.total)}</td>` : ''}
+            </tr>`;
+          }).join('');
+
+          const grandRow = (isLast && isPriced)
+            ? `<tr class="bb-grand-row"><td colspan="6" style="text-align:right;">ยอดรวมสุทธิทั้งโครงการ (รวมปรับพื้นที่/Factor F/VAT)</td><td class="bb-num" colspan="2">${fmtNum(m.grandTotal)} บาท</td></tr>`
+            : '';
+
+          return `
+            <div class="bb-page">
+              <div class="bb-frame">
+                ${renderProjHeader(m, 'รายการประมาณราคา (ปร.4)', pageNo, totalPages, isPriced)}
+                <div class="bb-content">
+                  <table class="bb-table">
+                    <thead>
+                      <tr>
+                        <th style="width:12mm;">ลำดับ</th>
+                        <th>รายการวัสดุ / งานก่อสร้าง</th>
+                        <th style="width:18mm;">ปริมาณตามแบบ</th>
+                        <th style="width:15mm;">หน่วย</th>
+                        <th style="width:14mm;">เผื่อ (%)</th>
+                        <th style="width:18mm;">ปริมาณสุทธิ</th>
+                        ${isPriced ? `<th style="width:22mm;">ราคา/หน่วย</th><th style="width:24mm;">รวมเป็นเงิน (บาท)</th>` : ''}
+                      </tr>
+                    </thead>
+                    <tbody>${bodyRows}${grandRow}</tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="bb-foot"><span>${escHtml(m.proj.projectName)}</span><span>แผ่นที่ ${pageNo} / ${totalPages} (รายการประมาณราคา ปร.4)</span></div>
+            </div>`;
+        });
+
+        return { html: coverHtml + summaryHtml + detailHtmls.join(''), totalPages, model: m };
+      }
+
+      /* 1. Preview Modal */
+      function openPreview() {
+        const res = buildBoqBookHtml();
+        const modal = document.getElementById('boqBookModal');
+        const scroll = document.getElementById('bbModalScroll');
+        const title = document.getElementById('bbModalTitle');
+        scroll.innerHTML = res.html;
+        title.textContent = `ตัวอย่างรูปเล่มประมาณราคา — ${res.totalPages} แผ่น (A4 แนวนอน)`;
+        modal.classList.add('open');
+      }
+
+      /* 2. Vector Print / PDF */
+      function printVector() {
+        const res = buildBoqBookHtml();
+        const root = document.getElementById('boqBookPrintRoot');
+        root.innerHTML = res.html;
+        document.body.classList.add('print-boq-book');
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('print-boq-book');
+        }, 700);
+      }
+
+      /* 3. Standalone HTML Report Export */
+      function exportHtml() {
+        const res = buildBoqBookHtml();
+        const styleEl = document.querySelector('style');
+        const css = styleEl ? styleEl.textContent : '';
+        const doc = `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>BOQ Book - ${escHtml(res.model.proj.projectName)}</title>
+<style>${css}
+body{background:#334155;margin:0;padding:16px;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.bb-toolbar{position:sticky;top:8px;z-index:10;background:#0f2942;color:#fff;padding:8px 14px;border-radius:8px;display:flex;gap:10px;align-items:center;}
+@media print{body{background:#fff;padding:0;gap:0;} .bb-toolbar{display:none!important;} @page{size:A4 landscape;margin:0;}}
+</style></head><body>
+<div class="bb-toolbar"><strong>เล่มประมาณราคา A4 แนวนอน (${res.totalPages} แผ่น)</strong><button onclick="window.print()" style="padding:5px 12px;font-weight:700;cursor:pointer;">🖨️ พิมพ์ / บันทึก PDF</button></div>
+${res.html}</body></html>`;
+        const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'BOQ_Book_A4_Landscape.html';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+
+      /* 4. Pure-JS ZIP (STORE method 0) + CRC32 */
+      const CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+      function crc32(bytes) {
+        let c = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+      function makeZipStore(files) {
+        const enc = new TextEncoder();
+        const parts = [];
+        const central = [];
+        let offset = 0;
+        files.forEach(f => {
+          const nameB = enc.encode(f.name);
+          const dataB = (typeof f.content === 'string') ? enc.encode(f.content) : f.content;
+          const crc = crc32(dataB);
+          const lfh = new Uint8Array(30 + nameB.length);
+          const dv = new DataView(lfh.buffer);
+          dv.setUint32(0, 0x04034b50, true);
+          dv.setUint16(4, 20, true);
+          dv.setUint16(6, 0x0800, true); // UTF-8
+          dv.setUint16(8, 0, true);      // STORE
+          dv.setUint32(14, crc, true);
+          dv.setUint32(18, dataB.length, true);
+          dv.setUint32(22, dataB.length, true);
+          dv.setUint16(26, nameB.length, true);
+          lfh.set(nameB, 30);
+          parts.push(lfh, dataB);
+
+          const cdh = new Uint8Array(46 + nameB.length);
+          const cdv = new DataView(cdh.buffer);
+          cdv.setUint32(0, 0x02014b50, true);
+          cdv.setUint16(4, 20, true);
+          cdv.setUint16(6, 20, true);
+          cdv.setUint16(8, 0x0800, true);
+          cdv.setUint16(10, 0, true);
+          cdv.setUint32(16, crc, true);
+          cdv.setUint32(20, dataB.length, true);
+          cdv.setUint32(24, dataB.length, true);
+          cdv.setUint16(28, nameB.length, true);
+          cdv.setUint32(42, offset, true);
+          cdh.set(nameB, 46);
+          central.push(cdh);
+          offset += lfh.length + dataB.length;
+        });
+        const cdSize = central.reduce((s, a) => s + a.length, 0);
+        const eocd = new Uint8Array(22);
+        const edv = new DataView(eocd.buffer);
+        edv.setUint32(0, 0x06054b50, true);
+        edv.setUint16(8, files.length, true);
+        edv.setUint16(10, files.length, true);
+        edv.setUint32(12, cdSize, true);
+        edv.setUint32(16, offset, true);
+        return new Blob([...parts, ...central, eocd], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      }
+
+      /* 5. Pure-JS Excel (.xlsx) Export — A4 Landscape + Print_Titles + Live Formulas */
+      function exportExcelXlsx() {
+        const m = getBoqModel();
+        const o = getOptions();
+        const isPriced = o.mode === 'priced';
+        const p = m.proj;
+
+        function cellStr(ref, val, s = 0) {
+          return `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${boqXmlEsc(val)}</t></is></c>`;
+        }
+        function cellNum(ref, val, s = 0) {
+          const v = Number(val);
+          return `<c r="${ref}" s="${s}"><v>${isFinite(v) ? v : 0}</v></c>`;
+        }
+        function cellFormula(ref, formula, cachedVal, s = 0) {
+          const v = Number(cachedVal);
+          return `<c r="${ref}" s="${s}"><f>${boqXmlEsc(formula)}</f><v>${isFinite(v) ? v : 0}</v></c>`;
+        }
+
+        const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>
+  <fonts count="4">
+    <font><sz val="11"/><name val="Sarabun"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Sarabun"/></font>
+    <font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Sarabun"/></font>
+    <font><b/><sz val="11"/><color rgb="FF0F2942"/><name val="Sarabun"/></font>
+  </fonts>
+  <fills count="5">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0F2942"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FF94A3B8"/></left>
+      <right style="thin"><color rgb="FF94A3B8"/></right>
+      <top style="thin"><color rgb="FF94A3B8"/></top>
+      <bottom style="thin"><color rgb="FF94A3B8"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="7">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="164" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+        // Sheet 1: ปกรูปเล่ม
+        const s1Rows = [
+          `<row r="1" ht="34" customHeight="1">${cellStr('A1', (isPriced ? 'ใบประมาณราคาค่าก่อสร้าง (BOQ)' : 'บัญชีแสดงปริมาณวัสดุ (ไม่รวมราคา)') + ' — ' + p.projectName, 2)}</row>`,
+          `<row r="2">${cellStr('A2', 'หน่วยงานเจ้าของโครงการ', 5)}${cellStr('B2', p.org, 3)}</row>`,
+          `<row r="3">${cellStr('A3', 'เจ้าของโครงการ', 5)}${cellStr('B3', p.owner, 3)}</row>`,
+          `<row r="4">${cellStr('A4', 'สถานที่ก่อสร้าง', 5)}${cellStr('B4', p.location, 3)}</row>`,
+          `<row r="5">${cellStr('A5', 'ชุดราคาอ้างอิง', 5)}${cellStr('B5', m.prof.name + (m.prof.area ? ' (' + m.prof.area + ')' : ''), 3)}</row>`,
+          `<row r="6">${cellStr('A6', 'วันที่จัดทำ', 5)}${cellStr('B6', p.date, 3)}</row>`,
+          `<row r="8">${cellStr('A8', 'วงเงินงบประมาณ (Budget Cap)', 1)}${cellStr('B8', 'ยอดรวมสุทธิ', 1)}${cellStr('C8', 'เฉลี่ย/ตร.ม. (36 ตร.ม.)', 1)}${cellStr('D8', 'คงเหลือ / เกินงบ', 1)}</row>`,
+          `<row r="9">${cellNum('A9', m.budgetCap, 4)}${cellFormula('B9', "'สรุปประมาณราคา'!D16", m.grandTotal, 6)}${cellFormula('C9', "B9/36", m.perSqm, 4)}${cellFormula('D9', "A9-B9", m.diffBudget, 4)}</row>`
+        ].join('');
+        const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews>
+  <cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="4" width="26" customWidth="1"/></cols>
+  <sheetData>${s1Rows}</sheetData>
+  <mergeCells count="1"><mergeCell ref="A1:D1"/></mergeCells>
+  <pageMargins left="0.3" right="0.3" top="0.35" bottom="0.4" header="0.15" footer="0.2"/>
+  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>
+</worksheet>`;
+
+        // Sheet 3: รายการประมาณราคา (ปร.4) — build first so we know exact row refs for Summary
+        const dRows = [
+          `<row r="1" ht="24" customHeight="1">${cellStr('A1', 'รายการประมาณราคา (ปร.4) — ' + p.projectName, 2)}</row>`,
+          `<row r="2">${cellStr('A2', 'เจ้าของโครงการ:', 5)}${cellStr('B2', p.owner, 3)}${cellStr('E2', 'สถานที่:', 5)}${cellStr('F2', p.location, 3)}</row>`,
+          `<row r="3">${cellStr('A3', 'ชุดราคาอ้างอิง:', 5)}${cellStr('B3', m.prof.name, 3)}${cellStr('E3', 'วันที่จัดทำ:', 5)}${cellStr('F3', p.date, 3)}</row>`,
+          `<row r="4">${cellStr('A4', 'โหมดเอกสาร:', 5)}${cellStr('B4', isPriced ? 'รวมราคาวัสดุ (BOQ)' : 'ไม่รวมราคา (ยื่นขออนุญาตฯ)', 3)}${cellStr('E4', 'พื้นที่อาคาร:', 5)}${cellStr('F4', '36.00 ตร.ม.', 3)}</row>`,
+          `<row r="5"></row>`,
+          `<row r="6" ht="22" customHeight="1">${cellStr('A6', 'ลำดับ', 1)}${cellStr('B6', 'รายการวัสดุ / งานก่อสร้าง', 1)}${cellStr('C6', 'หมวด', 1)}${cellStr('D6', 'ปริมาณตามแบบ', 1)}${cellStr('E6', 'เผื่อ (%)', 1)}${cellStr('F6', 'ปริมาณสุทธิ', 1)}${cellStr('G6', 'หน่วย', 1)}${cellStr('H6', 'ราคา/หน่วย', 1)}${cellStr('I6', 'รวมเป็นเงิน (บาท)', 1)}</row>`
+        ];
+        let rNo = 7;
+        const catRanges = {};
+        CAT_ORDER.forEach(c => {
+          const catItems = m.items.filter(it => it.cat === c);
+          if (!catItems.length) return;
+          dRows.push(`<row r="${rNo}">${cellStr('A' + rNo, CAT_LABELS[c], 5)}</row>`);
+          rNo++;
+          const startR = rNo;
+          catItems.forEach(it => {
+            dRows.push(`<row r="${rNo}">` +
+              cellStr('A' + rNo, it.no, 3) +
+              cellStr('B' + rNo, it.desc, 3) +
+              cellStr('C' + rNo, it.cat, 3) +
+              cellNum('D' + rNo, it.qty, 4) +
+              cellNum('E' + rNo, it.wastePct, 4) +
+              cellFormula('F' + rNo, `D${rNo}*(1+E${rNo}/100)`, it.netQty, 4) +
+              cellStr('G' + rNo, it.unit, 3) +
+              cellNum('H' + rNo, isPriced ? it.unitPrice : 0, 4) +
+              cellFormula('I' + rNo, `F${rNo}*H${rNo}`, isPriced ? it.total : 0, 4) +
+            `</row>`);
+            rNo++;
+          });
+          const endR = rNo - 1;
+          catRanges[c] = `I${startR}:I${endR}`;
+          dRows.push(`<row r="${rNo}">${cellStr('B' + rNo, 'รวมย่อย ' + CAT_LABELS[c], 5)}${cellFormula('I' + rNo, `SUM(I${startR}:I${endR})`, isPriced ? m.catTotals[c] : 0, 6)}</row>`);
+          rNo++;
+        });
+        const sheet3Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>
+    <col min="1" max="1" width="10" customWidth="1"/>
+    <col min="2" max="2" width="46" customWidth="1"/>
+    <col min="3" max="3" width="8" customWidth="1"/>
+    <col min="4" max="6" width="14" customWidth="1"/>
+    <col min="7" max="7" width="11" customWidth="1"/>
+    <col min="8" max="9" width="16" customWidth="1"/>
+  </cols>
+  <sheetData>${dRows.join('')}</sheetData>
+  <mergeCells count="1"><mergeCell ref="A1:I1"/></mergeCells>
+  <printOptions horizontalCentered="1"/>
+  <pageMargins left="0.3" right="0.3" top="0.35" bottom="0.45" header="0.15" footer="0.2"/>
+  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+  <headerFooter>
+    <oddFooter>&amp;L${boqXmlEsc(p.projectName)}&amp;Cแผ่นที่ &amp;P / &amp;N&amp;Rวันที่ &amp;D</oddFooter>
+  </headerFooter>
+</worksheet>`;
+
+        // Sheet 2: สรุปประมาณราคา (ปร.5)
+        const s2Rows = [
+          `<row r="1" ht="24" customHeight="1">${cellStr('A1', 'สรุปประมาณราคา (ปร.5) — ' + p.projectName, 2)}</row>`,
+          `<row r="2">${cellStr('A2', 'เจ้าของโครงการ:', 5)}${cellStr('B2', p.owner, 3)}${cellStr('C2', 'สถานที่:', 5)}${cellStr('D2', p.location, 3)}</row>`,
+          `<row r="3">${cellStr('A3', 'ชุดราคาอ้างอิง:', 5)}${cellStr('B3', m.prof.name, 3)}${cellStr('C3', 'วันที่จัดทำ:', 5)}${cellStr('D3', p.date, 3)}</row>`,
+          `<row r="4">${cellStr('A4', 'วงเงินงบประมาณ:', 5)}${cellNum('B4', m.budgetCap, 4)}${cellStr('C4', 'พื้นที่ใช้สอย:', 5)}${cellStr('D4', '36.00 ตร.ม.', 3)}</row>`,
+          `<row r="5" ht="22" customHeight="1">${cellStr('A5', 'ลำดับ', 1)}${cellStr('B5', 'หมวดงานก่อสร้าง', 1)}${cellStr('C5', 'จำนวนรายการ', 1)}${cellStr('D5', 'รวมเป็นเงิน (บาท)', 1)}</row>`
+        ];
+        CAT_ORDER.forEach((c, i) => {
+          const r = 6 + i;
+          const cnt = m.items.filter(it => it.cat === c).length;
+          const formula = catRanges[c] ? `SUM('รายการประมาณราคา'!${catRanges[c]})` : '0';
+          s2Rows.push(`<row r="${r}">${cellNum('A' + r, i + 1, 3)}${cellStr('B' + r, CAT_LABELS[c], 3)}${cellNum('C' + r, cnt, 3)}${cellFormula('D' + r, formula, isPriced ? m.catTotals[c] : 0, 4)}</row>`);
+        });
+        s2Rows.push(`<row r="11">${cellStr('B11', 'รวมค่างานต้นทุน (5 หมวด)', 5)}${cellFormula('D11', 'SUM(D6:D10)', isPriced ? m.matSubtotal : 0, 6)}</row>`);
+        s2Rows.push(`<row r="12">${cellStr('B12', `ปรับราคาพื้นที่ (${m.areaAdjPct}%)`, 3)}${cellFormula('D12', `D11*${m.areaAdjPct}/100`, isPriced ? m.adjAmount : 0, 4)}</row>`);
+        s2Rows.push(`<row r="13">${cellStr('B13', 'ค่าขนส่ง / ค่าแรงดำเนินการ', 3)}${cellNum('D13', isPriced ? (m.transportCost + m.laborCost) : 0, 4)}</row>`);
+        s2Rows.push(`<row r="14">${cellStr('B14', `ยอดหลังคูณ Factor F (${m.factorF})`, 3)}${cellFormula('D14', `(D11+D12+D13)*${m.factorF}`, isPriced ? m.afterFF : 0, 4)}</row>`);
+        s2Rows.push(`<row r="15">${cellStr('B15', `ภาษีมูลค่าเพิ่ม VAT (${m.vatPct}%)`, 3)}${cellFormula('D15', `D14*${m.vatPct}/100`, isPriced ? m.vatAmount : 0, 4)}</row>`);
+        s2Rows.push(`<row r="16">${cellStr('B16', 'ยอดรวมสุทธิทั้งโครงการ', 5)}${cellFormula('D16', 'D14+D15', isPriced ? m.grandTotal : 0, 6)}</row>`);
+        s2Rows.push(`<row r="17">${cellStr('B17', 'สถานะงบประมาณ', 5)}${cellFormula('D17', 'IF(B4-D16>=0,"อยู่ในงบ","เกินงบ")', m.diffBudget >= 0 ? 0 : 1, 3)}</row>`);
+
+        const sheet2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>
+    <col min="1" max="1" width="10" customWidth="1"/>
+    <col min="2" max="2" width="42" customWidth="1"/>
+    <col min="3" max="3" width="16" customWidth="1"/>
+    <col min="4" max="4" width="22" customWidth="1"/>
+  </cols>
+  <sheetData>${s2Rows.join('')}</sheetData>
+  <mergeCells count="1"><mergeCell ref="A1:D1"/></mergeCells>
+  <printOptions horizontalCentered="1"/>
+  <pageMargins left="0.3" right="0.3" top="0.35" bottom="0.45" header="0.15" footer="0.2"/>
+  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>
+</worksheet>`;
+
+        const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="ปกรูปเล่ม" sheetId="1" r:id="rId1"/>
+    <sheet name="สรุปประมาณราคา" sheetId="2" r:id="rId2"/>
+    <sheet name="รายการประมาณราคา" sheetId="3" r:id="rId3"/>
+  </sheets>
+  <definedNames>
+    <definedName name="_xlnm.Print_Titles" localSheetId="1">'สรุปประมาณราคา'!$1:$5</definedName>
+    <definedName name="_xlnm.Print_Titles" localSheetId="2">'รายการประมาณราคา'!$1:$6</definedName>
+  </definedNames>
+  <calcPr fullCalcOnLoad="1"/>
+</workbook>`;
+
+        const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
+  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>`;
+
+        const blob = makeZipStore([
+          { name: '[Content_Types].xml', content: contentTypesXml },
+          { name: '_rels/.rels', content: rootRelsXml },
+          { name: 'xl/workbook.xml', content: workbookXml },
+          { name: 'xl/_rels/workbook.xml.rels', content: wbRelsXml },
+          { name: 'xl/styles.xml', content: stylesXml },
+          { name: 'xl/worksheets/sheet1.xml', content: sheet1Xml },
+          { name: 'xl/worksheets/sheet2.xml', content: sheet2Xml },
+          { name: 'xl/worksheets/sheet3.xml', content: sheet3Xml }
+        ]);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `BOQ_Book_A4_${isPriced ? 'Priced' : 'Unpriced'}.xlsx`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+
+      /* 6. Direct PDF 1.4 Export (Pure-JS Canvas → JPEG → PDF 1.4 A4 Landscape) */
+      async function exportPdfDirect() {
+        const res = buildBoqBookHtml();
+        // Wrap rendered pages as SVG foreignObject onto high-res A4 landscape canvas (1754x1240 ~ 150 DPI)
+        const W = 1754, H = 1240;
+        const tmp = document.createElement('div');
+        tmp.style.cssText = 'position:fixed;left:-99999px;top:0;width:297mm;';
+        tmp.innerHTML = res.html;
+        document.body.appendChild(tmp);
+        const pageEls = Array.from(tmp.querySelectorAll('.bb-page'));
+        const jpegPages = [];
+        try {
+          for (const el of pageEls) {
+            const canvas = document.createElement('canvas');
+            canvas.width = W; canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+              <foreignObject width="100%" height="100%">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;overflow:hidden;font-family:Sarabun,sans-serif;background:#fff;">
+                  <style>
+                    .bb-page{width:100%!important;height:100%!important;box-sizing:border-box;}
+                    ${document.querySelector('style') ? document.querySelector('style').textContent : ''}
+                  </style>
+                  ${el.outerHTML}
+                </div>
+              </foreignObject>
+            </svg>`;
+            const img = new Image();
+            await new Promise((resolve, reject) => {
+              img.onload = resolve;
+              img.onerror = reject;
+              img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+            });
+            ctx.drawImage(img, 0, 0, W, H);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            const bin = atob(dataUrl.split(',')[1]);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            jpegPages.push({ bytes, w: W, h: H });
+          }
+        } catch (err) {
+          document.body.removeChild(tmp);
+          alert('เบราว์เซอร์บล็อกการแปลง Canvas เป็น PDF โดยตรง — ระบบจะเปิดหน้า Print / Save as PDF (Vector) ให้แทนครับ');
+          printVector();
+          return;
+        }
+        document.body.removeChild(tmp);
+
+        // Assemble minimal valid PDF 1.4 (A4 Landscape: 841.89 x 595.28 pt)
+        const enc = new TextEncoder();
+        const chunks = [];
+        const offsets = [0];
+        let pos = 0;
+        const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
+        const pushBytes = (b) => { chunks.push(b); pos += b.length; };
+
+        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+        const n = jpegPages.length;
+        // Obj 1: Catalog, Obj 2: Pages
+        const pageObjIds = [];
+        for (let i = 0; i < n; i++) pageObjIds.push(3 + i * 3);
+
+        offsets.push(pos);
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        offsets.push(pos);
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => id + ' 0 R').join(' ')}] /Count ${n} >>\nendobj\n`);
+
+        for (let i = 0; i < n; i++) {
+          const pId = 3 + i * 3;
+          const imgId = pId + 1;
+          const cntId = pId + 2;
+          const jp = jpegPages[i];
+
+          offsets.push(pos);
+          pushStr(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${cntId} 0 R >>\nendobj\n`);
+
+          offsets.push(pos);
+          pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${jp.w} /Height ${jp.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jp.bytes.length} >>\nstream\n`);
+          pushBytes(jp.bytes);
+          pushStr('\nendstream\nendobj\n');
+
+          const stream = `q 841.89 0 0 595.28 0 0 cm /Im0 Do Q`;
+          offsets.push(pos);
+          pushStr(`${cntId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`);
+        }
+
+        const xrefPos = pos;
+        pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+        for (let i = 1; i < offsets.length; i++) {
+          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+        const blob = new Blob(chunks, { type: 'application/pdf' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'BOQ_Book_A4_Landscape.pdf';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+
+      // Wire buttons
+      const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      bind('btnBbPreview', openPreview);
+      bind('btnBbPrintVector', printVector);
+      bind('btnBbExportPdf', exportPdfDirect);
+      bind('btnBbExportXlsx', exportExcelXlsx);
+      bind('btnBbExportHtml', exportHtml);
+      bind('btnBbModalPrint', printVector);
+      bind('btnBbModalPdf', exportPdfDirect);
+      bind('btnBbModalXlsx', exportExcelXlsx);
+      bind('btnBbModalClose', () => document.getElementById('boqBookModal').classList.remove('open'));
+    })();
+  <\/script>
 
 </body>
 </html>`;
@@ -9617,871 +10420,6 @@
       });
 
       renderPriceDbUI();
-    })();
-  </script>
-
-
-  <div id="boqBookModal" class="bb-modal" role="dialog" aria-modal="true" aria-label="ตัวอย่างรูปเล่ม BOQ A4 แนวนอน">
-    <div class="bb-modal-bar">
-      <div class="bb-modal-title" id="bbModalTitle">ตัวอย่างรูปเล่มประมาณราคา (A4 แนวนอน)</div>
-      <div class="bb-modal-actions">
-        <button type="button" class="bb-btn bb-btn-print" id="btnBbModalPrint">🖨️ Print / บันทึก PDF (Vector)</button>
-        <button type="button" class="bb-btn bb-btn-pdf" id="btnBbModalPdf">📕 Export PDF</button>
-        <button type="button" class="bb-btn bb-btn-xlsx" id="btnBbModalXlsx">📊 Export Excel (.xlsx)</button>
-        <button type="button" class="bb-modal-close" id="btnBbModalClose">✕ ปิด</button>
-      </div>
-    </div>
-    <div class="bb-modal-scroll" id="bbModalScroll"></div>
-  </div>
-
-
-
-  <script>
-    /* ========================================================================= */
-    /* v7: OFFLINE BOQ BOOK EXPORT ENGINE (A4 LANDSCAPE COVER / PDF / XLSX)      */
-    /* ========================================================================= */
-    (function initBoqBookEngine() {
-      const CAT_LABELS = {
-        STR: '1. หมวดงานโครงสร้าง (STR)',
-        ARC: '2. หมวดงานสถาปัตยกรรม (ARC)',
-        SAN: '3. หมวดงานสุขาภิบาล (SAN)',
-        ELE: '4. หมวดงานไฟฟ้า (ELE)',
-        CON: '5. หมวดงานเบ็ดเตล็ด/ดำเนินการ (CON)'
-      };
-      const CAT_ORDER = ['STR', 'ARC', 'SAN', 'ELE', 'CON'];
-
-      function escHtml(s) {
-        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-      function boqXmlEsc(s) {
-        return String(s ?? '')
-          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
-      }
-      function fmtNum(v, d = 2) {
-        const n = Number(v);
-        if (!isFinite(n)) return '0.00';
-        return n.toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
-      }
-      function getOptions() {
-        return {
-          mode: (document.getElementById('bbModeSelect') || {}).value || 'priced',
-          rowsPerPage: parseInt((document.getElementById('bbRowsPerPage') || {}).value || '16', 10) || 16,
-          sigMode: (document.getElementById('bbSigMode') || {}).value || '5'
-        };
-      }
-
-      function getSafeProject() {
-        const pd = (typeof projectData === 'object' && projectData) ? projectData : {};
-        return {
-          projectName: pd.projectName || 'โครงการบ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย 6.00 × 6.00 ม.',
-          owner: pd.owner || '-',
-          location: pd.location || '-',
-          org: pd.org || pd.agency || 'หน่วยงานเจ้าของโครงการ',
-          date: pd.date || new Date().toLocaleDateString('th-TH'),
-          logoDataUrl: pd.logoDataUrl || '',
-          designer: pd.drawnBy || pd.designer || 'ผู้เขียนแบบ/ประมาณราคา',
-          engineer: pd.engineer || pd.structEng || 'วิศวกรโครงสร้าง',
-          checker: pd.checkedBy || pd.checker || 'ผู้ตรวจสอบ',
-          reviewer: pd.reviewedBy || pd.reviewer || 'ผู้เห็นชอบ',
-          approver: pd.approvedBy || pd.approver || 'ผู้อนุมัติ'
-        };
-      }
-
-      function getBoqModel() {
-        const state = (typeof priceDbState === 'object' && priceDbState) ? priceDbState : { budgetCap: 85000, profiles: [] };
-        const profiles = Array.isArray(state.profiles) ? state.profiles : [];
-        const prof = profiles.find(p => p.id === state.activeProfileId) || profiles[0] || { name: 'ชุดราคามาตรฐาน', area: '-', isDemo: true, items: [] };
-        const rawItems = Array.isArray(prof.items) ? prof.items : [];
-        const budgetCap = Number(state.budgetCap) || 85000;
-        const areaAdjPct = Number(prof.areaAdjPct) || 0;
-        const transportCost = Number(prof.transportCost) || 0;
-        const laborCost = Number(prof.laborCost) || 0;
-        const factorF = Number(prof.factorF) || 1.0;
-        const vatPct = Number(prof.vatPct) || 0;
-
-        const items = rawItems.map((it, idx) => {
-          const qty = Number(it.qty) || 0;
-          const wastePct = Number(it.wastePct) || 0;
-          const netQty = qty * (1 + wastePct / 100);
-          const unitPrice = Number(it.unitPrice) || 0;
-          const total = netQty * unitPrice;
-          return {
-            idx: idx + 1,
-            no: it.no || String(idx + 1),
-            cat: CAT_ORDER.includes(it.cat) ? it.cat : 'CON',
-            desc: it.desc || '-',
-            qty,
-            unit: it.unit || '-',
-            wastePct,
-            netQty,
-            unitPrice,
-            total,
-            note: it.note || ''
-          };
-        });
-
-        const catTotals = {};
-        CAT_ORDER.forEach(c => { catTotals[c] = 0; });
-        items.forEach(it => { catTotals[it.cat] = (catTotals[it.cat] || 0) + it.total; });
-        const matSubtotal = Object.values(catTotals).reduce((a, b) => a + b, 0);
-        const adjAmount = matSubtotal * (areaAdjPct / 100);
-        const subBeforeFF = matSubtotal + adjAmount + transportCost + laborCost;
-        const afterFF = subBeforeFF * factorF;
-        const vatAmount = afterFF * (vatPct / 100);
-        const grandTotal = afterFF + vatAmount;
-        const diffBudget = budgetCap - grandTotal;
-        const top3 = [...items].sort((a, b) => b.total - a.total).slice(0, 3);
-
-        return {
-          proj: getSafeProject(),
-          prof,
-          profiles,
-          budgetCap,
-          areaAdjPct,
-          transportCost,
-          laborCost,
-          factorF,
-          vatPct,
-          items,
-          catTotals,
-          matSubtotal,
-          adjAmount,
-          subBeforeFF,
-          afterFF,
-          vatAmount,
-          grandTotal,
-          diffBudget,
-          perSqm: grandTotal / 36.0,
-          utilPct: budgetCap > 0 ? (grandTotal / budgetCap) * 100 : 0,
-          top3
-        };
-      }
-
-      function renderProjHeader(model, pageTitle, pageNo, totalPages, isPriced) {
-        const p = model.proj;
-        return `
-          <div class="bb-proj-hdr">
-            <div>
-              <div class="bb-hdr-badge">${escHtml(pageTitle)}</div>
-              <div class="bb-hdr-title">${escHtml(p.projectName)}</div>
-              <div class="bb-hdr-sub">เจ้าของโครงการ: ${escHtml(p.owner)}</div>
-            </div>
-            <div>
-              <div><strong>สถานที่ก่อสร้าง:</strong> ${escHtml(p.location)}</div>
-              <div><strong>ชุดราคาอ้างอิง:</strong> ${escHtml(model.prof.name)} ${model.prof.area ? '(' + escHtml(model.prof.area) + ')' : ''}</div>
-              <div><strong>โหมดเอกสาร:</strong> ${isPriced ? 'รวมราคาวัสดุ (BOQ)' : 'ไม่รวมราคา (ยื่นขออนุญาตฯ)'} · พื้นที่ใช้สอย 36.00 ตร.ม.</div>
-            </div>
-            <div style="text-align:right;">
-              <div><strong>วันที่จัดทำ:</strong> ${escHtml(p.date)}</div>
-              <div><strong>วงเงินคุมงบ:</strong> ${fmtNum(model.budgetCap)} บาท</div>
-              <div style="font-weight:800;color:#0f2942;margin-top:0.6mm;">แผ่นที่ ${pageNo} / ${totalPages}</div>
-            </div>
-          </div>`;
-      }
-
-      function renderSigBlock(proj, sigMode) {
-        const cols5 = [
-          { role: 'ผู้เขียนแบบ/ประมาณราคา', name: proj.designer },
-          { role: 'วิศวกรโครงสร้าง', name: proj.engineer },
-          { role: 'ผู้ตรวจสอบ', name: proj.checker },
-          { role: 'ผู้เห็นชอบ', name: proj.reviewer },
-          { role: 'ผู้อนุมัติ', name: proj.approver }
-        ];
-        const cols = sigMode === '3' ? [cols5[0], cols5[2], cols5[4]] : cols5;
-        return `<div class="bb-sig-row" style="grid-template-columns: repeat(${cols.length}, 1fr);">
-          ${cols.map(c => `
-            <div class="bb-sig-box">
-              <div class="bb-sig-line"></div>
-              <div>(${escHtml(c.name)})</div>
-              <div class="bb-sig-role">${escHtml(c.role)}</div>
-            </div>`).join('')}
-        </div>`;
-      }
-
-      function paginateDetailItems(items, rowsPerPage) {
-        const pages = [];
-        let cur = [];
-        let count = 0;
-        let lastCat = null;
-        CAT_ORDER.forEach(cat => {
-          const catItems = items.filter(it => it.cat === cat);
-          if (!catItems.length) return;
-          catItems.forEach((it, idx) => {
-            const needCatHdr = (it.cat !== lastCat);
-            // Prevent orphan category header at bottom of page
-            if (needCatHdr && count >= rowsPerPage - 1 && cur.length > 0) {
-              pages.push(cur);
-              cur = [];
-              count = 0;
-            }
-            if (count >= rowsPerPage && cur.length > 0) {
-              pages.push(cur);
-              cur = [];
-              count = 0;
-              lastCat = null;
-            }
-            if (it.cat !== lastCat) {
-              cur.push({ type: 'cat', cat });
-              lastCat = it.cat;
-              count += 1;
-            }
-            cur.push({ type: 'item', item: it });
-            count += 1;
-            if (idx === catItems.length - 1) {
-              cur.push({ type: 'sub', cat });
-            }
-          });
-        });
-        if (cur.length) pages.push(cur);
-        if (!pages.length) pages.push([]);
-        return pages;
-      }
-
-      function buildBoqBookHtml(opts) {
-        const o = opts || getOptions();
-        const isPriced = o.mode === 'priced';
-        const m = getBoqModel();
-        const detailPages = paginateDetailItems(m.items, o.rowsPerPage);
-        const totalPages = 2 + detailPages.length; // Cover + Summary + Detail pages
-
-        const statusOk = m.diffBudget >= 0;
-        const logoHtml = m.proj.logoDataUrl
-          ? `<img src="${m.proj.logoDataUrl}" class="bb-cover-logo" alt="Logo">`
-          : `<div style="width:24mm;height:20mm;border:1.2pt solid #fde68a;border-radius:2mm;display:flex;align-items:center;justify-content:center;color:#fde68a;font-weight:800;font-size:9pt;text-align:center;">HOME<br>1SAND</div>`;
-
-        // PAGE 1: COVER
-        const coverHtml = `
-          <div class="bb-page">
-            <div class="bb-cover-frame">
-              <div class="bb-cover-inner">
-                <div class="bb-cover-banner">
-                  <div>
-                    <div class="bb-cover-org">${escHtml(m.proj.org)}</div>
-                    <h1 class="bb-cover-title">${isPriced ? 'ใบประมาณราคาค่าก่อสร้าง (BOQ)' : 'บัญชีแสดงปริมาณวัสดุก่อสร้าง (ไม่รวมราคา)'}</h1>
-                    <div class="bb-cover-sub">${escHtml(m.proj.projectName)}</div>
-                  </div>
-                  ${logoHtml}
-                </div>
-                <div class="bb-cover-body">
-                  <div class="bb-cover-grid">
-                    <table class="bb-meta-table">
-                      <tr><th>ชื่อโครงการ</th><td>${escHtml(m.proj.projectName)}</td></tr>
-                      <tr><th>เจ้าของโครงการ</th><td>${escHtml(m.proj.owner)}</td></tr>
-                      <tr><th>สถานที่ก่อสร้าง</th><td>${escHtml(m.proj.location)}</td></tr>
-                      <tr><th>พื้นที่ใช้สอยอาคาร</th><td>36.00 ตารางเมตร (6.00 × 6.00 ม.)</td></tr>
-                      <tr><th>ชุดราคาอ้างอิง</th><td>${escHtml(m.prof.name)} ${m.prof.area ? '(' + escHtml(m.prof.area) + ')' : ''}</td></tr>
-                      <tr><th>วันที่จัดทำเอกสาร</th><td>${escHtml(m.proj.date)}</td></tr>
-                      <tr><th>จำนวนหน้าทั้งเล่ม</th><td>${totalPages} แผ่น (กระดาษ A4 แนวนอน · ปกรูปเล่ม + ปร.5 + ปร.4)</td></tr>
-                    </table>
-                    <div class="bb-kpi-grid">
-                      <div class="bb-kpi-box gold">
-                        <div class="bb-kpi-lbl">วงเงินงบประมาณ (Budget Cap)</div>
-                        <div class="bb-kpi-val">${fmtNum(m.budgetCap)} ฿</div>
-                        <div class="bb-kpi-sub">เกณฑ์คุมงบประมาณโครงการ</div>
-                      </div>
-                      <div class="bb-kpi-box ${isPriced ? (statusOk ? 'ok' : 'over') : ''}">
-                        <div class="bb-kpi-lbl">${isPriced ? 'ยอดรวมสุทธิทั้งโครงการ' : 'จำนวนรายการวัสดุทั้งหมด'}</div>
-                        <div class="bb-kpi-val">${isPriced ? fmtNum(m.grandTotal) + ' ฿' : m.items.length + ' รายการ'}</div>
-                        <div class="bb-kpi-sub">${isPriced ? 'ใช้งบ ' + fmtNum(m.utilPct, 1) + '% ของวงเงิน' : 'โหมดยื่นขออนุญาตฯ (ไม่แสดงราคา)'}</div>
-                      </div>
-                      <div class="bb-kpi-box">
-                        <div class="bb-kpi-lbl">${isPriced ? 'เฉลี่ยต่อตารางเมตร' : 'พื้นที่ก่อสร้าง'}</div>
-                        <div class="bb-kpi-val">${isPriced ? fmtNum(m.perSqm) + ' ฿' : '36.00 ตร.ม.'}</div>
-                        <div class="bb-kpi-sub">${isPriced ? 'คิดจากพื้นที่ 36.00 ตร.ม.' : 'แบบมาตรฐาน 6.00 × 6.00 ม.'}</div>
-                      </div>
-                      <div class="bb-kpi-box ${isPriced ? (statusOk ? 'ok' : 'over') : ''}">
-                        <div class="bb-kpi-lbl">${isPriced ? (statusOk ? 'คงเหลืองบประมาณ' : 'เกินงบประมาณ') : 'สถานะเอกสาร'}</div>
-                        <div class="bb-kpi-val">${isPriced ? fmtNum(Math.abs(m.diffBudget)) + ' ฿' : 'พร้อมยื่น'}</div>
-                        <div class="bb-kpi-sub">${isPriced ? (statusOk ? 'อยู่ในกรอบงบประมาณ' : 'โปรดทบทวนราคา/ปริมาณ') : 'ครบทุกหมวด STR–CON'}</div>
-                      </div>
-                    </div>
-                  </div>
-                  ${m.prof.isDemo ? `<div class="bb-warn-box"><strong>หมายเหตุ:</strong> ชุดราคาปัจจุบันเป็นข้อมูลตัวอย่าง (DEMO) โปรดตรวจสอบและปรับปรุงราคาต่อหน่วยให้ตรงกับราคากลางจังหวัด/อำเภอก่อนนำไปใช้เบิกจ่ายจริง</div>` : ''}
-                </div>
-                ${renderSigBlock(m.proj, o.sigMode)}
-              </div>
-            </div>
-            <div class="bb-foot"><span>${escHtml(m.proj.projectName)}</span><span>แผ่นที่ 1 / ${totalPages} (ปกรูปเล่ม)</span></div>
-          </div>`;
-
-        // PAGE 2: SUMMARY (ปร.5)
-        const maxCat = Math.max(1, ...CAT_ORDER.map(c => m.catTotals[c] || 0));
-        const barsHtml = CAT_ORDER.map(c => {
-          const val = m.catTotals[c] || 0;
-          const pct = m.matSubtotal > 0 ? (val / m.matSubtotal) * 100 : 0;
-          const w = Math.max(2, (val / maxCat) * 100);
-          return `<div class="bb-bar-row">
-            <div>${c}</div>
-            <div class="bb-bar-track"><div class="bb-bar-fill" style="width:${w.toFixed(1)}%;"></div></div>
-            <div class="bb-num">${isPriced ? fmtNum(pct, 1) + '%' : '-'}</div>
-          </div>`;
-        }).join('');
-
-        const sumRows = CAT_ORDER.map((c, idx) => {
-          const val = m.catTotals[c] || 0;
-          const cnt = m.items.filter(i => i.cat === c).length;
-          return `<tr>
-            <td class="bb-ctr">${idx + 1}</td>
-            <td>${CAT_LABELS[c]}</td>
-            <td class="bb-ctr">${cnt}</td>
-            ${isPriced ? `<td class="bb-num">${fmtNum(val)}</td><td class="bb-num">${m.matSubtotal > 0 ? fmtNum((val / m.matSubtotal) * 100, 1) + '%' : '0.0%'}</td>` : `<td class="bb-ctr">ตามแบบ ปร.4</td>`}
-          </tr>`;
-        }).join('');
-
-        const summaryHtml = `
-          <div class="bb-page">
-            <div class="bb-frame">
-              ${renderProjHeader(m, 'สรุปประมาณราคา (ปร.5)', 2, totalPages, isPriced)}
-              <div class="bb-content">
-                <div class="bb-sum-split">
-                  <table class="bb-table">
-                    <thead>
-                      <tr>
-                        <th style="width:12mm;">ลำดับ</th>
-                        <th>หมวดงานก่อสร้าง</th>
-                        <th style="width:18mm;">จำนวนรายการ</th>
-                        ${isPriced ? `<th style="width:32mm;">รวมเป็นเงิน (บาท)</th><th style="width:20mm;">สัดส่วน (%)</th>` : `<th style="width:34mm;">หมายเหตุ</th>`}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${sumRows}
-                      ${isPriced ? `
-                      <tr class="bb-sub-row"><td colspan="3" style="text-align:right;">รวมค่างานต้นทุน (วัสดุหลัก 5 หมวด)</td><td class="bb-num">${fmtNum(m.matSubtotal)}</td><td class="bb-num">100.0%</td></tr>
-                      <tr><td colspan="3" style="text-align:right;">ปรับราคาพื้นที่ (${fmtNum(m.areaAdjPct, 1)}%)</td><td class="bb-num">${fmtNum(m.adjAmount)}</td><td class="bb-ctr">-</td></tr>
-                      <tr><td colspan="3" style="text-align:right;">ค่าขนส่ง / ค่าแรงดำเนินการ</td><td class="bb-num">${fmtNum(m.transportCost + m.laborCost)}</td><td class="bb-ctr">-</td></tr>
-                      <tr><td colspan="3" style="text-align:right;">Factor F (${fmtNum(m.factorF, 4)})</td><td class="bb-num">${fmtNum(m.afterFF)}</td><td class="bb-ctr">-</td></tr>
-                      <tr><td colspan="3" style="text-align:right;">ภาษีมูลค่าเพิ่ม VAT (${fmtNum(m.vatPct, 1)}%)</td><td class="bb-num">${fmtNum(m.vatAmount)}</td><td class="bb-ctr">-</td></tr>
-                      <tr class="bb-grand-row"><td colspan="3" style="text-align:right;">ยอดรวมสุทธิทั้งโครงการ</td><td class="bb-num">${fmtNum(m.grandTotal)}</td><td class="bb-ctr">บาท</td></tr>` : ''}
-                    </tbody>
-                  </table>
-                  <div style="display:flex;flex-direction:column;gap:3mm;">
-                    <div style="border:0.7pt solid #cbd5e1;padding:2.5mm;border-radius:1mm;background:#f8fafc;">
-                      <div style="font-weight:800;font-size:8pt;color:#0f2942;margin-bottom:2mm;">สัดส่วนงบประมาณแยกตามหมวด</div>
-                      ${barsHtml}
-                    </div>
-                    ${isPriced ? `
-                    <div style="border:0.7pt solid #cbd5e1;padding:2.5mm;border-radius:1mm;">
-                      <div style="font-weight:800;font-size:8pt;color:#0f2942;margin-bottom:1.5mm;">Top 3 รายการมูลค่าสูงสุด</div>
-                      ${m.top3.map((t, i) => `<div style="font-size:7.2pt;margin-bottom:1mm;"><strong>${i + 1}.</strong> ${escHtml(t.desc)} <span style="float:right;font-weight:700;">${fmtNum(t.total)} ฿</span></div>`).join('')}
-                    </div>` : ''}
-                  </div>
-                </div>
-                <div class="bb-warn-box">
-                  <strong>ข้อกำหนดและการตรวจสอบ:</strong> ${m.prof.isDemo ? 'ข้อมูลชุดราคานี้เป็นค่าเริ่มต้น (DEMO) ' : ''}กรุณาตรวจสอบปริมาณงานกับแบบก่อสร้างแผ่น A-01 ถึง S-02 และใช้ราคากลางทางราชการ/ใบเสนอราคาท้องถิ่นประกอบการอนุมัติงบประมาณ
-                </div>
-              </div>
-              ${renderSigBlock(m.proj, '3')}
-            </div>
-            <div class="bb-foot"><span>${escHtml(m.proj.projectName)}</span><span>แผ่นที่ 2 / ${totalPages} (สรุปประมาณราคา ปร.5)</span></div>
-          </div>`;
-
-        // PAGES 3..N: DETAIL (ปร.4)
-        const detailHtmls = detailPages.map((rows, pIdx) => {
-          const pageNo = 3 + pIdx;
-          const isLast = (pIdx === detailPages.length - 1);
-          const bodyRows = rows.map(r => {
-            if (r.type === 'cat') {
-              return `<tr class="bb-cat-row"><td colspan="${isPriced ? 8 : 6}">${CAT_LABELS[r.cat]}</td></tr>`;
-            }
-            if (r.type === 'sub') {
-              if (!isPriced) return '';
-              return `<tr class="bb-sub-row"><td colspan="6" style="text-align:right;">รวมย่อย${CAT_LABELS[r.cat]}</td><td class="bb-num">${fmtNum(m.catTotals[r.cat])}</td><td></td></tr>`;
-            }
-            const it = r.item;
-            return `<tr>
-              <td class="bb-ctr">${escHtml(it.no)}</td>
-              <td>${escHtml(it.desc)}</td>
-              <td class="bb-num">${fmtNum(it.qty)}</td>
-              <td class="bb-ctr">${escHtml(it.unit)}</td>
-              <td class="bb-num">${fmtNum(it.wastePct, 1)}%</td>
-              <td class="bb-num">${fmtNum(it.netQty)}</td>
-              ${isPriced ? `<td class="bb-num">${fmtNum(it.unitPrice)}</td><td class="bb-num">${fmtNum(it.total)}</td>` : ''}
-            </tr>`;
-          }).join('');
-
-          const grandRow = (isLast && isPriced)
-            ? `<tr class="bb-grand-row"><td colspan="6" style="text-align:right;">ยอดรวมสุทธิทั้งโครงการ (รวมปรับพื้นที่/Factor F/VAT)</td><td class="bb-num" colspan="2">${fmtNum(m.grandTotal)} บาท</td></tr>`
-            : '';
-
-          return `
-            <div class="bb-page">
-              <div class="bb-frame">
-                ${renderProjHeader(m, 'รายการประมาณราคา (ปร.4)', pageNo, totalPages, isPriced)}
-                <div class="bb-content">
-                  <table class="bb-table">
-                    <thead>
-                      <tr>
-                        <th style="width:12mm;">ลำดับ</th>
-                        <th>รายการวัสดุ / งานก่อสร้าง</th>
-                        <th style="width:18mm;">ปริมาณตามแบบ</th>
-                        <th style="width:15mm;">หน่วย</th>
-                        <th style="width:14mm;">เผื่อ (%)</th>
-                        <th style="width:18mm;">ปริมาณสุทธิ</th>
-                        ${isPriced ? `<th style="width:22mm;">ราคา/หน่วย</th><th style="width:24mm;">รวมเป็นเงิน (บาท)</th>` : ''}
-                      </tr>
-                    </thead>
-                    <tbody>${bodyRows}${grandRow}</tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="bb-foot"><span>${escHtml(m.proj.projectName)}</span><span>แผ่นที่ ${pageNo} / ${totalPages} (รายการประมาณราคา ปร.4)</span></div>
-            </div>`;
-        });
-
-        return { html: coverHtml + summaryHtml + detailHtmls.join(''), totalPages, model: m };
-      }
-
-      /* 1. Preview Modal */
-      function openPreview() {
-        const res = buildBoqBookHtml();
-        const modal = document.getElementById('boqBookModal');
-        const scroll = document.getElementById('bbModalScroll');
-        const title = document.getElementById('bbModalTitle');
-        scroll.innerHTML = res.html;
-        title.textContent = `ตัวอย่างรูปเล่มประมาณราคา — ${res.totalPages} แผ่น (A4 แนวนอน)`;
-        modal.classList.add('open');
-      }
-
-      /* 2. Vector Print / PDF */
-      function printVector() {
-        const res = buildBoqBookHtml();
-        const root = document.getElementById('boqBookPrintRoot');
-        root.innerHTML = res.html;
-        document.body.classList.add('print-boq-book');
-        window.print();
-        setTimeout(() => {
-          document.body.classList.remove('print-boq-book');
-        }, 700);
-      }
-
-      /* 3. Standalone HTML Report Export */
-      function exportHtml() {
-        const res = buildBoqBookHtml();
-        const styleEl = document.querySelector('style');
-        const css = styleEl ? styleEl.textContent : '';
-        const doc = `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>BOQ Book - ${escHtml(res.model.proj.projectName)}</title>
-<style>${css}
-body{background:#334155;margin:0;padding:16px;display:flex;flex-direction:column;align-items:center;gap:16px;}
-.bb-toolbar{position:sticky;top:8px;z-index:10;background:#0f2942;color:#fff;padding:8px 14px;border-radius:8px;display:flex;gap:10px;align-items:center;}
-@media print{body{background:#fff;padding:0;gap:0;} .bb-toolbar{display:none!important;} @page{size:A4 landscape;margin:0;}}
-</style></head><body>
-<div class="bb-toolbar"><strong>เล่มประมาณราคา A4 แนวนอน (${res.totalPages} แผ่น)</strong><button onclick="window.print()" style="padding:5px 12px;font-weight:700;cursor:pointer;">🖨️ พิมพ์ / บันทึก PDF</button></div>
-${res.html}</body></html>`;
-        const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'BOQ_Book_A4_Landscape.html';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      }
-
-      /* 4. Pure-JS ZIP (STORE method 0) + CRC32 */
-      const CRC_TABLE = (() => {
-        const t = new Uint32Array(256);
-        for (let n = 0; n < 256; n++) {
-          let c = n;
-          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-          t[n] = c >>> 0;
-        }
-        return t;
-      })();
-      function crc32(bytes) {
-        let c = 0xFFFFFFFF;
-        for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
-        return (c ^ 0xFFFFFFFF) >>> 0;
-      }
-      function makeZipStore(files) {
-        const enc = new TextEncoder();
-        const parts = [];
-        const central = [];
-        let offset = 0;
-        files.forEach(f => {
-          const nameB = enc.encode(f.name);
-          const dataB = (typeof f.content === 'string') ? enc.encode(f.content) : f.content;
-          const crc = crc32(dataB);
-          const lfh = new Uint8Array(30 + nameB.length);
-          const dv = new DataView(lfh.buffer);
-          dv.setUint32(0, 0x04034b50, true);
-          dv.setUint16(4, 20, true);
-          dv.setUint16(6, 0x0800, true); // UTF-8
-          dv.setUint16(8, 0, true);      // STORE
-          dv.setUint32(14, crc, true);
-          dv.setUint32(18, dataB.length, true);
-          dv.setUint32(22, dataB.length, true);
-          dv.setUint16(26, nameB.length, true);
-          lfh.set(nameB, 30);
-          parts.push(lfh, dataB);
-
-          const cdh = new Uint8Array(46 + nameB.length);
-          const cdv = new DataView(cdh.buffer);
-          cdv.setUint32(0, 0x02014b50, true);
-          cdv.setUint16(4, 20, true);
-          cdv.setUint16(6, 20, true);
-          cdv.setUint16(8, 0x0800, true);
-          cdv.setUint16(10, 0, true);
-          cdv.setUint32(16, crc, true);
-          cdv.setUint32(20, dataB.length, true);
-          cdv.setUint32(24, dataB.length, true);
-          cdv.setUint16(28, nameB.length, true);
-          cdv.setUint32(42, offset, true);
-          cdh.set(nameB, 46);
-          central.push(cdh);
-          offset += lfh.length + dataB.length;
-        });
-        const cdSize = central.reduce((s, a) => s + a.length, 0);
-        const eocd = new Uint8Array(22);
-        const edv = new DataView(eocd.buffer);
-        edv.setUint32(0, 0x06054b50, true);
-        edv.setUint16(8, files.length, true);
-        edv.setUint16(10, files.length, true);
-        edv.setUint32(12, cdSize, true);
-        edv.setUint32(16, offset, true);
-        return new Blob([...parts, ...central, eocd], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      }
-
-      /* 5. Pure-JS Excel (.xlsx) Export — A4 Landscape + Print_Titles + Live Formulas */
-      function exportExcelXlsx() {
-        const m = getBoqModel();
-        const o = getOptions();
-        const isPriced = o.mode === 'priced';
-        const p = m.proj;
-
-        function cellStr(ref, val, s = 0) {
-          return `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${boqXmlEsc(val)}</t></is></c>`;
-        }
-        function cellNum(ref, val, s = 0) {
-          const v = Number(val);
-          return `<c r="${ref}" s="${s}"><v>${isFinite(v) ? v : 0}</v></c>`;
-        }
-        function cellFormula(ref, formula, cachedVal, s = 0) {
-          const v = Number(cachedVal);
-          return `<c r="${ref}" s="${s}"><f>${boqXmlEsc(formula)}</f><v>${isFinite(v) ? v : 0}</v></c>`;
-        }
-
-        const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>
-  <fonts count="4">
-    <font><sz val="11"/><name val="Sarabun"/></font>
-    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Sarabun"/></font>
-    <font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Sarabun"/></font>
-    <font><b/><sz val="11"/><color rgb="FF0F2942"/><name val="Sarabun"/></font>
-  </fonts>
-  <fills count="5">
-    <fill><patternFill patternType="none"/></fill>
-    <fill><patternFill patternType="gray125"/></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FF0F2942"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/></patternFill></fill>
-  </fills>
-  <borders count="2">
-    <border><left/><right/><top/><bottom/><diagonal/></border>
-    <border>
-      <left style="thin"><color rgb="FF94A3B8"/></left>
-      <right style="thin"><color rgb="FF94A3B8"/></right>
-      <top style="thin"><color rgb="FF94A3B8"/></top>
-      <bottom style="thin"><color rgb="FF94A3B8"/></bottom>
-      <diagonal/>
-    </border>
-  </borders>
-  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-  <cellXfs count="7">
-    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
-    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
-    <xf numFmtId="164" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-  </cellXfs>
-</styleSheet>`;
-
-        // Sheet 1: ปกรูปเล่ม
-        const s1Rows = [
-          `<row r="1" ht="34" customHeight="1">${cellStr('A1', (isPriced ? 'ใบประมาณราคาค่าก่อสร้าง (BOQ)' : 'บัญชีแสดงปริมาณวัสดุ (ไม่รวมราคา)') + ' — ' + p.projectName, 2)}</row>`,
-          `<row r="2">${cellStr('A2', 'หน่วยงานเจ้าของโครงการ', 5)}${cellStr('B2', p.org, 3)}</row>`,
-          `<row r="3">${cellStr('A3', 'เจ้าของโครงการ', 5)}${cellStr('B3', p.owner, 3)}</row>`,
-          `<row r="4">${cellStr('A4', 'สถานที่ก่อสร้าง', 5)}${cellStr('B4', p.location, 3)}</row>`,
-          `<row r="5">${cellStr('A5', 'ชุดราคาอ้างอิง', 5)}${cellStr('B5', m.prof.name + (m.prof.area ? ' (' + m.prof.area + ')' : ''), 3)}</row>`,
-          `<row r="6">${cellStr('A6', 'วันที่จัดทำ', 5)}${cellStr('B6', p.date, 3)}</row>`,
-          `<row r="8">${cellStr('A8', 'วงเงินงบประมาณ (Budget Cap)', 1)}${cellStr('B8', 'ยอดรวมสุทธิ', 1)}${cellStr('C8', 'เฉลี่ย/ตร.ม. (36 ตร.ม.)', 1)}${cellStr('D8', 'คงเหลือ / เกินงบ', 1)}</row>`,
-          `<row r="9">${cellNum('A9', m.budgetCap, 4)}${cellFormula('B9', "'สรุปประมาณราคา'!D16", m.grandTotal, 6)}${cellFormula('C9', "B9/36", m.perSqm, 4)}${cellFormula('D9', "A9-B9", m.diffBudget, 4)}</row>`
-        ].join('');
-        const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews>
-  <cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="4" width="26" customWidth="1"/></cols>
-  <sheetData>${s1Rows}</sheetData>
-  <mergeCells count="1"><mergeCell ref="A1:D1"/></mergeCells>
-  <pageMargins left="0.3" right="0.3" top="0.35" bottom="0.4" header="0.15" footer="0.2"/>
-  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>
-</worksheet>`;
-
-        // Sheet 3: รายการประมาณราคา (ปร.4) — build first so we know exact row refs for Summary
-        const dRows = [
-          `<row r="1" ht="24" customHeight="1">${cellStr('A1', 'รายการประมาณราคา (ปร.4) — ' + p.projectName, 2)}</row>`,
-          `<row r="2">${cellStr('A2', 'เจ้าของโครงการ:', 5)}${cellStr('B2', p.owner, 3)}${cellStr('E2', 'สถานที่:', 5)}${cellStr('F2', p.location, 3)}</row>`,
-          `<row r="3">${cellStr('A3', 'ชุดราคาอ้างอิง:', 5)}${cellStr('B3', m.prof.name, 3)}${cellStr('E3', 'วันที่จัดทำ:', 5)}${cellStr('F3', p.date, 3)}</row>`,
-          `<row r="4">${cellStr('A4', 'โหมดเอกสาร:', 5)}${cellStr('B4', isPriced ? 'รวมราคาวัสดุ (BOQ)' : 'ไม่รวมราคา (ยื่นขออนุญาตฯ)', 3)}${cellStr('E4', 'พื้นที่อาคาร:', 5)}${cellStr('F4', '36.00 ตร.ม.', 3)}</row>`,
-          `<row r="5"></row>`,
-          `<row r="6" ht="22" customHeight="1">${cellStr('A6', 'ลำดับ', 1)}${cellStr('B6', 'รายการวัสดุ / งานก่อสร้าง', 1)}${cellStr('C6', 'หมวด', 1)}${cellStr('D6', 'ปริมาณตามแบบ', 1)}${cellStr('E6', 'เผื่อ (%)', 1)}${cellStr('F6', 'ปริมาณสุทธิ', 1)}${cellStr('G6', 'หน่วย', 1)}${cellStr('H6', 'ราคา/หน่วย', 1)}${cellStr('I6', 'รวมเป็นเงิน (บาท)', 1)}</row>`
-        ];
-        let rNo = 7;
-        const catRanges = {};
-        CAT_ORDER.forEach(c => {
-          const catItems = m.items.filter(it => it.cat === c);
-          if (!catItems.length) return;
-          dRows.push(`<row r="${rNo}">${cellStr('A' + rNo, CAT_LABELS[c], 5)}</row>`);
-          rNo++;
-          const startR = rNo;
-          catItems.forEach(it => {
-            dRows.push(`<row r="${rNo}">` +
-              cellStr('A' + rNo, it.no, 3) +
-              cellStr('B' + rNo, it.desc, 3) +
-              cellStr('C' + rNo, it.cat, 3) +
-              cellNum('D' + rNo, it.qty, 4) +
-              cellNum('E' + rNo, it.wastePct, 4) +
-              cellFormula('F' + rNo, `D${rNo}*(1+E${rNo}/100)`, it.netQty, 4) +
-              cellStr('G' + rNo, it.unit, 3) +
-              cellNum('H' + rNo, isPriced ? it.unitPrice : 0, 4) +
-              cellFormula('I' + rNo, `F${rNo}*H${rNo}`, isPriced ? it.total : 0, 4) +
-            `</row>`);
-            rNo++;
-          });
-          const endR = rNo - 1;
-          catRanges[c] = `I${startR}:I${endR}`;
-          dRows.push(`<row r="${rNo}">${cellStr('B' + rNo, 'รวมย่อย ' + CAT_LABELS[c], 5)}${cellFormula('I' + rNo, `SUM(I${startR}:I${endR})`, isPriced ? m.catTotals[c] : 0, 6)}</row>`);
-          rNo++;
-        });
-        const sheet3Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <cols>
-    <col min="1" max="1" width="10" customWidth="1"/>
-    <col min="2" max="2" width="46" customWidth="1"/>
-    <col min="3" max="3" width="8" customWidth="1"/>
-    <col min="4" max="6" width="14" customWidth="1"/>
-    <col min="7" max="7" width="11" customWidth="1"/>
-    <col min="8" max="9" width="16" customWidth="1"/>
-  </cols>
-  <sheetData>${dRows.join('')}</sheetData>
-  <mergeCells count="1"><mergeCell ref="A1:I1"/></mergeCells>
-  <printOptions horizontalCentered="1"/>
-  <pageMargins left="0.3" right="0.3" top="0.35" bottom="0.45" header="0.15" footer="0.2"/>
-  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
-  <headerFooter>
-    <oddFooter>&amp;L${boqXmlEsc(p.projectName)}&amp;Cแผ่นที่ &amp;P / &amp;N&amp;Rวันที่ &amp;D</oddFooter>
-  </headerFooter>
-</worksheet>`;
-
-        // Sheet 2: สรุปประมาณราคา (ปร.5)
-        const s2Rows = [
-          `<row r="1" ht="24" customHeight="1">${cellStr('A1', 'สรุปประมาณราคา (ปร.5) — ' + p.projectName, 2)}</row>`,
-          `<row r="2">${cellStr('A2', 'เจ้าของโครงการ:', 5)}${cellStr('B2', p.owner, 3)}${cellStr('C2', 'สถานที่:', 5)}${cellStr('D2', p.location, 3)}</row>`,
-          `<row r="3">${cellStr('A3', 'ชุดราคาอ้างอิง:', 5)}${cellStr('B3', m.prof.name, 3)}${cellStr('C3', 'วันที่จัดทำ:', 5)}${cellStr('D3', p.date, 3)}</row>`,
-          `<row r="4">${cellStr('A4', 'วงเงินงบประมาณ:', 5)}${cellNum('B4', m.budgetCap, 4)}${cellStr('C4', 'พื้นที่ใช้สอย:', 5)}${cellStr('D4', '36.00 ตร.ม.', 3)}</row>`,
-          `<row r="5" ht="22" customHeight="1">${cellStr('A5', 'ลำดับ', 1)}${cellStr('B5', 'หมวดงานก่อสร้าง', 1)}${cellStr('C5', 'จำนวนรายการ', 1)}${cellStr('D5', 'รวมเป็นเงิน (บาท)', 1)}</row>`
-        ];
-        CAT_ORDER.forEach((c, i) => {
-          const r = 6 + i;
-          const cnt = m.items.filter(it => it.cat === c).length;
-          const formula = catRanges[c] ? `SUM('รายการประมาณราคา'!${catRanges[c]})` : '0';
-          s2Rows.push(`<row r="${r}">${cellNum('A' + r, i + 1, 3)}${cellStr('B' + r, CAT_LABELS[c], 3)}${cellNum('C' + r, cnt, 3)}${cellFormula('D' + r, formula, isPriced ? m.catTotals[c] : 0, 4)}</row>`);
-        });
-        s2Rows.push(`<row r="11">${cellStr('B11', 'รวมค่างานต้นทุน (5 หมวด)', 5)}${cellFormula('D11', 'SUM(D6:D10)', isPriced ? m.matSubtotal : 0, 6)}</row>`);
-        s2Rows.push(`<row r="12">${cellStr('B12', `ปรับราคาพื้นที่ (${m.areaAdjPct}%)`, 3)}${cellFormula('D12', `D11*${m.areaAdjPct}/100`, isPriced ? m.adjAmount : 0, 4)}</row>`);
-        s2Rows.push(`<row r="13">${cellStr('B13', 'ค่าขนส่ง / ค่าแรงดำเนินการ', 3)}${cellNum('D13', isPriced ? (m.transportCost + m.laborCost) : 0, 4)}</row>`);
-        s2Rows.push(`<row r="14">${cellStr('B14', `ยอดหลังคูณ Factor F (${m.factorF})`, 3)}${cellFormula('D14', `(D11+D12+D13)*${m.factorF}`, isPriced ? m.afterFF : 0, 4)}</row>`);
-        s2Rows.push(`<row r="15">${cellStr('B15', `ภาษีมูลค่าเพิ่ม VAT (${m.vatPct}%)`, 3)}${cellFormula('D15', `D14*${m.vatPct}/100`, isPriced ? m.vatAmount : 0, 4)}</row>`);
-        s2Rows.push(`<row r="16">${cellStr('B16', 'ยอดรวมสุทธิทั้งโครงการ', 5)}${cellFormula('D16', 'D14+D15', isPriced ? m.grandTotal : 0, 6)}</row>`);
-        s2Rows.push(`<row r="17">${cellStr('B17', 'สถานะงบประมาณ', 5)}${cellFormula('D17', 'IF(B4-D16>=0,"อยู่ในงบ","เกินงบ")', m.diffBudget >= 0 ? 0 : 1, 3)}</row>`);
-
-        const sheet2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <cols>
-    <col min="1" max="1" width="10" customWidth="1"/>
-    <col min="2" max="2" width="42" customWidth="1"/>
-    <col min="3" max="3" width="16" customWidth="1"/>
-    <col min="4" max="4" width="22" customWidth="1"/>
-  </cols>
-  <sheetData>${s2Rows.join('')}</sheetData>
-  <mergeCells count="1"><mergeCell ref="A1:D1"/></mergeCells>
-  <printOptions horizontalCentered="1"/>
-  <pageMargins left="0.3" right="0.3" top="0.35" bottom="0.45" header="0.15" footer="0.2"/>
-  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>
-</worksheet>`;
-
-        const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-  <sheets>
-    <sheet name="ปกรูปเล่ม" sheetId="1" r:id="rId1"/>
-    <sheet name="สรุปประมาณราคา" sheetId="2" r:id="rId2"/>
-    <sheet name="รายการประมาณราคา" sheetId="3" r:id="rId3"/>
-  </sheets>
-  <definedNames>
-    <definedName name="_xlnm.Print_Titles" localSheetId="1">'สรุปประมาณราคา'!$1:$5</definedName>
-    <definedName name="_xlnm.Print_Titles" localSheetId="2">'รายการประมาณราคา'!$1:$6</definedName>
-  </definedNames>
-  <calcPr fullCalcOnLoad="1"/>
-</workbook>`;
-
-        const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
-  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
-  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
-  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-</Relationships>`;
-
-        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
-</Relationships>`;
-
-        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
-  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-</Types>`;
-
-        const blob = makeZipStore([
-          { name: '[Content_Types].xml', content: contentTypesXml },
-          { name: '_rels/.rels', content: rootRelsXml },
-          { name: 'xl/workbook.xml', content: workbookXml },
-          { name: 'xl/_rels/workbook.xml.rels', content: wbRelsXml },
-          { name: 'xl/styles.xml', content: stylesXml },
-          { name: 'xl/worksheets/sheet1.xml', content: sheet1Xml },
-          { name: 'xl/worksheets/sheet2.xml', content: sheet2Xml },
-          { name: 'xl/worksheets/sheet3.xml', content: sheet3Xml }
-        ]);
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `BOQ_Book_A4_${isPriced ? 'Priced' : 'Unpriced'}.xlsx`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      }
-
-      /* 6. Direct PDF 1.4 Export (Pure-JS Canvas → JPEG → PDF 1.4 A4 Landscape) */
-      async function exportPdfDirect() {
-        const res = buildBoqBookHtml();
-        // Wrap rendered pages as SVG foreignObject onto high-res A4 landscape canvas (1754x1240 ~ 150 DPI)
-        const W = 1754, H = 1240;
-        const tmp = document.createElement('div');
-        tmp.style.cssText = 'position:fixed;left:-99999px;top:0;width:297mm;';
-        tmp.innerHTML = res.html;
-        document.body.appendChild(tmp);
-        const pageEls = Array.from(tmp.querySelectorAll('.bb-page'));
-        const jpegPages = [];
-        try {
-          for (const el of pageEls) {
-            const canvas = document.createElement('canvas');
-            canvas.width = W; canvas.height = H;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, W, H);
-            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-              <foreignObject width="100%" height="100%">
-                <div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;overflow:hidden;font-family:Sarabun,sans-serif;background:#fff;">
-                  <style>
-                    .bb-page{width:100%!important;height:100%!important;box-sizing:border-box;}
-                    ${document.querySelector('style') ? document.querySelector('style').textContent : ''}
-                  </style>
-                  ${el.outerHTML}
-                </div>
-              </foreignObject>
-            </svg>`;
-            const img = new Image();
-            await new Promise((resolve, reject) => {
-              img.onload = resolve;
-              img.onerror = reject;
-              img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-            });
-            ctx.drawImage(img, 0, 0, W, H);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-            const bin = atob(dataUrl.split(',')[1]);
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-            jpegPages.push({ bytes, w: W, h: H });
-          }
-        } catch (err) {
-          document.body.removeChild(tmp);
-          alert('เบราว์เซอร์บล็อกการแปลง Canvas เป็น PDF โดยตรง — ระบบจะเปิดหน้า Print / Save as PDF (Vector) ให้แทนครับ');
-          printVector();
-          return;
-        }
-        document.body.removeChild(tmp);
-
-        // Assemble minimal valid PDF 1.4 (A4 Landscape: 841.89 x 595.28 pt)
-        const enc = new TextEncoder();
-        const chunks = [];
-        const offsets = [0];
-        let pos = 0;
-        const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
-        const pushBytes = (b) => { chunks.push(b); pos += b.length; };
-
-        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
-        const n = jpegPages.length;
-        // Obj 1: Catalog, Obj 2: Pages
-        const pageObjIds = [];
-        for (let i = 0; i < n; i++) pageObjIds.push(3 + i * 3);
-
-        offsets.push(pos);
-        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-
-        offsets.push(pos);
-        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => id + ' 0 R').join(' ')}] /Count ${n} >>\nendobj\n`);
-
-        for (let i = 0; i < n; i++) {
-          const pId = 3 + i * 3;
-          const imgId = pId + 1;
-          const cntId = pId + 2;
-          const jp = jpegPages[i];
-
-          offsets.push(pos);
-          pushStr(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${cntId} 0 R >>\nendobj\n`);
-
-          offsets.push(pos);
-          pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${jp.w} /Height ${jp.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jp.bytes.length} >>\nstream\n`);
-          pushBytes(jp.bytes);
-          pushStr('\nendstream\nendobj\n');
-
-          const stream = `q 841.89 0 0 595.28 0 0 cm /Im0 Do Q`;
-          offsets.push(pos);
-          pushStr(`${cntId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`);
-        }
-
-        const xrefPos = pos;
-        pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
-        for (let i = 1; i < offsets.length; i++) {
-          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
-        }
-        pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
-
-        const blob = new Blob(chunks, { type: 'application/pdf' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'BOQ_Book_A4_Landscape.pdf';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      }
-
-      // Wire buttons
-      const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
-      bind('btnBbPreview', openPreview);
-      bind('btnBbPrintVector', printVector);
-      bind('btnBbExportPdf', exportPdfDirect);
-      bind('btnBbExportXlsx', exportExcelXlsx);
-      bind('btnBbExportHtml', exportHtml);
-      bind('btnBbModalPrint', printVector);
-      bind('btnBbModalPdf', exportPdfDirect);
-      bind('btnBbModalXlsx', exportExcelXlsx);
-      bind('btnBbModalClose', () => document.getElementById('boqBookModal').classList.remove('open'));
     })();
   </script>
 
