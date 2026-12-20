@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>HOME-85K_v10 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
+  <title>HOME-85K_v12 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2119,7 +2119,7 @@
   <!-- Top Navigation & Export Toolbar -->
   <header class="toolbar">
     <div class="toolbar-brand">
-      <div class="toolbar-title">HOME-85K_v10 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
+      <div class="toolbar-title">HOME-85K_v12 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
       <div class="toolbar-sub">ต้นฉบับคงฟังก์ชันเดิม | วงเงินค่าวัสดุเป้าหมาย ≤ 85,000 บาท | ตรวจสอบแบบและ BOQ ก่อนใช้งานจริง</div>
     </div>
 
@@ -6063,16 +6063,17 @@
         }
       });
 
-      // Mouse wheel zoom on #locateCanvas (allow Ctrl/Cmd+wheel for browser page zoom)
-      let locWheelTimer = null;
+      // Instant Mouse wheel zoom on #locateCanvas (allow Ctrl/Cmd+wheel for browser page zoom)
+      let locWheelCooldown = 0;
       canvas.addEventListener('wheel', (e) => {
         if (e.ctrlKey || e.metaKey) return;
         e.preventDefault();
-        clearTimeout(locWheelTimer);
-        locWheelTimer = setTimeout(() => {
-          const curZ = scaleToZoom(locateState.scale, locateState.basemap);
-          setLocateZoom(curZ + (e.deltaY < 0 ? 1 : -1));
-        }, 60);
+        const now = Date.now();
+        if (now - locWheelCooldown < 90) return;
+        locWheelCooldown = now;
+        const curZ = scaleToZoom(locateState.scale, locateState.basemap);
+        const delta = e.deltaY < 0 ? 1 : -1;
+        setLocateZoom(curZ + delta);
       }, { passive: false });
 
       // 2-finger Pinch-to-Zoom & 1-finger touch drag/draw on #locateCanvas (Tablet / Mobile)
@@ -10061,7 +10062,7 @@ ${res.html}</body></html>`;
       bind('btnBbModalClose', () => document.getElementById('boqBookModal').classList.remove('open'));
     })();
 
-    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v10)
+    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v12)
     (function initQuickGpsButtons() {
       const btnPkQuick = document.getElementById('btnPickerGpsQuick');
       const btnPkOrig = document.getElementById('btnPickerUseGps');
@@ -10093,6 +10094,55 @@ ${res.html}</body></html>`;
             },
             { enableHighAccuracy: true, timeout: 10000 }
           );
+        });
+      }
+
+      // Enable click-and-drag panning on #locateCanvas when tool === 'select' and not dragging callout/shape
+      const locCanvas = document.getElementById('locateCanvas');
+      if (locCanvas) {
+        let isPanningMap = false;
+        let panMoved = false;
+        let panLastX = 0;
+        let panLastY = 0;
+
+        locCanvas.addEventListener('mousedown', (e) => {
+          if (locateState.tool !== 'select') return;
+          if (locateState.draggingCallout || locateState.draggingIdx >= 0) return;
+          isPanningMap = true;
+          panMoved = false;
+          panLastX = e.clientX;
+          panLastY = e.clientY;
+          locCanvas.style.cursor = 'grabbing';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isPanningMap) return;
+          const dx = e.clientX - panLastX;
+          const dy = e.clientY - panLastY;
+          if (Math.hypot(dx, dy) > 2) panMoved = true;
+          panLastX = e.clientX;
+          panLastY = e.clientY;
+          const z = scaleToZoom(locateState.scale, locateState.basemap);
+          const mpp = metersPerPixel(locateState.lat, z);
+          const mPerDegLat = 111320;
+          const mPerDegLng = 111320 * Math.cos((locateState.lat * Math.PI) / 180);
+          locateState.lng = Math.max(-180, Math.min(180, locateState.lng - (dx * mpp) / mPerDegLng));
+          locateState.lat = Math.max(-85, Math.min(85, locateState.lat + (dy * mpp) / mPerDegLat));
+          const latEl = document.getElementById('locLat');
+          const lngEl = document.getElementById('locLng');
+          if (latEl) latEl.value = locateState.lat.toFixed(6);
+          if (lngEl) lngEl.value = locateState.lng.toFixed(6);
+          updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
+          renderLocateMap();
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (!isPanningMap) return;
+          isPanningMap = false;
+          locCanvas.style.cursor = locateState.tool === 'select' ? 'grab' : 'crosshair';
+          if (panMoved) {
+            loadLocateTiles();
+          }
         });
       }
     })();
