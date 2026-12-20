@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>HOME-85K_v13 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
+  <title>HOME-85K_v14 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2119,7 +2119,7 @@
   <!-- Top Navigation & Export Toolbar -->
   <header class="toolbar">
     <div class="toolbar-brand">
-      <div class="toolbar-title">HOME-85K_v13 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
+      <div class="toolbar-title">HOME-85K_v14 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
       <div class="toolbar-sub">ต้นฉบับคงฟังก์ชันเดิม | วงเงินค่าวัสดุเป้าหมาย ≤ 85,000 บาท | ตรวจสอบแบบและ BOQ ก่อนใช้งานจริง</div>
     </div>
 
@@ -8038,7 +8038,7 @@
       });
 
       // Clear Center / Clear All Points
-      const _btnClrCtr = document.getElementById('btnPickerClearCenter'); if (_btnClrCtr) _btnClrCtr.addEventListener('click', () => {
+      const _btnClrCtr = document.getElementById('btnPickerClearCenter'); if (_btnClrCtr) { _btnClrCtr.addEventListener('click', () => {
         if (pickerState.locked) return;
         pickerState.hasCenter = false;
         locateState.hasConfirmedSite = false;
@@ -10105,7 +10105,7 @@ ${res.html}</body></html>`;
       bind('btnBbModalClose', () => document.getElementById('boqBookModal').classList.remove('open'));
     })();
 
-    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v13)
+    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v14)
     (function initQuickGpsButtons() {
       const btnPkQuick = document.getElementById('btnPickerGpsQuick');
       const btnPkOrig = document.getElementById('btnPickerUseGps');
