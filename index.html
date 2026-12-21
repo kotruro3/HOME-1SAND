@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>HOME-85K_v14 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
+  <title>HOME-85K_v14+ | ระบบสร้างแบบก่อสร้าง (เพิ่มแบบขยายห้องน้ำ A-03 & มิติอาคาร กว้าง×ยาว×สูง) ≤ 85,000 ฿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2904,9 +2904,10 @@
   <section class="app-panel active" id="panel-drawings">
     <div class="sub-toolbar">
       <nav class="sheet-nav" aria-label="เลือกแผ่นแบบก่อสร้าง">
-        <button class="nav-btn active" data-target="all">แสดงทุกแผ่น (7)</button>
+        <button class="nav-btn active" data-target="all">แสดงทุกแผ่น (8)</button>
         <button class="nav-btn" data-target="sheet-a01">A-01 แปลนพื้น</button>
         <button class="nav-btn" data-target="sheet-a02">A-02 รูปด้าน/รูปตัด</button>
+        <button class="nav-btn" data-target="sheet-a03">A-03 แบบขยายห้องน้ำ</button>
         <button class="nav-btn" data-target="sheet-s01">S-01 โครงสร้าง คสล.</button>
         <button class="nav-btn" data-target="sheet-s02">S-02 โครงหลังคาเหล็ก</button>
         <button class="nav-btn" data-target="sheet-q01">Q-01 วัสดุ (STR/ARC)</button>
@@ -3094,6 +3095,30 @@
                 <line x1="97" y1="130" x2="111" y2="130"/><line x1="97" y1="334" x2="111" y2="334"/><line x1="97" y1="538" x2="111" y2="538"/>
                 <text x="95" y="232" text-anchor="middle" stroke="none" transform="rotate(-90 95 232)">3.00 ม.</text>
                 <text x="95" y="436" text-anchor="middle" stroke="none" transform="rotate(-90 95 436)">3.00 ม.</text>
+                <!-- Top Overall Width & Eaves Dimensions -->
+                <line x1="140" y1="90" x2="548" y2="90" stroke="#1d4ed8" stroke-width="1.3"/>
+                <line x1="140" y1="84" x2="140" y2="96" stroke="#1d4ed8"/><line x1="548" y1="84" x2="548" y2="96" stroke="#1d4ed8"/>
+                <text x="344" y="84" text-anchor="middle" stroke="none" fill="#1d4ed8" font-size="14.5">กว้างตัวอาคาร 6.00 ม.</text>
+                <line x1="85.6" y1="68" x2="602.4" y2="68" stroke="#475569" stroke-width="1.2"/>
+                <line x1="85.6" y1="62" x2="85.6" y2="74" stroke="#475569"/><line x1="602.4" y1="62" x2="602.4" y2="74" stroke="#475569"/>
+                <text x="344" y="63" text-anchor="middle" stroke="none" fill="#475569" font-size="13.5">กว้างรวมชายคา 7.60 ม. (ยื่นข้างละ 0.80 ม.)</text>
+
+                <!-- Left Overall Length Dimension -->
+                <line x1="76" y1="130" x2="76" y2="538" stroke="#1d4ed8" stroke-width="1.3"/>
+                <line x1="70" y1="130" x2="82" y2="130" stroke="#1d4ed8"/><line x1="70" y1="538" x2="82" y2="538" stroke="#1d4ed8"/>
+                <text x="68" y="334" text-anchor="middle" stroke="none" fill="#1d4ed8" font-size="14.5" transform="rotate(-90 68 334)">ยาวรวม 6.00 ม.</text>
+
+                <!-- Right Side Length & Eaves Dimension -->
+                <line x1="586" y1="130" x2="586" y2="538" stroke="#111827" stroke-width="1.3"/>
+                <line x1="580" y1="130" x2="592" y2="130"/><line x1="580" y1="334" x2="592" y2="334"/><line x1="580" y1="538" x2="592" y2="538"/>
+                <text x="602" y="232" text-anchor="middle" stroke="none" font-size="13.5" transform="rotate(-90 602 232)">3.00 ม.</text>
+                <text x="602" y="436" text-anchor="middle" stroke="none" font-size="13.5" transform="rotate(-90 602 436)">3.00 ม.</text>
+
+                <!-- Bathroom Inner Sub-Dimensions (1.80 x 2.00 m) -->
+                <line x1="140" y1="252" x2="262.4" y2="252" stroke="#0369a1" stroke-width="1.1"/>
+                <text x="201" y="248" text-anchor="middle" stroke="none" fill="#0369a1" font-size="12.5">1.80 ม.</text>
+                <line x1="274" y1="130" x2="274" y2="266" stroke="#0369a1" stroke-width="1.1"/>
+                <text x="285" y="198" text-anchor="middle" stroke="none" fill="#0369a1" font-size="12.5" transform="rotate(-90 285 198)">2.00 ม.</text>
               </g>
 
               <!-- Plan Main Title -->
@@ -3213,6 +3238,25 @@
                   <text x="428" y="142">หัวเสาหน้า +3.30</text>
                 </g>
 
+                                <!-- Front Elevation Width & Height Dimensions -->
+                <g stroke="#1d4ed8" stroke-width="1.2" font-family="Sarabun, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">
+                  <!-- Total Width 6.00m -->
+                  <line x1="95" y1="306" x2="371" y2="306"/>
+                  <line x1="95" y1="301" x2="95" y2="311"/><line x1="233" y1="301" x2="233" y2="311"/><line x1="371" y1="301" x2="371" y2="311"/>
+                  <text x="164" y="302" text-anchor="middle" stroke="none">3.00 ม.</text>
+                  <text x="302" y="302" text-anchor="middle" stroke="none">3.00 ม.</text>
+                  <!-- Roof Eaves Width 7.60m -->
+                  <line x1="58.2" y1="112" x2="407.8" y2="112" stroke="#475569"/>
+                  <line x1="58.2" y1="107" x2="58.2" y2="117" stroke="#475569"/><line x1="407.8" y1="107" x2="407.8" y2="117" stroke="#475569"/>
+                  <text x="233" y="107" text-anchor="middle" stroke="none" fill="#475569">กว้างรวมชายคา 7.60 ม.</text>
+                  <!-- Total Height 3.30m (Left side) -->
+                  <line x1="72" y1="138.2" x2="72" y2="290"/>
+                  <line x1="67" y1="138.2" x2="77" y2="138.2"/><line x1="67" y1="276.2" x2="77" y2="276.2"/><line x1="67" y1="290" x2="77" y2="290"/>
+                  <text x="64" y="210" text-anchor="middle" stroke="none" transform="rotate(-90 64 210)">สูง 3.00 ม. (รวม 3.30 ม.)</text>
+                  <!-- Parapet Height 0.90m -->
+                  <line x1="115" y1="234.8" x2="115" y2="276.2" stroke="#0f766e"/>
+                  <text x="122" y="260" stroke="none" fill="#0f766e" font-size="11.5">กันตก 0.90 ม.</text>
+                </g>
                 <text x="233" y="330" font-size="20" font-weight="700" text-anchor="middle" fill="#0f172a">รูปด้านหน้า (มาตราส่วน 1 : 75)</text>
               </g>
 
@@ -3231,6 +3275,19 @@
 
                 <text x="713" y="110" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">หลังคาเมทัลชีท 0.35 มม. + ฉนวน PE 5 มม. (ลาดหน้า→หลัง)</text>
                 <text x="860" y="168" font-size="14" font-weight="600" fill="#334155">หลัง +2.90</text>
+                                <!-- Right Elevation Length & Height Dimensions -->
+                <g stroke="#1d4ed8" stroke-width="1.2" font-family="Sarabun, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">
+                  <line x1="575" y1="306" x2="851" y2="306"/>
+                  <line x1="575" y1="301" x2="575" y2="311"/><line x1="851" y1="301" x2="851" y2="311"/>
+                  <text x="713" y="302" text-anchor="middle" stroke="none">ยาวตัวอาคาร 6.00 ม.</text>
+                  <line x1="538.2" y1="119" x2="887.8" y2="119" stroke="#475569"/>
+                  <text x="713" y="114" text-anchor="middle" stroke="none" fill="#475569">ยาวรวมชายคา 7.60 ม.</text>
+                  <!-- Front & Rear Heights -->
+                  <line x1="556" y1="138.2" x2="556" y2="290"/>
+                  <text x="548" y="214" text-anchor="middle" stroke="none" transform="rotate(-90 548 214)">หน้า +3.30 ม.</text>
+                  <line x1="868" y1="156.6" x2="868" y2="290"/>
+                  <text x="880" y="222" text-anchor="middle" stroke="none" transform="rotate(-90 880 222)">หลัง +2.90 ม.</text>
+                </g>
                 <text x="713" y="330" font-size="20" font-weight="700" text-anchor="middle" fill="#0f172a">รูปด้านขวา (มาตราส่วน 1 : 75)</text>
               </g>
 
@@ -3299,6 +3356,180 @@
     </section>
 
     <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- SHEET 2B: A-03 BATHROOM DETAIL PLAN & SECTION B-B (แบบขยายห้องน้ำ)     -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-a03" data-sheet="A-03">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แบบขยายห้องน้ำ แปลนขยายและรูปตัด B-B มาตราส่วน 1:25">
+              <defs>
+                <marker id="bathArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+                </marker>
+                <marker id="dimTick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <line x1="0" y1="10" x2="10" y2="0" stroke="#111827" stroke-width="2"/>
+                </marker>
+              </defs>
+
+              <!-- ================= LEFT: BATHROOM ENLARGED PLAN (1.80 x 2.00 m, Scale 1:25 -> 1m = 140px) ================= -->
+              <!-- Origin: ox=120, oy=110 | W = 252px (1.80m), H = 280px (2.00m) -->
+              <g id="bathPlan">
+                <!-- Floor Tile Area (40x40cm non-slip grid) -->
+                <rect x="120" y="110" width="252" height="280" fill="#e0f2fe" stroke="none"/>
+                <g stroke="#bae6fd" stroke-width="1">
+                  <line x1="176" y1="110" x2="176" y2="390"/><line x1="232" y1="110" x2="232" y2="390"/>
+                  <line x1="288" y1="110" x2="288" y2="390"/><line x1="344" y1="110" x2="344" y2="390"/>
+                  <line x1="120" y1="166" x2="372" y2="166"/><line x1="120" y1="222" x2="372" y2="222"/>
+                  <line x1="120" y1="278" x2="372" y2="278"/><line x1="120" y1="334" x2="372" y2="334"/>
+                </g>
+
+                <!-- Wet Zone / Shower Curb (0.90 x 0.90m top-left) -->
+                <rect x="120" y="110" width="126" height="126" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="183" y="148" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">โซนอาบน้ำ</text>
+
+                <!-- Floor Drain FD (Ø2" with slope arrows) -->
+                <rect x="140" y="182" width="18" height="18" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <line x1="143" y1="185" x2="155" y2="197" stroke="#0f172a" stroke-width="1.2"/>
+                <line x1="155" y1="185" x2="143" y2="197" stroke="#0f172a" stroke-width="1.2"/>
+                <text x="149" y="216" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">FD (Ø2")</text>
+                <!-- Slope lines 1:50 toward FD -->
+                <line x1="230" y1="126" x2="162" y2="180" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#bathArr)"/>
+                <text x="208" y="170" font-size="11" font-weight="600" fill="#0369a1" text-anchor="middle">ลาด 1:50</text>
+
+                <!-- Shower Head & Valve -->
+                <circle cx="128" cy="148" r="5" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+                <line x1="120" y1="148" x2="142" y2="148" stroke="#0f172a" stroke-width="2.5"/>
+                <text x="150" y="132" font-size="11.5" font-weight="600" fill="#0f172a">ฝักบัว H=1.90ม.</text>
+
+                <!-- Toilet / Water Closet (WC) at Top-Right -->
+                <rect x="275" y="114" width="60" height="24" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <ellipse cx="305" cy="166" rx="22" ry="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <ellipse cx="305" cy="166" rx="14" ry="20" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+                <text x="305" y="216" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">โถสุขภัณฑ์ (WC)</text>
+                <!-- Bidet Spray -->
+                <circle cx="352" cy="150" r="4" fill="#0284c7"/>
+                <text x="348" y="138" font-size="10.5" font-weight="600" fill="#0369a1" text-anchor="end">สายชำระ</text>
+
+                <!-- Sink / Wash Basin on Left Wall -->
+                <rect x="122" y="274" width="38" height="58" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="141" cy="303" r="6" fill="#94a3b8"/>
+                <text x="168" y="302" font-size="12" font-weight="700" fill="#0f172a">อ่างล้างหน้า</text>
+                <text x="168" y="317" font-size="11" fill="#475569">สูง +0.80 ม.</text>
+
+                <!-- Solid Brick Walls (10cm = 14px) -->
+                <g stroke="#111827" stroke-width="10" stroke-linecap="square">
+                  <line x1="120" y1="110" x2="372" y2="110"/>
+                  <line x1="120" y1="110" x2="120" y2="390"/>
+                  <line x1="372" y1="110" x2="372" y2="390"/>
+                  <line x1="120" y1="390" x2="372" y2="390"/>
+                </g>
+
+                <!-- Ventilation Block V1 (Rear wall) -->
+                <rect x="200" y="103" width="56" height="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+                <text x="228" y="96" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">ช่องลม V1 (4 ก้อน)</text>
+
+                <!-- Door D2 (0.70m = 98px) at Bottom-Right -->
+                <line x1="252" y1="390" x2="350" y2="390" stroke="#ffffff" stroke-width="12"/>
+                <line x1="252" y1="390" x2="252" y2="292" stroke="#1d4ed8" stroke-width="3.2"/>
+                <path d="M 252 292 A 98 98 0 0 1 350 390" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5,3"/>
+                <text x="302" y="346" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">D2 (0.70×1.80)</text>
+
+                <!-- Section B-B Cut Line -->
+                <line x1="88" y1="250" x2="404" y2="250" stroke="#dc2626" stroke-width="2" stroke-dasharray="12,4,3,4"/>
+                <circle cx="88" cy="250" r="13" fill="#dc2626"/><text x="88" y="250" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+                <circle cx="404" cy="250" r="13" fill="#dc2626"/><text x="404" y="250" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+
+                <!-- Plan Dimensions -->
+                <g stroke="#111827" stroke-width="1.4" font-family="Sarabun, sans-serif" font-size="14" font-weight="700" fill="#111827">
+                  <!-- Bottom Width 1.80m -->
+                  <line x1="120" y1="422" x2="372" y2="422"/>
+                  <line x1="120" y1="415" x2="120" y2="429"/><line x1="372" y1="415" x2="372" y2="429"/>
+                  <text x="246" y="442" text-anchor="middle" stroke="none">กว้างสุทธิ 1.80 ม.</text>
+                  <!-- Left Length 2.00m -->
+                  <line x1="68" y1="110" x2="68" y2="390"/>
+                  <line x1="61" y1="110" x2="75" y2="110"/><line x1="61" y1="390" x2="75" y2="390"/>
+                  <text x="58" y="250" text-anchor="middle" stroke="none" transform="rotate(-90 58 250)">ยาวสุทธิ 2.00 ม.</text>
+                </g>
+
+                <text x="246" y="480" font-size="19" font-weight="700" text-anchor="middle" fill="#0f172a">แปลนขยายห้องน้ำ (3.60 ตร.ม.)</text>
+                <text x="246" y="504" font-size="14.5" font-weight="600" text-anchor="middle" fill="#475569">มาตราส่วน 1 : 25 | ระดับพื้น +0.25 ม. (ลดจากโถง 5 ซม.)</text>
+              </g>
+
+              <!-- ================= RIGHT: SECTION B-B (Scale 1:25) ================= -->
+              <g id="bathSection" transform="translate(460, 0)">
+                <!-- Floor Slab & Earth -->
+                <rect x="30" y="370" width="440" height="46" fill="#f1ece1"/>
+                <line x1="20" y1="370" x2="480" y2="370" stroke="#111827" stroke-width="2.2"/>
+                <!-- RC Slab S1 (+0.25m) -->
+                <rect x="70" y="346" width="272" height="24" fill="#cbd5e1" stroke="#111827" stroke-width="1.8"/>
+                <!-- Hall Floor Step (+0.30m) -->
+                <rect x="342" y="340" width="90" height="30" fill="#e2e8f0" stroke="#111827" stroke-width="1.8"/>
+                <text x="387" y="332" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">พื้นโถง +0.30</text>
+                <text x="206" y="338" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">พื้นห้องน้ำ +0.25 (กันลื่น)</text>
+
+                <!-- Left & Right Walls (H = 2.65m to ceiling/beam) -->
+                <rect x="64" y="100" width="14" height="246" fill="#e2e8f0" stroke="#111827" stroke-width="1.8"/>
+                <rect x="334" y="100" width="14" height="246" fill="#e2e8f0" stroke="#111827" stroke-width="1.8"/>
+                <!-- Wall Tile Backing up to H=1.80m (y=194..346) -->
+                <rect x="78" y="194" width="256" height="152" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4,2"/>
+                <text x="206" y="214" font-size="12.5" font-weight="700" fill="#0369a1" text-anchor="middle">ปูกระเบื้องผนังสูง 1.80 ม. (ด้านใน)</text>
+
+                <!-- Roof Beam & Ceiling -->
+                <rect x="52" y="88" width="320" height="12" fill="#475569" stroke="#111827" stroke-width="1.6"/>
+                <text x="212" y="78" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">อะเส/ฝ้าห้องน้ำ ระดับ +2.90 ม.</text>
+
+                <!-- Shower Head -->
+                <line x1="78" y1="162" x2="108" y2="162" stroke="#0f172a" stroke-width="2.5"/>
+                <line x1="108" y1="162" x2="114" y2="174" stroke="#0284c7" stroke-width="2"/>
+                <text x="122" y="166" font-size="11.5" font-weight="600" fill="#0f172a">ฝักบัว (+1.90 ม.)</text>
+
+                <!-- WC Side Profile -->
+                <rect x="262" y="280" width="22" height="66" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="M 284 316 L 320 316 L 314 346 L 284 346 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+                <text x="292" y="272" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">โถสุขภัณฑ์</text>
+
+                <!-- Drainage Pipes under Slab -->
+                <line x1="115" y1="346" x2="115" y2="388" stroke="#0284c7" stroke-width="4"/>
+                <line x1="115" y1="388" x2="40" y2="394" stroke="#0284c7" stroke-width="4"/>
+                <text x="124" y="402" font-size="11.5" font-weight="700" fill="#0369a1">ท่อน้ำทิ้ง PVC Ø2"</text>
+
+                <line x1="296" y1="346" x2="296" y2="396" stroke="#78350f" stroke-width="6"/>
+                <line x1="296" y1="396" x2="455" y2="406" stroke="#78350f" stroke-width="6"/>
+                <text x="380" y="424" font-size="11.5" font-weight="700" fill="#78350f" text-anchor="middle">ท่อโสโครก PVC Ø4" → บ่อเกรอะ-บ่อซึม Ø0.80 ม.</text>
+
+                <!-- Section Height Dimensions -->
+                <g stroke="#1d4ed8" stroke-width="1.3" font-family="Sarabun, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">
+                  <line x1="36" y1="100" x2="36" y2="346"/>
+                  <text x="28" y="223" text-anchor="middle" stroke="none" transform="rotate(-90 28 223)">สูงสุทธิ 2.65 ม.</text>
+                  <line x1="418" y1="194" x2="418" y2="346" stroke="#0369a1"/>
+                  <text x="434" y="270" text-anchor="middle" stroke="none" fill="#0369a1" transform="rotate(-90 434 270)">กระเบื้อง 1.80 ม.</text>
+                </g>
+
+                <text x="212" y="480" font-size="19" font-weight="700" text-anchor="middle" fill="#0f172a">รูปตัดขยายห้องน้ำ B-B</text>
+                <text x="212" y="504" font-size="14.5" font-weight="600" text-anchor="middle" fill="#475569">มาตราส่วน 1 : 25 | แสดงแนวท่อระบายน้ำและระดับกระเบื้อง</text>
+              </g>
+
+              <!-- ================= BOTTOM: SANITARY SPEC & SEPTIC TANK NOTE ================= -->
+              <g transform="translate(68, 540)">
+                <rect x="0" y="0" width="844" height="170" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="18" y="28" font-size="17" font-weight="700" fill="#0f172a">ข้อกำหนดงานระบบห้องน้ำและสุขาภิบาล (ตามมาตรฐาน มอก. / วสท.)</text>
+                <g font-size="14" fill="#1e293b">
+                  <text x="18" y="58">1. ขนาดห้องน้ำสุทธิ: <strong>กว้าง 1.80 × ยาว 2.00 ม.</strong> (พื้นที่ใช้สอย 3.60 ตร.ม.) ลดระดับพื้นลง 0.05 ม. จากระดับพื้นโถง (+0.30 ม.)</text>
+                  <text x="18" y="84">2. พื้นและผนัง: ปูกระเบื้องเซรามิกผิวหยาบกันลื่น 40×40 ซม. ลาดเอียง 1:50 สู่ Floor Drain (FD) / ผนังฉาบขัดมันหรือปูกระเบื้องสูง 1.80 ม.</text>
+                  <text x="18" y="110">3. สุขภัณฑ์: โถสุขภัณฑ์ชักโครกประหยัดน้ำ (1 ชุด), ฝักบัว+สายชำระ+ก๊อกน้ำ (2 จุด), อ่างล้างหน้าพร้อมกระจกเงา (ถ้ามีตามงบ)</text>
+                  <text x="18" y="136">4. ระบบท่อ: ท่อน้ำดี PVC Ø1/2" ชั้น 13.5, ท่อน้ำทิ้ง PVC Ø2" ชั้น 8.5, ท่อโสโครก PVC Ø4" ชั้น 8.5 ลาดเอียง 1:100</text>
+                  <text x="18" y="160">5. บำบัดน้ำเสีย: บ่อเกรอะ-บ่อซึมวงบ่อซีเมนต์ Ø0.80 ม. จำนวน 2 บ่อ (6 วง + ฝา คสล. 2 ฝา) ตั้งห่างจากอาคารไม่น้อยกว่า 1.50 ม.</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <aside class="title-block" data-tb-no="A-03" data-tb-title="แบบขยายห้องน้ำ (แปลนขยาย รูปตัด B-B และระบบท่อ)" data-tb-scale="1 : 25"></aside>
+        </div>
+      </div>
+    </section>
+
     <!-- SHEET 3: S-01 STRUCTURAL FOUNDATION, COLUMN, BEAM & SLAB PLAN         -->
     <!-- ===================================================================== -->
     <section class="sheet" id="sheet-s01" data-sheet="S-01">
@@ -3899,7 +4130,7 @@
           </div>
           <div class="tb-cell tb-sheet-no">
             <div class="tb-label">แผ่นที่ (SHEET NO.):</div>
-            <div class="no-big">${no} / 08</div>
+            <div class="no-big">${no} / 09</div>
           </div>
         `;
       });
@@ -6266,7 +6497,7 @@
   <text x="${tbX + 14}" y="${H - 130}" font-family="Sarabun, sans-serif" font-size="15" fill="#334155">มาตราส่วน: ${escapeHtml(locateState.scale)}</text>
   <text x="${tbX + 14}" y="${H - 108}" font-family="Sarabun, sans-serif" font-size="12.5" fill="#475569">Lat/Lng: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</text>
   <text x="${tbX + 14}" y="${H - 88}" font-family="Sarabun, sans-serif" font-size="12" fill="#0369a1">UTM ${latLngToUtm(locateState.lat, locateState.lng).zone}${latLngToUtm(locateState.lat, locateState.lng).hemi}: N ${latLngToUtm(locateState.lat, locateState.lng).northing.toFixed(1)}, E ${latLngToUtm(locateState.lat, locateState.lng).easting.toFixed(1)}</text>
-  <text x="${tbX + 68}" y="${H - 54}" font-family="Sarabun, sans-serif" font-size="30" font-weight="700" fill="#0f172a">L-01 / 08</text>
+  <text x="${tbX + 68}" y="${H - 54}" font-family="Sarabun, sans-serif" font-size="30" font-weight="700" fill="#0f172a">L-01 / 09</text>
 </svg>`;
           const blob = new Blob([svgDoc], { type: 'image/svg+xml;charset=utf-8' });
           const url = URL.createObjectURL(blob);
@@ -6312,7 +6543,7 @@
           text(233.5, 86, 'อนุมัติ: ' + (projectData.approveName || '_________'), 2.0);
           text(233.5, 60, 'ผังบริเวณและแผนที่สังเขป', 2.4);
           text(233.5, 36, `Scale: ${locateState.scale}`, 2.3);
-          text(237, 14, 'L-01 / 08 (A4)', 3.6);
+          text(237, 14, 'L-01 / 09 (A4)', 3.6);
 
           // Map area + Boundary + User Drawings (212 x 186 mm)
           rect(16.5, 12, 212, 186, 'LOCATE');
@@ -7278,7 +7509,7 @@
           ctx.font = `700 ${fs(0.0135)}px Sarabun, sans-serif`;
           ctx.fillText('ผังบริเวณ / แผนที่สังเขป', tx, mapY + Math.round(mapH * 0.905));
           ctx.font = `600 ${fs(0.012)}px Sarabun, sans-serif`;
-          ctx.fillText(`มาตราส่วน ${locateState.scale} | L-01 / 08`, tx, mapY + Math.round(mapH * 0.968));
+          ctx.fillText(`มาตราส่วน ${locateState.scale} | L-01 / 09`, tx, mapY + Math.round(mapH * 0.968));
         }
 
         const mime = fmt === 'jpeg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
@@ -7466,7 +7697,7 @@
           addText(233.5, 86, 'อนุมัติ: ' + (projectData.approveName || '_________'), 2.0, 'TITLEBLOCK');
           addText(233.5, 60, 'ผังบริเวณและแผนที่สังเขป', 2.4, 'TITLEBLOCK');
           addText(233.5, 36, `Scale: 1:${printScale}`, 2.3, 'TITLEBLOCK');
-          addText(237, 14, 'L-01 / 08 (A4)', 3.5, 'TITLEBLOCK');
+          addText(237, 14, 'L-01 / 09 (A4)', 3.5, 'TITLEBLOCK');
         }
 
         // 4. User-Drawn Annotations (ANN_LINE, ANN_POLY, ANN_TEXT, ANN_PIN) & Site Points (PL_CENTER)
@@ -8354,7 +8585,7 @@
           <div class="tb-val">ผังบริเวณและแผนที่สังเขปสถานที่ก่อสร้าง</div>
         </div>
         <div><div class="tb-val">มาตราส่วน: ${escapeHtml(locateState.scale)}</div><div style="font-size:12px;color:#475569;">Lat/Lng: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</div><div style="font-size:11.5px;color:#0369a1;font-weight:700;">UTM ${centerUtm.zone}${centerUtm.hemi}: N ${centerUtm.northing.toFixed(1)}, E ${centerUtm.easting.toFixed(1)}</div><div style="font-size:11.5px;color:#475569;">รัศมีบริเวณ: ${locateState.radiusM} ม.</div></div>
-        <div style="text-align:center;background:#f1f5f9;"><div class="tb-lbl">แผ่นที่ (SHEET NO.)</div><div style="font-size:24px;font-weight:700;">L-01 / 08</div></div>
+        <div style="text-align:center;background:#f1f5f9;"><div class="tb-lbl">แผ่นที่ (SHEET NO.)</div><div style="font-size:24px;font-weight:700;">L-01 / 09</div></div>
       </aside>
     </div>
   </div>
