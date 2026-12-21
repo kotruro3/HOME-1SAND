@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>HOME-85K_v15 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
+  <title>HOME-85K_v16 | ระบบสร้างแบบก่อสร้าง ผังบริเวณแผนที่ฟรี 16 แหล่ง & ฐานราคาวัสดุ ≤ 85,000 ฿ (A4 แนวนอน)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1404,7 +1404,9 @@
       .site-picker-wrap,
       .loc-export-wrap,
       .model3d-controls,
-      .model3d-hint {
+      .model3d-hint,
+      .picker-zoom-btns,
+      #locateLockedBadge {
         display: none !important;
       }
       .app-panel,
@@ -1510,8 +1512,31 @@
       background: #7f1d1d;
     }
 
-    #pickerMapCanvas.map-locked {
+    #pickerMapCanvas.map-locked,
+    #locateCanvas.map-locked {
       cursor: not-allowed !important;
+    }
+
+    #locateLockedBadge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 12;
+      display: none;
+      background: rgba(153, 27, 27, 0.92);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+
+    #locateLockedBadge.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .picker-card-locked-note {
@@ -2112,7 +2137,7 @@
       body.print-boq-book .bb-page:last-child { page-break-after: auto; break-after: auto; }
     }
 
-    /* ===== Dimension & Readability Styles (All Sheets - v15) ===== */
+    /* ===== Dimension & Readability Styles (All Sheets - v15/v16) ===== */
     .draw-area svg text.dim-txt {
       font-family: var(--font-th);
       font-weight: 700;
@@ -2184,7 +2209,7 @@
   <!-- Top Navigation & Export Toolbar -->
   <header class="toolbar">
     <div class="toolbar-brand">
-      <div class="toolbar-title">HOME-85K_v15 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
+      <div class="toolbar-title">HOME-85K_v16 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
       <div class="toolbar-sub">ต้นฉบับคงฟังก์ชันเดิม | วงเงินค่าวัสดุเป้าหมาย ≤ 85,000 บาท | ตรวจสอบแบบและ BOQ ก่อนใช้งานจริง</div>
     </div>
 
@@ -2447,6 +2472,7 @@
             <div class="draw-area" style="padding:10px;">
               <div class="locate-canvas-box">
                 <canvas id="locateCanvas" aria-label="แผนที่สังเขปบริเวณก่อสร้าง"></canvas>
+                <div id="locateLockedBadge" aria-live="polite">🔒 ล็อกแผนที่อยู่ — กดปลดล็อกเพื่อเลื่อน ซูม หรือแก้ไขจุดพิกัด</div>
                 <div class="picker-zoom-btns" aria-label="ซูมแผนที่สังเขป L-01" style="z-index:10;">
                   <button type="button" id="btnLocateZoomIn" title="ซูมเข้า (+)">+</button>
                   <button type="button" id="btnLocateZoomOut" title="ซูมออก (−)">−</button>
@@ -2489,6 +2515,7 @@
           </label>
           <button type="button" class="loc-btn primary" id="btnLocUpdate">↻ Update Map</button>
           <button type="button" class="loc-btn" id="btnLocResetCenter">⌖ Reset Site</button>
+          <button type="button" class="loc-btn lock-map-btn" id="btnLocateLockMap" aria-pressed="false" title="ล็อกหรือปลดล็อกทั้งแผนที่ 1 และแผนที่สังเขป L-01">🔓 ล็อกแผนที่</button>
         </div>
 
         <!-- UTM (N, E) Coordinate Row (WGS84) -->
@@ -2969,9 +2996,10 @@
   <section class="app-panel active" id="panel-drawings">
     <div class="sub-toolbar">
       <nav class="sheet-nav" aria-label="เลือกแผ่นแบบก่อสร้าง">
-        <button class="nav-btn active" data-target="all">แสดงทุกแผ่น (7)</button>
+        <button class="nav-btn active" data-target="all">แสดงทุกแผ่น (8)</button>
         <button class="nav-btn" data-target="sheet-a01">A-01 แปลนพื้น</button>
         <button class="nav-btn" data-target="sheet-a02">A-02 รูปด้าน/รูปตัด</button>
+        <button class="nav-btn" data-target="sheet-a03">A-03 ขยายห้องน้ำ/สุขาภิบาล</button>
         <button class="nav-btn" data-target="sheet-s01">S-01 โครงสร้าง คสล.</button>
         <button class="nav-btn" data-target="sheet-s02">S-02 โครงหลังคาเหล็ก</button>
         <button class="nav-btn" data-target="sheet-q01">Q-01 วัสดุ (STR/ARC)</button>
@@ -3097,11 +3125,11 @@
               <path d="M 364 279.6 A 54.4 54.4 0 0 1 418.4 334" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
               <text x="392" y="314" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">D1</text>
 
-              <!-- Bathroom Door D2 (x=200..247.6, y=266) -->
+              <!-- Bathroom Door D2 (0.70m=47.6px, opens outward to utility area) -->
               <line x1="200" y1="266" x2="247.6" y2="266" stroke="#ffffff" stroke-width="8"/>
-              <line x1="200" y1="266" x2="200" y2="218.4" stroke="#1d4ed8" stroke-width="2.5"/>
-              <path d="M 200 218.4 A 47.6 47.6 0 0 1 247.6 266" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
-              <text x="225" y="250" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">D2</text>
+              <line x1="200" y1="266" x2="200" y2="313.6" stroke="#1d4ed8" stroke-width="2.5"/>
+              <path d="M 200 313.6 A 47.6 47.6 0 0 0 247.6 266" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="222" y="287" font-size="13.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">D2</text>
 
               <!-- Windows W1 (1.00m = 68px) -->
               <!-- Front Living W1 -->
@@ -3137,8 +3165,9 @@
                 <text x="201" y="198" font-size="14" font-weight="600">3.60 ตร.ม.</text>
                 <text x="201" y="216" font-size="14" font-weight="600">ระดับ +0.25</text>
 
-                <text x="250" y="294" font-size="16" font-weight="700">ลานซักล้าง / เตรียมอาหาร</text>
-                <text x="250" y="314" font-size="14" font-weight="600">5.40 ตร.ม. | ระดับ +0.25</text>
+                <text x="295" y="288" font-size="13.5" font-weight="700">ลานซักล้าง /</text>
+                <text x="295" y="304" font-size="13" font-weight="700">เตรียมอาหาร</text>
+                <text x="295" y="320" font-size="10.5" font-weight="600">5.40 ตร.ม. (+0.25)</text>
               </g>
 
               <!-- Dimension Lines (A-01: 1m = 68px | A/1=140,130 | Eaves=0.80m=54.4px) -->
@@ -3253,7 +3282,7 @@
 
                   <rect x="0" y="92" width="290" height="30" fill="none" stroke="#111827" stroke-width="1"/>
                   <text x="24" y="112" text-anchor="middle" font-weight="700">D2</text>
-                  <text x="55" y="112">ประตูห้องน้ำ PVC</text>
+                  <text x="55" y="112">ประตูห้องน้ำ PVC (เปิดออก)</text>
                   <text x="217" y="112" text-anchor="middle">0.70×1.80</text>
                   <text x="270" y="112" text-anchor="middle" font-weight="700">1</text>
 
@@ -3569,6 +3598,179 @@
             </svg>
           </div>
           <aside class="title-block" data-tb-no="A-02" data-tb-title="รูปด้านหน้า รูปด้านขวา และรูปตัด A-A" data-tb-scale="1 : 75"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHEET A-03: BATHROOM & SANITARY DETAIL PLAN (1:25)                    -->
+    <!-- ===================================================================== -->
+    <section class="sheet" id="sheet-a03" data-sheet="A-03">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+          <div class="draw-area">
+            <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แบบขยายห้องน้ำและระบบสุขาภิบาล มาตราส่วน 1:25">
+              <defs>
+                <marker id="arrA03" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L6,3 z" fill="#0284c7"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="980" height="760" fill="#ffffff"/>
+
+              <!-- SECTION HEADING LEFT -->
+              <text x="277" y="28" font-family="Sarabun, sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">แปลนขยายห้องน้ำ (C-C 1.80 × 2.00 ม. | สุทธิ 1.70 × 1.90 ม.)</text>
+
+              <!-- Septic discharge arrow out back -->
+              <line x1="349" y1="121" x2="349" y2="54" stroke="#7c2d12" stroke-width="5" stroke-dasharray="10,4"/>
+              <text x="358" y="59" font-family="Sarabun, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12">ท่อโสโครก PVC Ø4" (1:50)</text>
+              <text x="358" y="73" font-family="Sarabun, sans-serif" font-size="9.5" fill="#7c2d12">→ บ่อเกรอะ–ซึม 3+3 วง Ø0.80 ม.</text>
+              <text x="358" y="86" font-family="Sarabun, sans-serif" font-size="9.5" fill="#7c2d12">(ห่างฐานราก ≥ 1.50 ม.)</text>
+
+              <!-- Grid lines -->
+              <line x1="115" y1="68" x2="115" y2="625" stroke="#94a3b8" stroke-width="1" stroke-dasharray="8,4"/>
+              <line x1="48" y1="130" x2="478" y2="130" stroke="#94a3b8" stroke-width="1" stroke-dasharray="8,4"/>
+              <circle cx="115" cy="54" r="13" fill="#0f172a"/><text x="115" y="54" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+              <circle cx="48" cy="130" r="13" fill="#0f172a"/><text x="48" y="130" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+
+              <!-- Interior Floor (Wet + Dry) -->
+              <rect x="124" y="139" width="153" height="180" fill="#e0f2fe"/>
+              <rect x="277" y="139" width="153" height="180" fill="#f8fafc"/>
+              <rect x="124" y="319" width="306" height="162" fill="#f1f5f9"/>
+              <!-- Wet/Dry Curbless divider -->
+              <line x1="124" y1="319" x2="277" y2="319" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4"/>
+              <text x="200" y="335" font-family="Sarabun, sans-serif" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">แนวแบ่งเปียก-แห้ง (ธรณี ≤ 2 ซม.)</text>
+
+              <!-- Walls 0.10m (18px) -->
+              <rect x="106" y="121" width="342" height="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="106" y="121" width="18" height="378" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="430" y="121" width="18" height="378" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="106" y="481" width="342" height="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+
+              <!-- Column C1 at A/1 (0.15x0.15m = 27x27px) -->
+              <rect x="101.5" y="116.5" width="27" height="27" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="95" y="112" font-family="Sarabun, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">C1</text>
+
+              <!-- Ventilation Blocks V1 (4 blocks 0.20x0.20 = 0.80m -> x=169..313) -->
+              <rect x="169" y="123" width="144" height="14" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+              <line x1="205" y1="123" x2="205" y2="137" stroke="#b45309" stroke-width="1"/>
+              <line x1="241" y1="123" x2="241" y2="137" stroke="#b45309" stroke-width="1"/>
+              <line x1="277" y1="123" x2="277" y2="137" stroke="#b45309" stroke-width="1"/>
+              <text x="241" y="112" font-family="Sarabun, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">V1: 4 ก้อน (+2.00 ม.) + มุ้งลวด</text>
+
+              <!-- WC (center X=1.25->349, Y=0.305->194) -->
+              <rect x="319" y="141" width="60" height="28" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <ellipse cx="349" cy="202" rx="26" ry="34" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="349" cy="194" r="5" fill="#7c2d12"/>
+              <text x="349" y="253" font-family="Sarabun, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">WC (1.25, 0.305)</text>
+              <circle cx="385" cy="144" r="4" fill="#0284c7"/>
+              <circle cx="286" cy="144" r="4" fill="#0284c7"/>
+              <text x="284" y="160" font-family="Sarabun, sans-serif" font-size="9.5" fill="#0369a1" text-anchor="middle">สายชำระ +0.60</text>
+              <text x="425" y="156" font-family="Sarabun, sans-serif" font-size="9" fill="#0369a1" text-anchor="end">วาล์ว</text>
+              <text x="425" y="167" font-family="Sarabun, sans-serif" font-size="9" fill="#0369a1" text-anchor="end">+0.25</text>
+
+              <!-- Shower & low tap on Wall A -->
+              <rect x="124" y="210" width="14" height="20" fill="#0284c7"/>
+              <text x="144" y="220" font-family="Sarabun, sans-serif" font-size="10.5" font-weight="700" fill="#0369a1">SHW (+1.00 ม.)</text>
+              <rect x="124" y="276" width="11" height="12" fill="#0369a1"/>
+              <text x="141" y="286" font-family="Sarabun, sans-serif" font-size="10" fill="#0369a1">ก๊อกเตี้ย (+0.55)</text>
+
+              <!-- Floor Drains FD1 & FD2 -->
+              <rect x="187" y="175" width="18" height="18" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+              <line x1="187" y1="175" x2="205" y2="193" stroke="#0f766e" stroke-width="1.2"/>
+              <line x1="205" y1="175" x2="187" y2="193" stroke="#0f766e" stroke-width="1.2"/>
+              <text x="196" y="206" font-family="Sarabun, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">FD1 Ø2" (0.40, 0.25)</text>
+              <line x1="196" y1="184" x2="152" y2="155" stroke="#0284c7" stroke-width="1.3" marker-end="url(#arrA03)"/>
+
+              <rect x="259" y="382" width="18" height="18" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+              <line x1="259" y1="382" x2="277" y2="400" stroke="#0f766e" stroke-width="1.2"/>
+              <line x1="277" y1="382" x2="259" y2="400" stroke="#0f766e" stroke-width="1.2"/>
+              <text x="268" y="416" font-family="Sarabun, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">FD2 Ø2" (0.80, 1.40)</text>
+
+              <!-- Optional grab bars dashed -->
+              <line x1="422" y1="180" x2="422" y2="275" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,3"/>
+              <text x="415" y="232" font-family="Sarabun, sans-serif" font-size="9.5" fill="#dc2626" text-anchor="end">ราวจับ*</text>
+
+              <!-- LED IP44 center light -->
+              <circle cx="277" cy="310" r="9" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="292" y="314" font-family="Sarabun, sans-serif" font-size="10" fill="#854d0e">L1 IP44 (0.85, 0.95)</text>
+
+              <!-- Zone Labels -->
+              <text x="200" y="256" font-family="Sarabun, sans-serif" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">โซนเปียก (อาบน้ำ)</text>
+              <text x="200" y="271" font-family="Sarabun, sans-serif" font-size="10" fill="#0369a1" text-anchor="middle">ลาดเอียง 1:50–1:100</text>
+              <text x="348" y="388" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">โซนแห้ง (+0.25 ม.)</text>
+
+              <!-- Door D2 (0.70m=126px, X=0.83..1.53 -> x=273.4..399.4, opens OUTWARD) -->
+              <line x1="273.4" y1="490" x2="399.4" y2="490" stroke="#ffffff" stroke-width="20"/>
+              <line x1="273.4" y1="499" x2="273.4" y2="625" stroke="#1d4ed8" stroke-width="3.5"/>
+              <path d="M 273.4 625 A 126 126 0 0 0 399.4 499" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <text x="336" y="548" font-family="Sarabun, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">D2: 0.70×1.80 ม.</text>
+              <text x="336" y="566" font-family="Sarabun, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">(ปรับเปิดออกด้านนอก!)</text>
+
+              <!-- Switch SW1 outside -->
+              <rect x="415" y="505" width="16" height="16" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="423" y="534" font-family="Sarabun, sans-serif" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">SW1 (+1.25)</text>
+              <text x="423" y="547" font-family="Sarabun, sans-serif" font-size="9.5" fill="#dc2626" text-anchor="middle">นอกห้องเท่านั้น</text>
+
+              <!-- Dimensions -->
+              <line class="dim-ln" x1="124" y1="646" x2="430" y2="646"/>
+              <text class="dim-txt" x="277" y="663" font-size="13" text-anchor="middle">สุทธิภายใน 1.70 ม. (C–C 1.80 ม.)</text>
+              <line class="dim-ln" x1="82" y1="139" x2="82" y2="481"/>
+              <text class="dim-txt" x="68" y="310" font-size="13" text-anchor="middle" transform="rotate(-90 68 310)">สุทธิ 1.90 ม. (C–C 2.00 ม.)</text>
+              <text x="277" y="695" font-family="Sarabun, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">หมายเหตุ: * = รายการทางเลือก/แนะนำเพิ่ม (ไม่มีแยกใน BOQ เดิม 83,728 ฿)</text>
+
+              <!-- RIGHT TOP: SECTION A-A (SIMPLIFIED) -->
+              <g transform="translate(505, 38)">
+                <rect x="0" y="0" width="445" height="295" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="6"/>
+                <text x="222" y="22" font-family="Sarabun, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">รูปตัดขยาย A-A &amp; แนวท่อลอดคาน B1</text>
+                <!-- Roof slope +2.90 back to +3.03 front -->
+                <polygon points="55,66 390,52 390,62 55,76" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                <text x="60" y="54" font-family="Sarabun, sans-serif" font-size="10.5" fill="#334155">หลัง +2.90 ม.</text>
+                <text x="386" y="44" font-family="Sarabun, sans-serif" font-size="10.5" fill="#334155" text-anchor="end">หน้า +3.03 ม. (Slope 6.67%)</text>
+                <!-- Floor +0.25 -->
+                <rect x="55" y="225" width="335" height="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="55" y="225" width="14" height="36" fill="#64748b"/>
+                <rect x="376" y="225" width="14" height="36" fill="#64748b"/>
+                <text x="222" y="275" font-family="Sarabun, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">พื้น S1 หนา 0.10 ม. (+0.25) | ฝัง Sleeve PVC ผ่านคาน B1 ห้ามตัดเหล็ก DB12</text>
+                <!-- Walls -->
+                <rect x="55" y="76" width="12" height="149" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="378" y="62" width="12" height="163" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2"/>
+                <!-- V1 -->
+                <rect x="55" y="102" width="12" height="18" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+                <text x="74" y="114" font-family="Sarabun, sans-serif" font-size="10" fill="#b45309">V1 (+2.00)</text>
+                <!-- SHW & grab bar -->
+                <line x1="125" y1="168" x2="125" y2="225" stroke="#0284c7" stroke-width="2"/>
+                <text x="132" y="168" font-family="Sarabun, sans-serif" font-size="10" fill="#0369a1">ฝักบัว +1.00 ม. / ขอแขวน +1.20,+1.70</text>
+                <line x1="175" y1="184" x2="210" y2="184" stroke="#dc2626" stroke-width="3"/>
+                <text x="216" y="188" font-family="Sarabun, sans-serif" font-size="10" fill="#dc2626">ราวจับ* +0.80 ม.</text>
+                <!-- WC pipe -->
+                <path d="M 325 215 L 325 248 L 430 256" fill="none" stroke="#7c2d12" stroke-width="3.5"/>
+                <text x="342" y="218" font-family="Sarabun, sans-serif" font-size="10" fill="#7c2d12">WC 4" (1:50)</text>
+              </g>
+
+              <!-- RIGHT BOTTOM: INSTALL COORDINATES TABLE -->
+              <g transform="translate(505, 350)" font-family="Sarabun, sans-serif">
+                <rect x="0" y="0" width="445" height="352" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="0" y="0" width="445" height="28" fill="#0f172a"/>
+                <text x="222" y="18" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">ตารางพิกัดติดตั้งสุขภัณฑ์ (จุดอ้างอิงมุมใน A/1 = 0,0)</text>
+                <g font-size="10.8" fill="#1e293b">
+                  <text x="10" y="48" font-weight="700">อุปกรณ์</text><text x="160" y="48" font-weight="700">พิกัดราบ (X,Y)</text><text x="276" y="48" font-weight="700">สูงจากพื้น +0.25</text>
+                  <line x1="0" y1="56" x2="445" y2="56" stroke="#cbd5e1"/>
+                  <text x="10" y="76">WC โถสุขภัณฑ์</text><text x="160" y="76">(1.25, 0.305)</text><text x="276" y="76">ตั้งพื้น (ท่อ PVC Ø4" 8.5)</text>
+                  <text x="10" y="102">สต็อปวาล์ว WC</text><text x="160" y="102">(1.45, 0.00)</text><text x="276" y="102">+0.20 ถึง +0.25 ม.</text>
+                  <text x="10" y="128">สายฉีดชำระ</text><text x="160" y="128">ผนังหลัง X=0.90</text><text x="276" y="128">+0.60 ม. (PVC 1/2" 13.5)</text>
+                  <text x="10" y="154">SHW ฝักบัวสายอ่อน</text><text x="160" y="154">ผนัง A, Y=0.45</text><text x="276" y="154">+0.90–1.00 / ขอ +1.20,+1.70</text>
+                  <text x="10" y="180">ก๊อกน้ำเตี้ย</text><text x="160" y="180">ผนัง A, Y=0.80</text><text x="276" y="180">+0.50–+0.60 ม.</text>
+                  <text x="10" y="206">FD1 (โซนเปียก)</text><text x="160" y="206">(0.40, 0.25)</text><text x="276" y="206">พื้นต่ำสุด (PVC Ø2" 8.5)</text>
+                  <text x="10" y="232">FD2 (โซนแห้ง)</text><text x="160" y="232">(0.80, 1.40)</text><text x="276" y="232">พื้นต่ำสุด (บ่อพักแยก)</text>
+                  <text x="10" y="258">V1 บล็อกช่องลม 4 ก้อน</text><text x="160" y="258">X=0.25–1.05</text><text x="276" y="258">ขอบล่าง +2.00 ม. (+มุ้งลวด)</text>
+                  <text x="10" y="284">L1 โคม LED ≥ IP44</text><text x="160" y="284">(0.85, 0.95)</text><text x="276" y="284">~+2.65 ม. (VAF 2×1.5)</text>
+                  <text x="10" y="310">SW1 สวิตช์ (นอกห้อง)</text><text x="160" y="310">X=1.65 หน้า D2</text><text x="276" y="310">+1.20–1.30 ม. (RCBO 30mA)</text>
+                  <text x="10" y="336">ราวจับกันลื่น* (แนะนำ)</text><text x="160" y="336">ข้างโถ / โซนเปียก</text><text x="276" y="336">+0.75–+0.80 ม. (ยึดเพลท)</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <aside class="title-block" data-tb-no="A-03" data-tb-title="แบบขยายห้องน้ำ การจัดวางสุขภัณฑ์ และระบบสุขาภิบาล" data-tb-scale="1 : 25"></aside>
         </div>
       </div>
     </section>
@@ -4066,7 +4268,7 @@
                     <tr><td class="c-center">2.6</td><td class="c-center">ARC</td><td>กระเบื้องเซรามิกปูพื้น 40×40 ซม. (โถง ห้องนอน และห้องน้ำผิวกันลื่น)</td><td class="c-num">24</td><td class="c-center">กล่อง</td><td>1 ตร.ม./กล่อง</td></tr>
                     <tr><td class="c-center">2.7</td><td class="c-center">ARC</td><td>ปูนกาวปูกระเบื้อง (5 ถุง) และกาวยาแนว (4 ถุง)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>มาตรฐานงานปูพื้น</td></tr>
                     <tr><td class="c-center">2.8</td><td class="c-center">ARC</td><td>ประตูบานเปิดสำเร็จรูป UPVC 0.80×2.00 ม. พร้อมวงกบและลูกบิด (D1)</td><td class="c-num">2</td><td class="c-center">ชุด</td><td>หน้าบ้าน / ห้องนอน</td></tr>
-                    <tr><td class="c-center">2.9</td><td class="c-center">ARC</td><td>ประตูห้องน้ำ PVC สำเร็จรูป 0.70×1.80 ม. พร้อมวงกบและกลอน (D2)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>กันน้ำ</td></tr>
+                    <tr><td class="c-center">2.9</td><td class="c-center">ARC</td><td>ประตูห้องน้ำ PVC สำเร็จรูป 0.70×1.80 ม. พร้อมวงกบและกลอน (D2)</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>กันน้ำ (เปิดออก)</td></tr>
                     <tr><td class="c-center">2.10</td><td class="c-center">ARC</td><td>หน้าต่างบานเลื่อนอลูมิเนียมสำเร็จรูป 1.00×1.10 ม. พร้อมมุ้งลวด (W1)</td><td class="c-num">3</td><td class="c-center">ชุด</td><td>โถง / ห้องนอน</td></tr>
                     <tr><td class="c-center">2.11</td><td class="c-center">ARC</td><td>บล็อกช่องลมห้องน้ำ (V1) และพลาสติกปูรองพื้นกันชื้นก่อนเทคอนกรีต</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ช่องลม 4 ก้อน</td></tr>
                     <tr><td class="c-center">2.12</td><td class="c-center">ARC</td><td>สีน้ำอะคริลิกภายนอก-ภายใน (2 ถัง) และสีรองพื้นปูนใหม่ (1 ถัง) ขนาด 18 ลิตร</td><td class="c-num">1</td><td class="c-center">ชุด</td><td>ทา 2 เที่ยว</td></tr>
@@ -4313,7 +4515,7 @@
           </div>
           <div class="tb-cell tb-sheet-no">
             <div class="tb-label">แผ่นที่ (SHEET NO.):</div>
-            <div class="no-big">${no} / 08</div>
+            <div class="no-big">${no} / 09</div>
           </div>
         `;
       });
@@ -4692,6 +4894,8 @@
     // Shared Hook so Picker & Main Locate tab stay synced
     let syncPickerFromMainHook = null;
     let renderPickerFromMainHook = null;
+    let mapLocked = false;
+    let setMapLockedHook = null;
 
     // =========================================================================
     // OPENSTREETMAP OVERPASS API VECTOR DATABASE ENGINE
@@ -6190,6 +6394,7 @@
 
       // Confirm site location & show red dashed circle
       document.getElementById('btnLocUpdate').addEventListener('click', () => {
+        if (mapLocked) return;
         locateState.hasConfirmedSite = true;
         updateFromControls(true);
         if (typeof syncPickerFromMainHook === 'function') {
@@ -6203,6 +6408,7 @@
 
       // Reset location: clear red dashed circle & pin back to initial clean state
       document.getElementById('btnLocResetCenter').addEventListener('click', () => {
+        if (mapLocked) return;
         document.getElementById('locLat').value = '14.7325';
         document.getElementById('locLng').value = '102.1640';
         document.getElementById('locRadius').value = '120';
@@ -6223,6 +6429,7 @@
       const btnApplyUtm = document.getElementById('btnLocApplyUtm');
       if (btnApplyUtm) {
         btnApplyUtm.addEventListener('click', () => {
+          if (mapLocked) return;
           const nVal = parseFloat(document.getElementById('locUtmN').value);
           const eVal = parseFloat(document.getElementById('locUtmE').value);
           const zStr = document.getElementById('locUtmZone').value || '48N';
@@ -6340,12 +6547,14 @@
       // Initialize UTM N,E display immediately on load
       updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
       document.getElementById('locScale').addEventListener('change', () => {
+        if (mapLocked) return;
         locateState.zoomLevel = null;
         updateFromControls(true);
       });
-      document.getElementById('locBasemap').addEventListener('change', () => updateFromControls(true));
+      document.getElementById('locBasemap').addEventListener('change', () => { if (mapLocked) return; updateFromControls(true); });
 
       function setLocateZoom(newZ) {
+        if (mapLocked) return;
         const prov = FREE_MAP_PROVIDERS[locateState.basemap];
         const maxZ = (prov && prov.maxZoom) ? prov.maxZoom : 19;
         const clamped = Math.max(5, Math.min(maxZ, newZ));
@@ -6364,6 +6573,7 @@
       if (btnLocZIn) btnLocZIn.addEventListener('click', () => setLocateZoom(scaleToZoom(locateState.scale, locateState.basemap) + 1));
       if (btnLocZOut) btnLocZOut.addEventListener('click', () => setLocateZoom(scaleToZoom(locateState.scale, locateState.basemap) - 1));
       if (btnLocZReset) btnLocZReset.addEventListener('click', () => {
+        if (mapLocked) return;
         locateState.zoomLevel = null;
         loadLocateTiles();
         renderLocateMap();
@@ -6452,6 +6662,7 @@
       }
 
       canvas.addEventListener('mousedown', (e) => {
+        if (mapLocked) return;
         const p = getNormPos(e);
         const col = document.getElementById('locDrawColor').value;
         const txt = document.getElementById('locTextInput').value.trim() || 'จุดตั้งอาคาร';
@@ -6488,6 +6699,7 @@
       });
 
       canvas.addEventListener('mousemove', (e) => {
+        if (mapLocked) { canvas.style.cursor = 'not-allowed'; return; }
         const p = getNormPos(e);
         if (locateState.tool === 'select') {
           canvas.style.cursor = locateState.draggingCallout
@@ -6542,6 +6754,7 @@
       // Instant Mouse wheel zoom on #locateCanvas (allow Ctrl/Cmd+wheel for browser page zoom)
       let locWheelCooldown = 0;
       canvas.addEventListener('wheel', (e) => {
+        if (mapLocked) return;
         if (e.ctrlKey || e.metaKey) return;
         e.preventDefault();
         const now = Date.now();
@@ -6557,6 +6770,7 @@
       let locPinchBaseZoom = null;
       let locPinchTimer = null;
       canvas.addEventListener('touchstart', (e) => {
+        if (mapLocked) return;
         if (e.touches.length === 2) {
           locPinchDist = Math.hypot(
             e.touches[0].clientX - e.touches[1].clientX,
@@ -6580,6 +6794,7 @@
       }, { passive: true });
 
       canvas.addEventListener('touchmove', (e) => {
+        if (mapLocked) return;
         if (e.touches.length === 2 && locPinchDist) {
           e.preventDefault();
           const dist = Math.hypot(
@@ -6733,7 +6948,7 @@
   <text x="${tbX + 14}" y="${H - 130}" font-family="Sarabun, sans-serif" font-size="15" fill="#334155">มาตราส่วน: ${escapeHtml(locateState.scale)}</text>
   <text x="${tbX + 14}" y="${H - 108}" font-family="Sarabun, sans-serif" font-size="12.5" fill="#475569">Lat/Lng: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</text>
   <text x="${tbX + 14}" y="${H - 88}" font-family="Sarabun, sans-serif" font-size="12" fill="#0369a1">UTM ${latLngToUtm(locateState.lat, locateState.lng).zone}${latLngToUtm(locateState.lat, locateState.lng).hemi}: N ${latLngToUtm(locateState.lat, locateState.lng).northing.toFixed(1)}, E ${latLngToUtm(locateState.lat, locateState.lng).easting.toFixed(1)}</text>
-  <text x="${tbX + 68}" y="${H - 54}" font-family="Sarabun, sans-serif" font-size="30" font-weight="700" fill="#0f172a">L-01 / 08</text>
+  <text x="${tbX + 68}" y="${H - 54}" font-family="Sarabun, sans-serif" font-size="30" font-weight="700" fill="#0f172a">L-01 / 09</text>
 </svg>`;
           const blob = new Blob([svgDoc], { type: 'image/svg+xml;charset=utf-8' });
           const url = URL.createObjectURL(blob);
@@ -6779,7 +6994,7 @@
           text(233.5, 86, 'อนุมัติ: ' + (projectData.approveName || '_________'), 2.0);
           text(233.5, 60, 'ผังบริเวณและแผนที่สังเขป', 2.4);
           text(233.5, 36, `Scale: ${locateState.scale}`, 2.3);
-          text(237, 14, 'L-01 / 08 (A4)', 3.6);
+          text(237, 14, 'L-01 / 09 (A4)', 3.6);
 
           // Map area + Boundary + User Drawings (212 x 186 mm)
           rect(16.5, 12, 212, 186, 'LOCATE');
@@ -7000,7 +7215,7 @@
       ctx.font = '700 17px Sarabun, sans-serif';
       ctx.fillText(tbTitle.slice(0, 28), tbX + 14, outH - 150);
       ctx.font = '700 32px Sarabun, sans-serif';
-      ctx.fillText(`${sheetNo} / 08`, tbX + 75, outH - 65);
+      ctx.fillText(`${sheetNo} / 09`, tbX + 75, outH - 65);
 
       const a = document.createElement('a');
       a.href = off.toDataURL('image/png');
@@ -7054,7 +7269,7 @@
         text(tbx + 2, 86, 'อนุมัติ: ' + (projectData.approveName || '_________'), 2.0);
         text(tbx + 2, 60, title, 2.3);
         text(tbx + 2, 36, `Scale: ${scTxt}`, 2.3);
-        text(tbx + 5, 14, `${no} / 08 (A4)`, 3.5);
+        text(tbx + 5, 14, `${no} / 09 (A4)`, 3.5);
       };
 
       const drawGrids = (ox, oy, sc) => {
@@ -7209,6 +7424,39 @@
           }
         }
       });
+
+      // Sheet A-03 (dx = 1980): Bathroom & Sanitary Detail 1:25
+      drawTB(1980, 'A-03', 'แบบขยายห้องน้ำ\nและระบบสุขาภิบาล', '1:25');
+      const ox3 = 2022, oy3 = 58, sc3 = 44; // 1.80m=79.2mm, 2.00m=88mm
+      rect(ox3, oy3, 1.80 * sc3, 2.00 * sc3, 'WALL');
+      rect(ox3 + 0.05 * sc3, oy3 + 0.05 * sc3, 1.70 * sc3, 1.90 * sc3, 'WALL');
+      // WC (1.25, 0.305) from inside A/1
+      circle(ox3 + 1.30 * sc3, oy3 + 1.645 * sc3, 0.22 * sc3, 'LOCATE');
+      text(ox3 + 1.12 * sc3, oy3 + 1.34 * sc3, 'WC Ø4"', 2.2);
+      // FD1 (0.40, 0.25) / FD2 (0.80, 1.40) from inside A/1
+      rect(ox3 + 0.39 * sc3, oy3 + 1.64 * sc3, 0.12 * sc3, 0.12 * sc3, 'LOCATE');
+      text(ox3 + 0.24 * sc3, oy3 + 1.53 * sc3, 'FD1 Ø2"', 2.0);
+      rect(ox3 + 0.79 * sc3, oy3 + 0.49 * sc3, 0.12 * sc3, 0.12 * sc3, 'LOCATE');
+      text(ox3 + 0.64 * sc3, oy3 + 0.38 * sc3, 'FD2 Ø2"', 2.0);
+      // D2 outward swing at bottom wall (y = oy3)
+      line(ox3 + 0.88 * sc3, oy3, ox3 + 0.88 * sc3, oy3 - 0.70 * sc3, 'DOOR_WIN');
+      text(ox3 + 1.00 * sc3, oy3 - 0.35 * sc3, 'D2 เปิดออก 0.70×1.80', 2.0, 'DOOR_WIN');
+      // DIM Layer A-03
+      line(ox3 + 0.05 * sc3, oy3 + 2.00 * sc3 + 8, ox3 + 1.75 * sc3, oy3 + 2.00 * sc3 + 8, 'DIM');
+      text(ox3 + 0.28 * sc3, oy3 + 2.00 * sc3 + 11, 'สุทธิ 1.70 ม. (C-C 1.80 ม.)', 2.3, 'DIM');
+      line(ox3 - 8, oy3 + 0.05 * sc3, ox3 - 8, oy3 + 1.95 * sc3, 'DIM');
+      text(ox3 - 26, oy3 + 1.00 * sc3, 'สุทธิ 1.90', 2.1, 'DIM');
+      text(2002, 189, 'แบบขยายห้องน้ำ & ระบบสุขาภิบาล (1:25 | A4)', 2.8);
+      // Key specs block right side (x = 2110..2208, inside tbx = 2211.5)
+      text(2110, 174, 'พิกัดสุขภัณฑ์ (จากมุมใน A/1):', 2.4);
+      text(2110, 164, 'WC: (1.25, 0.305) ท่อ Ø4" 1:50', 2.0);
+      text(2110, 156, 'สายชำระ: ผนังหลัง X=0.90 (+0.60)', 2.0);
+      text(2110, 148, 'SHW: ผนัง A Y=0.45 (+1.00)', 2.0);
+      text(2110, 140, 'FD1: (0.40, 0.25) / FD2: (0.80, 1.40)', 2.0);
+      text(2110, 132, 'V1: 4 ก้อน (+2.00) + มุ้งลวด', 2.0);
+      text(2110, 124, 'L1: IP44 (0.85, 0.95)', 2.0);
+      text(2110, 116, 'SW1: นอกห้อง X=1.65 (+1.25)', 2.0);
+      text(2110, 108, 'RCBO 30mA | Sleeve ผ่านคาน B1', 2.0);
 
       let out = '0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$DWGCODEPAGE\n3\nANSI_874\n0\nENDSEC\n';
       out += '0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nTHAI_STYLE\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n3.5\n3\ntahoma.ttf\n4\n\n0\nENDTAB\n';
@@ -7808,7 +8056,7 @@
           ctx.font = `700 ${fs(0.0135)}px Sarabun, sans-serif`;
           ctx.fillText('ผังบริเวณ / แผนที่สังเขป', tx, mapY + Math.round(mapH * 0.905));
           ctx.font = `600 ${fs(0.012)}px Sarabun, sans-serif`;
-          ctx.fillText(`มาตราส่วน ${locateState.scale} | L-01 / 08`, tx, mapY + Math.round(mapH * 0.968));
+          ctx.fillText(`มาตราส่วน ${locateState.scale} | L-01 / 09`, tx, mapY + Math.round(mapH * 0.968));
         }
 
         const mime = fmt === 'jpeg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
@@ -7996,7 +8244,7 @@
           addText(233.5, 86, 'อนุมัติ: ' + (projectData.approveName || '_________'), 2.0, 'TITLEBLOCK');
           addText(233.5, 60, 'ผังบริเวณและแผนที่สังเขป', 2.4, 'TITLEBLOCK');
           addText(233.5, 36, `Scale: 1:${printScale}`, 2.3, 'TITLEBLOCK');
-          addText(237, 14, 'L-01 / 08 (A4)', 3.5, 'TITLEBLOCK');
+          addText(237, 14, 'L-01 / 09 (A4)', 3.5, 'TITLEBLOCK');
         }
 
         // 4. User-Drawn Annotations (ANN_LINE, ANN_POLY, ANN_TEXT, ANN_PIN) & Site Points (PL_CENTER)
@@ -8128,8 +8376,16 @@
       const pickerLockedBadge = document.getElementById('pickerLockedBadge');
 
       function setPickerLocked(isLocked) {
-        pickerState.locked = !!isLocked;
-        if (pickerState.locked) pickerState.dragging = false;
+        mapLocked = !!isLocked;
+        pickerState.locked = mapLocked;
+        if (pickerState.locked) {
+          pickerState.dragging = false;
+          locateState.draggingCallout = false;
+          locateState.calloutDragOffset = null;
+          locateState.draggingIdx = -1;
+          locateState.dragLast = null;
+          locateState.draftShape = null;
+        }
 
         if (btnPickerLock) {
           btnPickerLock.classList.toggle('is-locked', pickerState.locked);
@@ -8143,12 +8399,38 @@
         }
         pickerCanvas.classList.toggle('map-locked', pickerState.locked);
 
-        // Lock controls that alter map view, radius, or points (keep Save & Cancel & Basemap active)
+        // Sync lock state to Map 2 (#locateCanvas — Sheet L-01)
+        const locateCanvasEl = document.getElementById('locateCanvas');
+        if (locateCanvasEl) {
+          locateCanvasEl.classList.toggle('map-locked', pickerState.locked);
+          locateCanvasEl.style.cursor = pickerState.locked
+            ? 'not-allowed'
+            : (locateState.tool === 'select' ? 'grab' : 'crosshair');
+        }
+        const locateLockedBadgeEl = document.getElementById('locateLockedBadge');
+        if (locateLockedBadgeEl) {
+          locateLockedBadgeEl.classList.toggle('show', pickerState.locked);
+        }
+        const btnLocateLockEl = document.getElementById('btnLocateLockMap');
+        if (btnLocateLockEl) {
+          btnLocateLockEl.classList.toggle('is-locked', pickerState.locked);
+          btnLocateLockEl.setAttribute('aria-pressed', String(pickerState.locked));
+          btnLocateLockEl.textContent = pickerState.locked
+            ? '🔒 ปลดล็อกแผนที่ (Locked)'
+            : '🔓 ล็อกแผนที่';
+        }
+
+        // Lock controls on Map 1 (keep Save, Cancel & Basemap active) and Map 2 (keep Export, Print, Copy & Checkboxes active)
         [
           'btnPickerZoomIn', 'btnPickerZoomOut',
-          'btnPickerUseGps', 'btnPickerApplyCoord',
+          'btnPickerUseGps', 'btnPickerApplyCoord', 'btnPickerGpsQuick',
           'pickerCoordInput', 'pickerMode', 'pickerRadius',
-          'btnPickerClearCenter', 'btnPickerClearPoints'
+          'btnPickerClearCenter', 'btnPickerClearPoints',
+          'btnLocateZoomIn', 'btnLocateZoomOut', 'btnLocateZoomReset',
+          'locLat', 'locLng', 'locRadius',
+          'btnLocUpdate', 'btnLocResetCenter',
+          'locUtmN', 'locUtmE', 'locUtmZone', 'btnLocApplyUtm',
+          'btnLocUseGps', 'locScale', 'locBasemap'
         ].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.disabled = pickerState.locked;
@@ -8160,11 +8442,17 @@
 
         if (gpsStatus) {
           gpsStatus.textContent = pickerState.locked
-            ? '🔒 ล็อกแผนที่แล้ว — ป้องกันการเลื่อน ซูม หรือปักจุดทับโดยไม่ตั้งใจ'
-            : '🔓 ปลดล็อกแผนที่แล้ว — สามารถเลื่อน ซูม และปักจุดได้ตามปกติ';
+            ? '🔒 ล็อกแผนที่ 1 และแผนที่สังเขป L-01 แล้ว — ป้องกันการเลื่อน ซูม หรือปักจุดทับโดยไม่ตั้งใจ'
+            : '🔓 ปลดล็อกแผนที่ 1 และ L-01 แล้ว — สามารถเลื่อน ซูม และปักจุดได้ตามปกติ';
+        }
+        const locStatusEl = document.getElementById('locateStatus');
+        if (locStatusEl && !pickerState.locked) {
+          locStatusEl.textContent = '🔓 ปลดล็อกแผนที่แล้ว — สามารถเลื่อน ซูม หรือแก้ไขจุดพิกัดบนแผนที่ 1 และ L-01 ได้';
         }
         renderPickerMap();
+        renderLocateMap();
       }
+      setMapLockedHook = setPickerLocked;
 
       if (btnPickerLock) {
         btnPickerLock.addEventListener('click', () => setPickerLocked(!pickerState.locked));
@@ -8715,9 +9003,10 @@
         renderLocateMap();
         loadLocateTiles();
         const u = latLngToUtm(locateState.lat, locateState.lng);
+        if (typeof setPickerLocked === 'function') setPickerLocked(true);
         const statusEl = document.getElementById('locateStatus');
         if (statusEl) {
-          statusEl.textContent = `✓ บันทึกบริเวณก่อสร้าง (${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | UTM ${u.zone}${u.hemi} N ${u.northing.toFixed(1)}, E ${u.easting.toFixed(1)} | รัศมี ${locateState.radiusM} ม.) และจุดที่ตั้ง ${locateState.sitePoints.length} จุด — แสดงวงกลมสีแดงเส้นประบนแผ่น L-01 แล้ว`;
+          statusEl.textContent = `✓ บันทึกบริเวณก่อสร้าง (${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)} | UTM ${u.zone}${u.hemi} N ${u.northing.toFixed(1)}, E ${u.easting.toFixed(1)} | รัศมี ${locateState.radiusM} ม.) และจุดที่ตั้ง ${locateState.sitePoints.length} จุด — ล็อกแผนที่ 1 และ L-01 แล้ว (กดปลดล็อกหากต้องการแก้ไข)`;
         }
         const sheetL01 = document.getElementById('sheet-l01');
         if (sheetL01) sheetL01.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8884,7 +9173,7 @@
           <div class="tb-val">ผังบริเวณและแผนที่สังเขปสถานที่ก่อสร้าง</div>
         </div>
         <div><div class="tb-val">มาตราส่วน: ${escapeHtml(locateState.scale)}</div><div style="font-size:12px;color:#475569;">Lat/Lng: ${locateState.lat.toFixed(5)}, ${locateState.lng.toFixed(5)}</div><div style="font-size:11.5px;color:#0369a1;font-weight:700;">UTM ${centerUtm.zone}${centerUtm.hemi}: N ${centerUtm.northing.toFixed(1)}, E ${centerUtm.easting.toFixed(1)}</div><div style="font-size:11.5px;color:#475569;">รัศมีบริเวณ: ${locateState.radiusM} ม.</div></div>
-        <div style="text-align:center;background:#f1f5f9;"><div class="tb-lbl">แผ่นที่ (SHEET NO.)</div><div style="font-size:24px;font-weight:700;">L-01 / 08</div></div>
+        <div style="text-align:center;background:#f1f5f9;"><div class="tb-lbl">แผ่นที่ (SHEET NO.)</div><div style="font-size:24px;font-weight:700;">L-01 / 09</div></div>
       </aside>
     </div>
   </div>
@@ -8912,7 +9201,7 @@
     // =========================================================================
     // 7. MULTI-AREA MATERIAL PRICE DATABASE & BOQ ENGINE (v6, ≤ 85,000 THB)
     // =========================================================================
-    const BASE_BOQ_ITEMS = [{"no": "1.1", "cat": "STR", "desc": "ปูนซีเมนต์ปอร์ตแลนด์ ประเภท 1 มอก. (ถุง 50 กก.) งานฐานราก-เสา-คาน-พื้น", "qty": 50.0, "unit": "ถุง", "note": "f'c ≥ 210 ksc", "isBase": true}, {"no": "1.2", "cat": "STR", "desc": "ทรายหยาบ (ผสมคอนกรีตและปรับระดับรองพื้น)", "qty": 6.0, "unit": "ลบ.ม.", "note": "ทรายแม่น้ำสะอาด", "isBase": true}, {"no": "1.3", "cat": "STR", "desc": "หิน 1-2 ผสมคอนกรีต", "qty": 7.0, "unit": "ลบ.ม.", "note": "คละขนาด ≤ 20 มม.", "isBase": true}, {"no": "1.4", "cat": "STR", "desc": "เหล็กข้ออ้อย DB12 มอก. ยาว 10 ม. (ฐานราก F1, เสา C1, คานคอดิน B1)", "qty": 37.0, "unit": "เส้น", "note": "SD30 / SD40", "isBase": true}, {"no": "1.5", "cat": "STR", "desc": "เหล็กเส้นกลม RB6 มอก. ยาว 10 ม. (เหล็กปลอกและเอ็นทับหลัง)", "qty": 35.0, "unit": "เส้น", "note": "SR24", "isBase": true}, {"no": "1.6", "cat": "STR", "desc": "ตะแกรงเหล็กสำเร็จรูป Wire Mesh 4 มม. @20×20 ซม. (ยกม้วน 50 ตร.ม.)", "qty": 1.0, "unit": "ม้วน", "note": "เสริมพื้น S1", "isBase": true}, {"no": "1.7", "cat": "STR", "desc": "ลวดผูกเหล็ก เบอร์ 18", "qty": 10.0, "unit": "กก.", "note": "ผูกเหล็กเสริม", "isBase": true}, {"no": "1.8", "cat": "STR", "desc": "ไม้แบบหล่อคอนกรีตและไม้เคร่ายึดแบบ (หมุนเวียนงานเสา-คาน)", "qty": 1.0, "unit": "ชุด", "note": "ถอดใช้หมุนเวียน", "isBase": true}, {"no": "1.9", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 4\"×2\" หนา 1.5 มม. ยาว 6 ม. (อะเสและจันทัน)", "qty": 13.0, "unit": "เส้น", "note": "ไม่ต้องทาสีกันสนิม", "isBase": true}, {"no": "1.10", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 2\"×1\" หนา 1.2 มม. ยาว 6 ม. (แปหลังคา)", "qty": 12.0, "unit": "เส้น", "note": "ระยะห่าง @1.00 ม.", "isBase": true}, {"no": "2.1", "cat": "ARC", "desc": "อิฐบล็อกมาตรฐาน ขนาด 7×19×39 ซม. (พื้นที่ก่อสุทธิ ~65 ตร.ม.)", "qty": 880.0, "unit": "ก้อน", "note": "เผื่อเสียหาย 5%", "isBase": true}, {"no": "2.2", "cat": "ARC", "desc": "ปูนซีเมนต์ผสม งานก่อ-ฉาบ (ถุง 50 กก.)", "qty": 42.0, "unit": "ถุง", "note": "ก่อและฉาบ 2 ด้าน", "isBase": true}, {"no": "2.3", "cat": "ARC", "desc": "ทรายละเอียด (งานก่อและฉาบผนัง 2 ด้าน)", "qty": 5.0, "unit": "ลบ.ม.", "note": "ร่อนสะอาด", "isBase": true}, {"no": "2.4", "cat": "ARC", "desc": "หลังคาเมทัลชีท 0.35 มม. ติดฉนวน PE 5 มม. (สั่งตัดยาว 7.60 ม. × 10 แผ่น)", "qty": 76.0, "unit": "เมตร", "note": "รีดเต็มแผ่นไร้รอยต่อ", "isBase": true}, {"no": "2.5", "cat": "ARC", "desc": "แผ่นครอบข้างและครอบหัวจั่วเมทัลชีท ยาว 2.40 ม.", "qty": 10.0, "unit": "แผ่น", "note": "สีเดียวกับหลังคา", "isBase": true}, {"no": "2.6", "cat": "ARC", "desc": "กระเบื้องเซรามิกปูพื้น 40×40 ซม. (โถง ห้องนอน และห้องน้ำผิวกันลื่น)", "qty": 24.0, "unit": "กล่อง", "note": "1 ตร.ม./กล่อง", "isBase": true}, {"no": "2.7", "cat": "ARC", "desc": "ปูนกาวปูกระเบื้อง (5 ถุง) และกาวยาแนว (4 ถุง)", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐานงานปูพื้น", "isBase": true}, {"no": "2.8", "cat": "ARC", "desc": "ประตูบานเปิดสำเร็จรูป UPVC 0.80×2.00 ม. พร้อมวงกบและลูกบิด (D1)", "qty": 2.0, "unit": "ชุด", "note": "หน้าบ้าน / ห้องนอน", "isBase": true}, {"no": "2.9", "cat": "ARC", "desc": "ประตูห้องน้ำ PVC สำเร็จรูป 0.70×1.80 ม. พร้อมวงกบและกลอน (D2)", "qty": 1.0, "unit": "ชุด", "note": "กันน้ำ", "isBase": true}, {"no": "2.10", "cat": "ARC", "desc": "หน้าต่างบานเลื่อนอลูมิเนียมสำเร็จรูป 1.00×1.10 ม. พร้อมมุ้งลวด (W1)", "qty": 3.0, "unit": "ชุด", "note": "โถง / ห้องนอน", "isBase": true}, {"no": "2.11", "cat": "ARC", "desc": "บล็อกช่องลมห้องน้ำ (V1) และพลาสติกปูรองพื้นกันชื้นก่อนเทคอนกรีต", "qty": 1.0, "unit": "ชุด", "note": "ช่องลม 4 ก้อน", "isBase": true}, {"no": "2.12", "cat": "ARC", "desc": "สีน้ำอะคริลิกภายนอก-ภายใน (2 ถัง) และสีรองพื้นปูนใหม่ (1 ถัง) ขนาด 18 ลิตร", "qty": 1.0, "unit": "ชุด", "note": "ทา 2 เที่ยว", "isBase": true}, {"no": "3.1", "cat": "SAN", "desc": "โถสุขภัณฑ์ชักโครกประหยัดน้ำครบชุด (รองรับผู้สูงอายุ/ผู้ประสบภัย)", "qty": 1.0, "unit": "ชุด", "note": "ห้องน้ำ", "isBase": true}, {"no": "3.2", "cat": "SAN", "desc": "บ่อเกรอะ-บ่อซึมวงบ่อซีเมนต์ Ø 0.80 ม. (6 วง + ฝาปิด คสล. 2 ฝา)", "qty": 1.0, "unit": "ชุด", "note": "ระบบบำบัด 2 บ่อ", "isBase": true}, {"no": "3.3", "cat": "SAN", "desc": "ท่อประปา PVC 1/2\" (5 เส้น) และท่อน้ำทิ้ง/โสโครก PVC 2\", 4\" (5 เส้น)", "qty": 1.0, "unit": "ชุด", "note": "ชั้น 8.5 / 13.5", "isBase": true}, {"no": "3.4", "cat": "SAN", "desc": "ฝักบัว สายชำระ ก๊อกน้ำ 2 จุด วาล์ว ตะแกรงดักกลิ่น ข้อต่อและกาวทาท่อ", "qty": 1.0, "unit": "ชุด", "note": "อุปกรณ์ประปาครบชุด", "isBase": true}, {"no": "4.1", "cat": "ELE", "desc": "ตู้คอนซูเมอร์ยูนิต 4 ช่อง พร้อมเมนเบรกเกอร์กันดูด RCBO", "qty": 1.0, "unit": "ชุด", "note": "ป้องกันไฟรั่ว/ไฟดูด", "isBase": true}, {"no": "4.2", "cat": "ELE", "desc": "สายไฟ VAF 2×2.5 ตร.มม. และ 2×1.5 ตร.มม. มอก. (ม้วนละ 50 ม.)", "qty": 2.0, "unit": "ม้วน", "note": "แสงสว่างและปลั๊กไฟ", "isBase": true}, {"no": "4.3", "cat": "ELE", "desc": "โคมไฟ LED สำเร็จรูปประหยัดไฟ 18W–24W", "qty": 5.0, "unit": "ชุด", "note": "ครบทุกพื้นที่ใช้งาน", "isBase": true}, {"no": "4.4", "cat": "ELE", "desc": "สวิตช์ เต้ารับกราวด์คู่ บล็อกลอย กิ๊บตอกสาย และชุดแท่งกราวด์ดิน 1.8 ม.", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐาน วสท.", "isBase": true}, {"no": "5.1", "cat": "CON", "desc": "สกรูยิงหลังคาเมทัลชีทพร้อมแหวนยาง (300 ตัว) และลวดเชื่อม (2 กล่อง)", "qty": 1.0, "unit": "ชุด", "note": "งานมุงหลังคา/เชื่อม", "isBase": true}, {"no": "5.2", "cat": "CON", "desc": "ตะปูตอกไม้ ตะปูคอนกรีต ใบตัดเหล็ก/ปูน 4\" และเอ็นตีผัง", "qty": 1.0, "unit": "ชุด", "note": "วัสดุสิ้นเปลืองหน้างาน", "isBase": true}, {"no": "5.3", "cat": "CON", "desc": "ลูกกลิ้งทาสี แปรงทาสี กระดาษทราย และถุงมือผ้าทีมจิตอาสา (24 คู่)", "qty": 1.0, "unit": "ชุด", "note": "ความปลอดภัยจิตอาสา", "isBase": true}];
+    const BASE_BOQ_ITEMS = [{"no": "1.1", "cat": "STR", "desc": "ปูนซีเมนต์ปอร์ตแลนด์ ประเภท 1 มอก. (ถุง 50 กก.) งานฐานราก-เสา-คาน-พื้น", "qty": 50.0, "unit": "ถุง", "note": "f'c ≥ 210 ksc", "isBase": true}, {"no": "1.2", "cat": "STR", "desc": "ทรายหยาบ (ผสมคอนกรีตและปรับระดับรองพื้น)", "qty": 6.0, "unit": "ลบ.ม.", "note": "ทรายแม่น้ำสะอาด", "isBase": true}, {"no": "1.3", "cat": "STR", "desc": "หิน 1-2 ผสมคอนกรีต", "qty": 7.0, "unit": "ลบ.ม.", "note": "คละขนาด ≤ 20 มม.", "isBase": true}, {"no": "1.4", "cat": "STR", "desc": "เหล็กข้ออ้อย DB12 มอก. ยาว 10 ม. (ฐานราก F1, เสา C1, คานคอดิน B1)", "qty": 37.0, "unit": "เส้น", "note": "SD30 / SD40", "isBase": true}, {"no": "1.5", "cat": "STR", "desc": "เหล็กเส้นกลม RB6 มอก. ยาว 10 ม. (เหล็กปลอกและเอ็นทับหลัง)", "qty": 35.0, "unit": "เส้น", "note": "SR24", "isBase": true}, {"no": "1.6", "cat": "STR", "desc": "ตะแกรงเหล็กสำเร็จรูป Wire Mesh 4 มม. @20×20 ซม. (ยกม้วน 50 ตร.ม.)", "qty": 1.0, "unit": "ม้วน", "note": "เสริมพื้น S1", "isBase": true}, {"no": "1.7", "cat": "STR", "desc": "ลวดผูกเหล็ก เบอร์ 18", "qty": 10.0, "unit": "กก.", "note": "ผูกเหล็กเสริม", "isBase": true}, {"no": "1.8", "cat": "STR", "desc": "ไม้แบบหล่อคอนกรีตและไม้เคร่ายึดแบบ (หมุนเวียนงานเสา-คาน)", "qty": 1.0, "unit": "ชุด", "note": "ถอดใช้หมุนเวียน", "isBase": true}, {"no": "1.9", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 4\"×2\" หนา 1.5 มม. ยาว 6 ม. (อะเสและจันทัน)", "qty": 13.0, "unit": "เส้น", "note": "ไม่ต้องทาสีกันสนิม", "isBase": true}, {"no": "1.10", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 2\"×1\" หนา 1.2 มม. ยาว 6 ม. (แปหลังคา)", "qty": 12.0, "unit": "เส้น", "note": "ระยะห่าง @1.00 ม.", "isBase": true}, {"no": "2.1", "cat": "ARC", "desc": "อิฐบล็อกมาตรฐาน ขนาด 7×19×39 ซม. (พื้นที่ก่อสุทธิ ~65 ตร.ม.)", "qty": 880.0, "unit": "ก้อน", "note": "เผื่อเสียหาย 5%", "isBase": true}, {"no": "2.2", "cat": "ARC", "desc": "ปูนซีเมนต์ผสม งานก่อ-ฉาบ (ถุง 50 กก.)", "qty": 42.0, "unit": "ถุง", "note": "ก่อและฉาบ 2 ด้าน", "isBase": true}, {"no": "2.3", "cat": "ARC", "desc": "ทรายละเอียด (งานก่อและฉาบผนัง 2 ด้าน)", "qty": 5.0, "unit": "ลบ.ม.", "note": "ร่อนสะอาด", "isBase": true}, {"no": "2.4", "cat": "ARC", "desc": "หลังคาเมทัลชีท 0.35 มม. ติดฉนวน PE 5 มม. (สั่งตัดยาว 7.60 ม. × 10 แผ่น)", "qty": 76.0, "unit": "เมตร", "note": "รีดเต็มแผ่นไร้รอยต่อ", "isBase": true}, {"no": "2.5", "cat": "ARC", "desc": "แผ่นครอบข้างและครอบหัวจั่วเมทัลชีท ยาว 2.40 ม.", "qty": 10.0, "unit": "แผ่น", "note": "สีเดียวกับหลังคา", "isBase": true}, {"no": "2.6", "cat": "ARC", "desc": "กระเบื้องเซรามิกปูพื้น 40×40 ซม. (โถง ห้องนอน และห้องน้ำผิวกันลื่น)", "qty": 24.0, "unit": "กล่อง", "note": "1 ตร.ม./กล่อง", "isBase": true}, {"no": "2.7", "cat": "ARC", "desc": "ปูนกาวปูกระเบื้อง (5 ถุง) และกาวยาแนว (4 ถุง)", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐานงานปูพื้น", "isBase": true}, {"no": "2.8", "cat": "ARC", "desc": "ประตูบานเปิดสำเร็จรูป UPVC 0.80×2.00 ม. พร้อมวงกบและลูกบิด (D1)", "qty": 2.0, "unit": "ชุด", "note": "หน้าบ้าน / ห้องนอน", "isBase": true}, {"no": "2.9", "cat": "ARC", "desc": "ประตูห้องน้ำ PVC สำเร็จรูป 0.70×1.80 ม. พร้อมวงกบและกลอน (D2)", "qty": 1.0, "unit": "ชุด", "note": "กันน้ำ (เปิดออก)", "isBase": true}, {"no": "2.10", "cat": "ARC", "desc": "หน้าต่างบานเลื่อนอลูมิเนียมสำเร็จรูป 1.00×1.10 ม. พร้อมมุ้งลวด (W1)", "qty": 3.0, "unit": "ชุด", "note": "โถง / ห้องนอน", "isBase": true}, {"no": "2.11", "cat": "ARC", "desc": "บล็อกช่องลมห้องน้ำ (V1) และพลาสติกปูรองพื้นกันชื้นก่อนเทคอนกรีต", "qty": 1.0, "unit": "ชุด", "note": "ช่องลม 4 ก้อน", "isBase": true}, {"no": "2.12", "cat": "ARC", "desc": "สีน้ำอะคริลิกภายนอก-ภายใน (2 ถัง) และสีรองพื้นปูนใหม่ (1 ถัง) ขนาด 18 ลิตร", "qty": 1.0, "unit": "ชุด", "note": "ทา 2 เที่ยว", "isBase": true}, {"no": "3.1", "cat": "SAN", "desc": "โถสุขภัณฑ์ชักโครกประหยัดน้ำครบชุด (รองรับผู้สูงอายุ/ผู้ประสบภัย)", "qty": 1.0, "unit": "ชุด", "note": "ห้องน้ำ", "isBase": true}, {"no": "3.2", "cat": "SAN", "desc": "บ่อเกรอะ-บ่อซึมวงบ่อซีเมนต์ Ø 0.80 ม. (6 วง + ฝาปิด คสล. 2 ฝา)", "qty": 1.0, "unit": "ชุด", "note": "ระบบบำบัด 2 บ่อ", "isBase": true}, {"no": "3.3", "cat": "SAN", "desc": "ท่อประปา PVC 1/2\" (5 เส้น) และท่อน้ำทิ้ง/โสโครก PVC 2\", 4\" (5 เส้น)", "qty": 1.0, "unit": "ชุด", "note": "ชั้น 8.5 / 13.5", "isBase": true}, {"no": "3.4", "cat": "SAN", "desc": "ฝักบัว สายชำระ ก๊อกน้ำ 2 จุด วาล์ว ตะแกรงดักกลิ่น ข้อต่อและกาวทาท่อ", "qty": 1.0, "unit": "ชุด", "note": "อุปกรณ์ประปาครบชุด", "isBase": true}, {"no": "4.1", "cat": "ELE", "desc": "ตู้คอนซูเมอร์ยูนิต 4 ช่อง พร้อมเมนเบรกเกอร์กันดูด RCBO", "qty": 1.0, "unit": "ชุด", "note": "ป้องกันไฟรั่ว/ไฟดูด", "isBase": true}, {"no": "4.2", "cat": "ELE", "desc": "สายไฟ VAF 2×2.5 ตร.มม. และ 2×1.5 ตร.มม. มอก. (ม้วนละ 50 ม.)", "qty": 2.0, "unit": "ม้วน", "note": "แสงสว่างและปลั๊กไฟ", "isBase": true}, {"no": "4.3", "cat": "ELE", "desc": "โคมไฟ LED สำเร็จรูปประหยัดไฟ 18W–24W", "qty": 5.0, "unit": "ชุด", "note": "ครบทุกพื้นที่ใช้งาน", "isBase": true}, {"no": "4.4", "cat": "ELE", "desc": "สวิตช์ เต้ารับกราวด์คู่ บล็อกลอย กิ๊บตอกสาย และชุดแท่งกราวด์ดิน 1.8 ม.", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐาน วสท.", "isBase": true}, {"no": "5.1", "cat": "CON", "desc": "สกรูยิงหลังคาเมทัลชีทพร้อมแหวนยาง (300 ตัว) และลวดเชื่อม (2 กล่อง)", "qty": 1.0, "unit": "ชุด", "note": "งานมุงหลังคา/เชื่อม", "isBase": true}, {"no": "5.2", "cat": "CON", "desc": "ตะปูตอกไม้ ตะปูคอนกรีต ใบตัดเหล็ก/ปูน 4\" และเอ็นตีผัง", "qty": 1.0, "unit": "ชุด", "note": "วัสดุสิ้นเปลืองหน้างาน", "isBase": true}, {"no": "5.3", "cat": "CON", "desc": "ลูกกลิ้งทาสี แปรงทาสี กระดาษทราย และถุงมือผ้าทีมจิตอาสา (24 คู่)", "qty": 1.0, "unit": "ชุด", "note": "ความปลอดภัยจิตอาสา", "isBase": true}];
     const DEMO_BUDGET_PRICES = {"1.1": 135, "1.2": 380, "1.3": 450, "1.4": 142, "1.5": 40, "1.6": 850, "1.7": 45, "1.8": 1500, "1.9": 420, "1.10": 195, "2.1": 6.5, "2.2": 118, "2.3": 380, "2.4": 108, "2.5": 160, "2.6": 165, "2.7": 950, "2.8": 1850, "2.9": 1050, "2.10": 1550, "2.11": 550, "2.12": 3800, "3.1": 2200, "3.2": 2400, "3.3": 1100, "3.4": 950, "4.1": 1650, "4.2": 950, "4.3": 120, "4.4": 750, "5.1": 650, "5.2": 500, "5.3": 550};
     const DEMO_RETAIL_PRICES = {"1.1": 155, "1.2": 480, "1.3": 560, "1.4": 165, "1.5": 48, "1.6": 1050, "1.7": 55, "1.8": 3200, "1.9": 510, "1.10": 240, "2.1": 8.0, "2.2": 135, "2.3": 480, "2.4": 128, "2.5": 200, "2.6": 195, "2.7": 1200, "2.8": 2250, "2.9": 1300, "2.10": 1950, "2.11": 700, "2.12": 4600, "3.1": 2800, "3.2": 3000, "3.3": 1350, "3.4": 1250, "4.1": 2100, "4.2": 1150, "4.3": 160, "4.4": 950, "5.1": 800, "5.2": 650, "5.3": 700};
     const PDB_STORAGE_KEY = 'home1sand_pricedb_v6';
@@ -10635,16 +10924,23 @@ ${res.html}</body></html>`;
       bind('btnBbModalClose', () => document.getElementById('boqBookModal').classList.remove('open'));
     })();
 
-    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v14)
+    // 8. QUICK GPS BUTTONS NEXT TO MAP SELECTORS (HOME-85K_v16)
     (function initQuickGpsButtons() {
+      const btnLocLock = document.getElementById('btnLocateLockMap');
+      if (btnLocLock) {
+        btnLocLock.addEventListener('click', () => {
+          if (typeof setMapLockedHook === 'function') setMapLockedHook(!mapLocked);
+        });
+      }
       const btnPkQuick = document.getElementById('btnPickerGpsQuick');
       const btnPkOrig = document.getElementById('btnPickerUseGps');
       if (btnPkQuick && btnPkOrig) {
-        btnPkQuick.addEventListener('click', () => btnPkOrig.click());
+        btnPkQuick.addEventListener('click', () => { if (!mapLocked) btnPkOrig.click(); });
       }
       const btnLocGps = document.getElementById('btnLocUseGps');
       if (btnLocGps) {
         btnLocGps.addEventListener('click', () => {
+          if (mapLocked) return;
           const statusEl = document.getElementById('locateStatus');
           if (!navigator.geolocation) {
             if (statusEl) statusEl.textContent = 'เบราว์เซอร์นี้ไม่รองรับการอ่านพิกัด GPS';
@@ -10679,6 +10975,7 @@ ${res.html}</body></html>`;
         let panLastY = 0;
 
         locCanvas.addEventListener('mousedown', (e) => {
+          if (mapLocked) return;
           if (locateState.tool !== 'select') return;
           if (locateState.draggingCallout || locateState.draggingIdx >= 0) return;
           isPanningMap = true;
@@ -10689,6 +10986,7 @@ ${res.html}</body></html>`;
         });
 
         window.addEventListener('mousemove', (e) => {
+          if (mapLocked) { isPanningMap = false; return; }
           if (!isPanningMap) return;
           const dx = e.clientX - panLastX;
           const dy = e.clientY - panLastY;
