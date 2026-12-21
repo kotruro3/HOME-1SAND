@@ -2207,7 +2207,54 @@
 <body>
 
   <!-- Top Navigation & Export Toolbar -->
-  <header class="toolbar">
+  <!-- File Menu Bar (โทน B ครีม–เขียว) -->
+<div class="h1s-filebar" role="toolbar" aria-label="เมนูจัดการไฟล์โครงการ">
+  <div class="h1s-filebar-group">
+    <strong style="font-size:13.5px;margin-right:4px;">HOME - 1SAND</strong>
+    <button type="button" class="h1s-btn" id="h1sBtnNew" title="สร้างโครงการใหม่ (Ctrl+N)">🆕 NEW</button>
+    <button type="button" class="h1s-btn" id="h1sBtnOpen" title="เปิดโครงการที่บันทึกไว้ (Ctrl+O)">📂 OPEN</button>
+    <button type="button" class="h1s-btn" id="h1sBtnSave" title="บันทึกโครงการ (Ctrl+S)">💾 SAVE</button>
+    <button type="button" class="h1s-btn accent" id="h1sBtnExport" title="ศูนย์รวมส่งออกไฟล์ (Ctrl+E)">📤 EXPORT</button>
+    <input type="file" id="h1sOpenJsonInput" accept=".json,application/json" style="display:none;">
+  </div>
+  <div class="h1s-filebar-group">
+    <button type="button" class="h1s-btn" id="h1sBtnDiag" title="ตรวจความสมบูรณ์ของทั้ง 4 แท็บ">🩺 ตรวจระบบ</button>
+    <span style="font-size:11.5px;opacity:0.85;">v17</span>
+  </div>
+</div>
+
+<div class="h1s-statusbar" id="h1sStatusBar">
+  <div><strong>โครงการ:</strong> <span id="h1sCurProjName">—</span> · <strong>แท็บ:</strong> <span id="h1sCurTabName">③ แบบก่อสร้าง</span></div>
+  <div id="h1sSaveStatus">พร้อมใช้งาน (บันทึกฐานราคา: home1sand_pricedb_v6)</div>
+</div>
+
+<div class="h1s-modal" id="h1sOpenModal" role="dialog" aria-modal="true" aria-label="เปิดโครงการ">
+  <div class="h1s-modal-card">
+    <div class="h1s-modal-head"><span>📂 เปิดโครงการที่บันทึกไว้ / นำเข้าไฟล์ .json</span><button type="button" class="h1s-btn" data-h1s-close="h1sOpenModal">✕ ปิด</button></div>
+    <div class="h1s-modal-body">
+      <button type="button" class="h1s-btn" id="h1sBtnImportJson" style="align-self:flex-start;">📥 นำเข้าไฟล์โครงการ (.json)</button>
+      <div id="h1sSavedList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="h1s-modal" id="h1sExportModal" role="dialog" aria-modal="true" aria-label="ศูนย์รวมส่งออกไฟล์">
+  <div class="h1s-modal-card">
+    <div class="h1s-modal-head"><span>📤 EXPORT — ศูนย์รวมส่งออกไฟล์ทั้ง 4 แท็บ</span><button type="button" class="h1s-btn" data-h1s-close="h1sExportModal">✕ ปิด</button></div>
+    <div class="h1s-modal-body">
+      <button type="button" class="h1s-btn accent" id="h1sExpProjJson">💾 ส่งออกไฟล์โครงการฉบับเต็ม (.json — รวมแท็บ ① ② ④)</button>
+      <button type="button" class="h1s-btn" id="h1sExpPng">🖼️ ส่งออกแผ่นแบบปัจจุบันเป็น PNG (A4)</button>
+      <button type="button" class="h1s-btn" id="h1sExpPdf">🖨️ พิมพ์ / บันทึกเป็น PDF (A4 แนวนอน)</button>
+      <button type="button" class="h1s-btn" id="h1sExpDxf">📐 ส่งออกไฟล์ CAD (.dxf) ครบ 9 แผ่น</button>
+      <button type="button" class="h1s-btn" id="h1sExpLocHtml">🗺️ ส่งออกแผ่นแผนที่ L-01 (.html)</button>
+      <button type="button" class="h1s-btn" id="h1sExpBoqXlsx">📊 ส่งออกรูปเล่ม BOQ (.xlsx)</button>
+      <button type="button" class="h1s-btn" id="h1sExpBoqPdf">📕 ส่งออกรูปเล่ม BOQ (.pdf)</button>
+    </div>
+  </div>
+</div>
+<div class="h1s-toast" id="h1sToast"></div>
+
+<header class="toolbar">
     <div class="toolbar-brand">
       <div class="toolbar-title">HOME-85K_v16 | ระบบออกแบบบ้าน ผังบริเวณแผนที่ฟรี 16 แหล่ง & ควบคุม BOQ ≤ 85,000 ฿</div>
       <div class="toolbar-sub">ต้นฉบับคงฟังก์ชันเดิม | วงเงินค่าวัสดุเป้าหมาย ≤ 85,000 บาท | ตรวจสอบแบบและ BOQ ก่อนใช้งานจริง</div>
@@ -8430,7 +8477,7 @@
           'locLat', 'locLng', 'locRadius',
           'btnLocUpdate', 'btnLocResetCenter',
           'locUtmN', 'locUtmE', 'locUtmZone', 'btnLocApplyUtm',
-          'btnLocUseGps', 'locScale', 'locBasemap'
+          'btnLocUseGps', 'locScale', 'locBasemap', 'pickerScaleSelect', 'btnPickerAutoScale'
         ].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.disabled = pickerState.locked;
@@ -9037,6 +9084,7 @@
       const btnAutoScale = document.getElementById('btnPickerAutoScale');
       if (pkScaleSel) {
         pkScaleSel.addEventListener('change', () => {
+          if (typeof mapLocked !== 'undefined' && mapLocked) return;
           locateState.scale = pkScaleSel.value;
           const mainScale = document.getElementById('locScale');
           if (mainScale) mainScale.value = pkScaleSel.value;
@@ -9046,6 +9094,7 @@
       }
       if (btnAutoScale) {
         btnAutoScale.addEventListener('click', () => {
+          if (typeof mapLocked !== 'undefined' && mapLocked) return;
           const z = pickerState.zoom;
           let rec = '1:5000';
           if (z >= 18) rec = '1:1000';
@@ -10831,7 +10880,77 @@ ${res.html}</body></html>`;
                   <style>
                     .bb-page{width:100%!important;height:100%!important;box-sizing:border-box;}
                     ${document.querySelector('style') ? document.querySelector('style').textContent : ''}
-                  </style>
+                  
+/* ===== HOME-1SAND v17: Top File Bar (โทน B ครีม–เขียว) ===== */
+:root {
+  --h1s-green-dark: #0f4d2a;
+  --h1s-green-btn: #2c6344;
+  --h1s-green-hover: #3b7a57;
+  --h1s-green-border: #799c88;
+  --h1s-cream-bg: #fff6dc;
+  --h1s-cream-border: #e5d4a6;
+  --h1s-ink: #163020;
+}
+.h1s-filebar {
+  position: sticky; top: 0; z-index: 120;
+  background: var(--h1s-green-dark); color: #ffffff;
+  padding: 6px 16px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.h1s-filebar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.h1s-btn {
+  font-family: var(--font-th); font-size: 13px; font-weight: 700;
+  color: #ffffff; background: var(--h1s-green-btn);
+  border: 1px solid var(--h1s-green-border); border-radius: 6px;
+  padding: 5px 11px; cursor: pointer; display: inline-flex;
+  align-items: center; gap: 5px; transition: background 0.15s;
+}
+.h1s-btn:hover { background: var(--h1s-green-hover); }
+.h1s-btn.accent { background: #1e7a48; border-color: #a7f3d0; }
+.h1s-statusbar {
+  background: var(--h1s-cream-bg); color: var(--h1s-ink);
+  border-bottom: 1px solid var(--h1s-cream-border);
+  padding: 5px 16px; font-size: 12.5px; display: flex;
+  flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.toolbar { position: relative; top: auto; }
+.h1s-modal {
+  display: none; position: fixed; inset: 0; z-index: 1500;
+  background: rgba(15,23,42,0.55); align-items: center;
+  justify-content: center; padding: 16px;
+}
+.h1s-modal.open { display: flex; }
+.h1s-modal-card {
+  background: #ffffff; color: #0f172a; width: min(560px,100%);
+  max-height: 82vh; overflow: auto; border-radius: 12px;
+  border: 2px solid var(--h1s-green-dark);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.h1s-modal-head {
+  background: var(--h1s-green-dark); color: #ffffff;
+  padding: 10px 14px; display: flex; justify-content: space-between;
+  align-items: center; font-weight: 700;
+}
+.h1s-modal-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.h1s-proj-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #f8fafc;
+}
+.h1s-toast {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2000;
+  background: var(--h1s-green-dark); color: #ffffff; padding: 10px 14px;
+  border-radius: 8px; font-size: 13px; font-weight: 600; opacity: 0;
+  pointer-events: none; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s;
+}
+.h1s-toast.show { opacity: 1; transform: translateY(0); }
+.main-tabs { background: #145c34; border-bottom: 2px solid var(--h1s-cream-border); }
+.tab-btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.25); color: #f0fdf4; }
+.tab-btn.active { background: var(--h1s-cream-bg); border-color: #d4b86a; color: var(--h1s-green-dark); }
+@media print {
+  .h1s-filebar, .h1s-statusbar, .h1s-modal, .h1s-toast { display: none !important; }
+}
+</style>
                   ${el.outerHTML}
                 </div>
               </foreignObject>
@@ -11010,7 +11129,7 @@ ${res.html}</body></html>`;
         window.addEventListener('mouseup', () => {
           if (!isPanningMap) return;
           isPanningMap = false;
-          locCanvas.style.cursor = locateState.tool === 'select' ? 'grab' : 'crosshair';
+          locCanvas.style.cursor = (typeof mapLocked !== 'undefined' && mapLocked) ? 'not-allowed' : (locateState.tool === 'select' ? 'grab' : 'crosshair');
           if (panMoved) {
             loadLocateTiles();
           }
@@ -11018,7 +11137,259 @@ ${res.html}</body></html>`;
       }
     })();
 
-  </script>
+  
+/* ===== HOME-1SAND v17: Unified NEW / OPEN / SAVE / EXPORT Hooks ===== */
+(function initHome1SandFileMenu() {
+  const PROJ_LIST_KEY = 'home1sand_projects_v1';
+  const toastEl = document.getElementById('h1sToast');
+  const toast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  };
+
+  const dpMap = [
+    ['dpDept', 'dept'], ['dpHeaderSub', 'headerSub'], ['dpProjectName', 'projectName'],
+    ['dpLocation', 'location'], ['dpOwner', 'owner'], ['dpRev', 'rev'],
+    ['dpDrafterName', 'drafterName'], ['dpDrafterPos', 'drafterPos'],
+    ['dpEngName', 'engName'], ['dpEngPos', 'engPos'],
+    ['dpCheckerName', 'checkerName'], ['dpCheckerPos', 'checkerPos'],
+    ['dpEndorseName', 'endorseName'], ['dpEndorsePos', 'endorsePos'],
+    ['dpApproveName', 'approveName'], ['dpApprovePos', 'approvePos']
+  ];
+
+  function buildSnapshot() {
+    return {
+      format: 'HOME-1SAND-PROJECT',
+      version: 17,
+      savedAt: new Date().toISOString(),
+      projectData: JSON.parse(JSON.stringify(projectData)),
+      locateState: {
+        lat: locateState.lat, lng: locateState.lng, radiusM: locateState.radiusM,
+        scale: locateState.scale, basemap: locateState.basemap, opacity: locateState.opacity,
+        showCircle: locateState.showCircle, showCompass: locateState.showCompass,
+        showGrid: locateState.showGrid, showProjectCallout: locateState.showProjectCallout,
+        calloutPointIdx: locateState.calloutPointIdx, calloutPosNorm: locateState.calloutPosNorm,
+        shapes: locateState.shapes || [], sitePoints: locateState.sitePoints || [],
+        hasConfirmedSite: !!locateState.hasConfirmedSite,
+        zoomLevel: locateState.zoomLevel, mapLocked: (typeof mapLocked !== 'undefined') ? !!mapLocked : false
+      },
+      priceDbState: JSON.parse(JSON.stringify(priceDbState))
+    };
+  }
+
+  function applySnapshot(snap) {
+    if (!snap || !snap.projectData) throw new Error('ไฟล์ไม่มีข้อมูล projectData');
+    Object.assign(projectData, snap.projectData);
+    dpMap.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = projectData[key] ?? '';
+    });
+    const prev = document.getElementById('dpLogoPreview');
+    if (prev) {
+      prev.innerHTML = projectData.logoDataUrl
+        ? `<img src="${projectData.logoDataUrl}" alt="โลโก้">`
+        : 'ยังไม่มีโลโก้';
+    }
+    if (snap.locateState) {
+      const ls = snap.locateState;
+      Object.assign(locateState, {
+        lat: Number(ls.lat) || locateState.lat,
+        lng: Number(ls.lng) || locateState.lng,
+        radiusM: Number(ls.radiusM) || 120,
+        scale: ls.scale || '1:5000',
+        basemap: ls.basemap || 'esri_img',
+        opacity: Number(ls.opacity ?? 1),
+        showCircle: ls.showCircle !== false,
+        showCompass: ls.showCompass !== false,
+        showGrid: ls.showGrid !== false,
+        showProjectCallout: ls.showProjectCallout !== false,
+        calloutPointIdx: Number(ls.calloutPointIdx) || 0,
+        calloutPosNorm: ls.calloutPosNorm || null,
+        shapes: Array.isArray(ls.shapes) ? ls.shapes : [],
+        sitePoints: Array.isArray(ls.sitePoints) ? ls.sitePoints : [],
+        hasConfirmedSite: !!ls.hasConfirmedSite,
+        zoomLevel: ls.zoomLevel ?? null
+      });
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+      setVal('locLat', locateState.lat.toFixed(6));
+      setVal('locLng', locateState.lng.toFixed(6));
+      setVal('locRadius', String(locateState.radiusM));
+      setVal('locScale', locateState.scale);
+      setVal('pickerScaleSelect', locateState.scale);
+      setVal('locBasemap', locateState.basemap);
+      setChk('chkLocCircle', locateState.showCircle);
+      setChk('chkLocCompass', locateState.showCompass);
+      setChk('chkLocGrid', locateState.showGrid);
+      setChk('chkLocCallout', locateState.showProjectCallout);
+      updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
+      updateCalloutPointOptions();
+      if (typeof syncPickerFromMainHook === 'function') syncPickerFromMainHook();
+      if (typeof setMapLockedHook === 'function') setMapLockedHook(!!ls.mapLocked);
+      loadLocateTiles();
+    }
+    if (snap.priceDbState && Array.isArray(snap.priceDbState.profiles) && snap.priceDbState.profiles.length > 0) {
+      priceDbState = snap.priceDbState;
+      savePriceDbState();
+    }
+    renderAllTitleBlocks();
+    renderLocateMap();
+    renderPriceDbUI();
+    updateStatus();
+  }
+
+  function loadLibrary() {
+    try { return JSON.parse(localStorage.getItem(PROJ_LIST_KEY) || '[]'); } catch { return []; }
+  }
+  function saveLibrary(list) { localStorage.setItem(PROJ_LIST_KEY, JSON.stringify(list)); }
+
+  function updateStatus() {
+    const nm = document.getElementById('h1sCurProjName');
+    const tb = document.getElementById('h1sCurTabName');
+    if (nm) nm.textContent = (projectData.projectName || 'ไม่ระบุชื่อ').slice(0, 48);
+    const activeBtn = document.querySelector('.tab-btn.active');
+    if (tb && activeBtn) tb.textContent = activeBtn.textContent.trim();
+  }
+
+  function renderSavedList() {
+    const box = document.getElementById('h1sSavedList');
+    if (!box) return;
+    const list = loadLibrary();
+    if (!list.length) {
+      box.innerHTML = '<div style="color:#64748b;font-size:13px;">ยังไม่มีโครงการที่บันทึกในเบราว์เซอร์ — กด 💾 SAVE เพื่อบันทึกชุดแรก</div>';
+      return;
+    }
+    box.innerHTML = list.map((p, i) => `
+      <div class="h1s-proj-row">
+        <div><strong>${escapeHtml(p.name)}</strong><div style="font-size:11.5px;color:#64748b;">${new Date(p.savedAt).toLocaleString('th-TH')}</div></div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="h1s-btn" data-open-idx="${i}">เปิด</button>
+          <button type="button" class="h1s-btn" style="background:#991b1b;border-color:#fca5a5;" data-del-idx="${i}">ลบ</button>
+        </div>
+      </div>`).join('');
+    box.querySelectorAll('[data-open-idx]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const item = loadLibrary()[Number(b.dataset.openIdx)];
+        if (item) {
+          applySnapshot(item.data);
+          document.getElementById('h1sOpenModal').classList.remove('open');
+          toast('เปิดโครงการ: ' + item.name);
+        }
+      });
+    });
+    box.querySelectorAll('[data-del-idx]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const arr = loadLibrary();
+        arr.splice(Number(b.dataset.delIdx), 1);
+        saveLibrary(arr);
+        renderSavedList();
+      });
+    });
+  }
+
+  function doSave() {
+    const defaultName = (projectData.projectName || 'โครงการ HOME-1SAND').slice(0, 60);
+    const name = prompt('ตั้งชื่อสำหรับบันทึกโครงการ:', defaultName);
+    if (!name || !name.trim()) return;
+    const snap = buildSnapshot();
+    const list = loadLibrary();
+    const existing = list.findIndex((x) => x.name === name.trim());
+    const entry = { name: name.trim(), savedAt: snap.savedAt, data: snap };
+    if (existing >= 0) list[existing] = entry; else list.unshift(entry);
+    try {
+      saveLibrary(list);
+      const st = document.getElementById('h1sSaveStatus');
+      if (st) st.textContent = `✓ บันทึก "${entry.name}" เมื่อ ${new Date().toLocaleTimeString('th-TH')}`;
+      toast('บันทึกโครงการเรียบร้อยแล้ว');
+    } catch {
+      toast('พื้นที่ localStorage เต็ม แนะนำส่งออกเป็นไฟล์ .json แทน');
+    }
+  }
+
+  function doNew() {
+    if (!confirm('สร้างโครงการใหม่และล้างค่าปัจจุบันกลับเป็นค่าเริ่มต้น? (แนะนำกด SAVE ก่อน)')) return;
+    if (typeof setMapLockedHook === 'function') setMapLockedHook(false);
+    applySnapshot({
+      projectData: {
+        logoDataUrl: '', dept: 'กองช่าง / โครงการสร้างบ้านจิตอาสา',
+        headerSub: 'แบบยื่นขออนุญาตก่อสร้าง (พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)',
+        projectName: 'บ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย ชั้นเดียว 6.00 × 6.00 ม. (พื้นที่ใช้สอย 36.00 ตร.ม.)',
+        location: '', owner: '', rev: 'Rev. 01 | หน่วย: เมตร (ม.)',
+        drafterName: '', drafterPos: '', engName: '', engPos: '',
+        checkerName: '', checkerPos: '', endorseName: '', endorsePos: '',
+        approveName: '', approvePos: ''
+      },
+      locateState: { lat: 14.7325, lng: 102.1640, radiusM: 120, scale: '1:5000', basemap: 'esri_img', opacity: 1, shapes: [], sitePoints: [], hasConfirmedSite: false, mapLocked: false },
+      priceDbState: createDefaultPriceDbState()
+    });
+    switchMainTab('panel-data-project');
+    toast('เริ่มโครงการใหม่เรียบร้อยแล้ว');
+  }
+
+  document.getElementById('h1sBtnNew')?.addEventListener('click', doNew);
+  document.getElementById('h1sBtnOpen')?.addEventListener('click', () => { renderSavedList(); document.getElementById('h1sOpenModal').classList.add('open'); });
+  document.getElementById('h1sBtnSave')?.addEventListener('click', doSave);
+  document.getElementById('h1sBtnExport')?.addEventListener('click', () => document.getElementById('h1sExportModal').classList.add('open'));
+  document.querySelectorAll('[data-h1s-close]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.h1sClose)?.classList.remove('open')));
+
+  document.getElementById('h1sBtnImportJson')?.addEventListener('click', () => document.getElementById('h1sOpenJsonInput')?.click());
+  document.getElementById('h1sOpenJsonInput')?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        applySnapshot(JSON.parse(String(ev.target.result || '')));
+        document.getElementById('h1sOpenModal').classList.remove('open');
+        toast('นำเข้าโครงการสำเร็จ: ' + file.name);
+      } catch (err) { toast('เปิดไฟล์ไม่สำเร็จ: ' + err.message); }
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  const clickId = (id) => { document.getElementById('h1sExportModal').classList.remove('open'); document.getElementById(id)?.click(); };
+  document.getElementById('h1sExpProjJson')?.addEventListener('click', () => {
+    const snap = buildSnapshot();
+    const fname = 'HOME-1SAND_Project_' + new Date().toISOString().slice(0, 10) + '.json';
+    downloadTextFile(fname, JSON.stringify(snap, null, 2), 'application/json;charset=utf-8');
+    document.getElementById('h1sExportModal').classList.remove('open');
+    toast('ดาวน์โหลดไฟล์โครงการ .json แล้ว');
+  });
+  document.getElementById('h1sExpPng')?.addEventListener('click', () => clickId('btnExportPng'));
+  document.getElementById('h1sExpPdf')?.addEventListener('click', () => clickId('btnPrintPdf'));
+  document.getElementById('h1sExpDxf')?.addEventListener('click', () => clickId('btnDownloadDxf'));
+  document.getElementById('h1sExpLocHtml')?.addEventListener('click', () => clickId('btnLocExportHtml'));
+  document.getElementById('h1sExpBoqXlsx')?.addEventListener('click', () => clickId('btnBbExportXlsx'));
+  document.getElementById('h1sExpBoqPdf')?.addEventListener('click', () => clickId('btnBbExportPdf'));
+
+  document.getElementById('h1sBtnDiag')?.addEventListener('click', () => {
+    const panels = ['panel-data-project', 'panel-locate', 'panel-drawings', 'panel-pricedb']
+      .map((id) => `${document.getElementById(id) ? '✓' : '✗'} ${id}`).join('\n');
+    const sheets = document.querySelectorAll('.sheet').length;
+    const locked = (typeof mapLocked !== 'undefined') ? !!mapLocked : false;
+    toast(`ตรวจครบ: แผ่นแบบ ${sheets}/9 | ล็อกแผนที่: ${locked ? 'ON' : 'OFF'} | ชุดราคา: ${priceDbState.profiles.length}`);
+    alert(`ผลตรวจระบบ HOME-85K\n${panels}\n\n• แผ่นแบบทั้งหมด: ${sheets} แผ่น (L-01 + 8 แผ่นในแท็บ ③)\n• สถานะล็อกแผนที่: ${locked ? 'ล็อกอยู่' : 'ปลดล็อก'}\n• โปรไฟล์ราคาใน localStorage: ${priceDbState.profiles.length} ชุด`);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    if (['input', 'textarea', 'select'].includes(tag)) return;
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'n') { e.preventDefault(); doNew(); }
+    else if (k === 'o') { e.preventDefault(); renderSavedList(); document.getElementById('h1sOpenModal').classList.add('open'); }
+    else if (k === 's') { e.preventDefault(); doSave(); }
+    else if (k === 'e') { e.preventDefault(); document.getElementById('h1sExportModal').classList.add('open'); }
+  });
+
+  document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => setTimeout(updateStatus, 0)));
+  updateStatus();
+})();
+</script>
 
 </body>
 </html>
