@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Construction Permit Drawings — Wall Removal &amp; Front Slab Added</title>
+  <title>Construction Permit Drawings — Title Block +50% Logo &amp; Quantity-Only BOQ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -76,6 +76,7 @@
       gap: 20px;
     }
 
+    /* A4 Landscape Sheet */
     .sheet {
       width: var(--paper-w);
       height: var(--paper-h);
@@ -134,7 +135,7 @@
       white-space: normal;
     }
 
-    /* Title Block +50% LOGO */
+    /* ===== 1. ขยาย LOGO ใน Title Block ขึ้น 50% ===== */
     .title-block,
     .titleblock {
       border: 1.2px solid var(--line);
@@ -181,6 +182,7 @@
       object-fit: contain;
     }
 
+    /* ===== 2. ควบคุมตัวอักษรทั้งหมดให้อยู่ในกรอบทุกหน้า ===== */
     .title-block .tb-dept,
     .titleblock .tb-dept {
       font-size: 10.5px;
@@ -196,7 +198,9 @@
     }
 
     .title-block .tb-sign,
-    .titleblock .tb-sign {
+    .titleblock .tb-sign,
+    .title-block td,
+    .titleblock td {
       font-size: 8.5px;
       line-height: 1.2;
       white-space: normal;
@@ -320,119 +324,34 @@
 <body>
   <div class="toolbar">
     <div>
-      <strong>แบบก่อสร้าง (A4 Landscape)</strong> — ยกเลิกผนัง Line 3 (A-B) และ Line A (2-3) | เพิ่มพื้นคอนกรีตหน้าอาคาร 2.00×6.00 ม. หนา 10 ซม. | ตารางแสดงเฉพาะปริมาณ
+      <strong>แบบก่อสร้าง (A4 Landscape)</strong> — โลโก้ Title Block +50% | ตัวอักษรอยู่ในกรอบทุกหน้า | ตารางประมาณการวัสดุ (แสดงเฉพาะปริมาณ)
     </div>
     <div class="toolbar-actions">
       <button type="button" onclick="showSheet('all')">แสดงทุกหน้า</button>
-      <button type="button" onclick="showSheet('sheet-a01')">A-01</button>
+      <button type="button" onclick="showSheet('sheet-l01')">L-01</button>
       <button type="button" onclick="showSheet('sheet-q01')">Q-01</button>
-      <button type="button" id="btnPrintPdf" class="primary">พิมพ์ / PDF</button>
+      <button type="button" id="btnExportPng" class="primary">Export PNG</button>
+      <button type="button" id="btnLocExportDxf">Export DXF (L-01)</button>
+      <button type="button" id="btnPrintPdf">พิมพ์ / PDF</button>
     </div>
   </div>
 
   <div class="workspace" id="sheetsWorkspace">
-    <!-- Sheet A-01: Floor Plan with removed walls & added front concrete slab -->
-    <section class="sheet" id="sheet-a01" data-sheet-no="A-01" data-title="แปลนพื้นและผังผนัง (ปรับปรุง)">
+    <!-- Sheet L-01 -->
+    <section class="sheet" id="sheet-l01" data-sheet-no="L-01" data-title="ผังบริเวณและแผนที่สังเขป">
       <div class="drawing-area">
         <div class="drawing-header">
-          <div class="drawing-title">A-01 แปลนพื้นและผังผนัง (ยกเลิกผนัง Line 3 [A-B], Line A [2-3] และเพิ่มพื้นคอนกรีตหน้าอาคาร)</div>
-          <div class="drawing-meta">SCALE 1:50</div>
+          <div class="drawing-title">L-01 ผังบริเวณและแผนที่สังเขป</div>
+          <div class="drawing-meta">SCALE 1:500</div>
         </div>
-
-        <svg viewBox="0 0 920 560" aria-label="A-01 Floor Plan Updated">
-          <!-- Grid Lines: A, B, C (x=230, 440, 650) and 1, 2, 3 (y=110, 260, 410) -->
-          <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4">
-            <line x1="230" y1="65" x2="230" y2="520" />
-            <line x1="440" y1="65" x2="440" y2="520" />
-            <line x1="650" y1="65" x2="650" y2="520" />
-            <line x1="175" y1="110" x2="705" y2="110" />
-            <line x1="175" y1="260" x2="705" y2="260" />
-            <line x1="175" y1="410" x2="705" y2="410" />
-          </g>
-
-          <!-- Grid Bubbles -->
-          <g font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">
-            <circle cx="230" cy="48" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="230" y="53">A</text>
-            <circle cx="440" cy="48" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="440" y="53">B</text>
-            <circle cx="650" cy="48" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="650" y="53">C</text>
-
-            <circle cx="230" cy="534" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="230" y="539">A</text>
-            <circle cx="440" cy="534" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="440" y="539">B</text>
-            <circle cx="650" cy="534" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="650" y="539">C</text>
-
-            <circle cx="156" cy="110" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="156" y="115">1</text>
-            <circle cx="156" cy="260" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="156" y="265">2</text>
-            <circle cx="156" cy="410" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="156" y="415">3</text>
-
-            <circle cx="724" cy="110" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="724" y="115">1</text>
-            <circle cx="724" cy="260" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="724" y="265">2</text>
-            <circle cx="724" cy="410" r="16" fill="#fff" stroke="#0f172a" stroke-width="1.8" /><text x="724" y="415">3</text>
-          </g>
-
-          <!-- Building Footprint (6.00 x 6.00 m -> 420 x 300 px) -->
-          <rect x="230" y="110" width="420" height="300" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
-
-          <!-- NEW Front Concrete Slab: 2.00 m wide x 6.00 m long, t = 10 cm (below Line 3) -->
-          <rect x="230" y="410" width="420" height="100" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 3" />
-          <text x="440" y="454" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">งานเทพื้นคอนกรีตด้านหน้าอาคาร (ใหม่)</text>
-          <text x="440" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">กว้าง 2.00 ม. × ยาว 6.00 ม. | หนา 10 ซม. (1.20 ลบ.ม.)</text>
-
-          <!-- Retained Walls (Removed: Line 3 [A-B] and Line A [2-3]) -->
-          <g stroke="#0f172a" stroke-width="6" stroke-linecap="square">
-            <!-- Line 1 (A-C) -->
-            <line x1="230" y1="110" x2="650" y2="110" />
-            <!-- Line C (1-3) -->
-            <line x1="650" y1="110" x2="650" y2="410" />
-            <!-- Line 3 (B-C) only (A-B wall removed) -->
-            <line x1="440" y1="410" x2="650" y2="410" />
-            <!-- Line A (1-2) only (2-3 wall removed) -->
-            <line x1="230" y1="110" x2="230" y2="260" />
-            <!-- Line B (1-3) -->
-            <line x1="440" y1="110" x2="440" y2="410" />
-            <!-- Line 2 (B-C) & partial partition -->
-            <line x1="440" y1="260" x2="650" y2="260" />
-            <!-- Bathroom partition -->
-            <line x1="230" y1="210" x2="355" y2="210" />
-            <line x1="355" y1="110" x2="355" y2="210" />
-          </g>
-
-          <!-- Dashed indicators for removed walls -->
-          <g stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4">
-            <line x1="230" y1="410" x2="440" y2="410" />
-            <line x1="230" y1="260" x2="230" y2="410" />
-          </g>
-          <text x="335" y="402" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">ยกเลิกผนัง Line 3 (A-B)</text>
-          <text x="218" y="338" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">ยกเลิกผนัง</text>
-          <text x="218" y="352" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">Line A (2-3)</text>
-
-          <!-- Columns -->
-          <g fill="#0f172a">
-            <rect x="223" y="103" width="14" height="14" />
-            <rect x="433" y="103" width="14" height="14" />
-            <rect x="643" y="103" width="14" height="14" />
-            <rect x="223" y="253" width="14" height="14" />
-            <rect x="433" y="253" width="14" height="14" />
-            <rect x="643" y="253" width="14" height="14" />
-            <rect x="223" y="403" width="14" height="14" />
-            <rect x="433" y="403" width="14" height="14" />
-            <rect x="643" y="403" width="14" height="14" />
-          </g>
-
-          <!-- Room Labels -->
-          <g text-anchor="middle" fill="#0f172a">
-            <text x="292" y="155" font-size="13" font-weight="700">ห้องน้ำ</text>
-            <text x="292" y="174" font-size="11">3.60 ตร.ม.</text>
-            <text x="545" y="185" font-size="14" font-weight="700">ห้องนอนหลัก</text>
-            <text x="545" y="205" font-size="11.5">9.00 ตร.ม.</text>
-            <text x="335" y="335" font-size="13" font-weight="700">ระเบียงหน้าบ้าน</text>
-            <text x="545" y="335" font-size="13.5" font-weight="700">โถงอเนกประสงค์</text>
-          </g>
-
-          <!-- Dimensions -->
-          <g font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">
-            <text x="440" y="92">กว้างตัวอาคาร 6.00 ม. (3.00 + 3.00 ม.)</text>
-            <text x="772" y="460">2.00 ม.</text>
-          </g>
+        <svg viewBox="0 0 800 500" aria-label="L-01 Site Map">
+          <rect x="20" y="20" width="760" height="460" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+          <circle cx="400" cy="250" r="145" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+          <line x1="400" y1="250" x2="545" y2="250" stroke="#991b1b" stroke-width="2" />
+          <rect x="355" y="205" width="90" height="90" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+          <text x="400" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">อาคาร 6x6 ม.</text>
+          <text x="472" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">R = 50 ม.</text>
+          <text x="36" y="458" font-size="12" font-weight="700" fill="#0f172a">พิกัดอ้างอิง: 14.97990, 102.09770</text>
         </svg>
       </div>
 
@@ -451,20 +370,20 @@
         <div class="tb-cell tb-sign">ตรวจสอบ: ______________________</div>
         <div class="tb-cell tb-sign">เห็นชอบ: ______________________</div>
         <div class="tb-cell tb-sign">อนุมัติ: ______________________</div>
-        <div class="tb-cell tb-title">แปลนพื้นและผังผนัง</div>
-        <div class="tb-cell tb-sheet-no">A-01 / 08</div>
+        <div class="tb-cell tb-title">ผังบริเวณและแผนที่สังเขป</div>
+        <div class="tb-cell tb-sheet-no">L-01 / 08</div>
       </aside>
     </section>
 
-    <!-- Sheet Q-01: Quantity-Only Material Table -->
+    <!-- Sheet Q-01 (Quantity-Only Material Table — No Price Columns/Details) -->
     <section class="sheet" id="sheet-q01" data-sheet-no="Q-01" data-title="ตารางประมาณการวัสดุ (ปริมาณเท่านั้น)">
       <div class="drawing-area">
         <div class="drawing-header">
           <div class="drawing-title">Q-01 ตารางประมาณการวัสดุก่อสร้าง (แสดงเฉพาะปริมาณ)</div>
           <div class="drawing-meta">A4 LANDSCAPE</div>
         </div>
-        <p id="q01HeadNote" style="margin:0 0 4px;font-size:9px;color:#475569;">รายการปริมาณงานโครงสร้างและงานสถาปัตยกรรม (ปรับปรุงตามแบบล่าสุด — ไม่รวมรายละเอียดราคา)</p>
-        <div class="boq-dim-strip">ยกเลิกผนัง Line 3 (A-B) และ Line A (2-3) | เพิ่มพื้นคอนกรีตหน้าอาคาร: กว้าง 2.00 × ยาว 6.00 ม. (12.00 ตร.ม.) หนา 0.10 ม. = 1.20 ลบ.ม.</div>
+        <p id="q01HeadNote" style="margin:0 0 4px;font-size:9px;color:#475569;">รายการปริมาณงานโครงสร้างและงานสถาปัตยกรรมเบื้องต้น (ไม่รวมรายละเอียดราคา)</p>
+        <div class="boq-dim-strip">มิติหลักอ้างอิง: ตัวบ้าน 6.00 × 6.00 ม. | ช่วงเสา 3.00 ม. | พื้นที่ใช้สอย 36.00 ตร.ม. | หลังคา 7.60 × 7.60 ม. (ชายคา 0.80 ม.) | ฐานราก F1: 0.80×0.80×0.25 ม. (-0.80 ม.) | เสา C1: 0.15×0.15 ม. | คาน B1: 0.15×0.30 ม.</div>
         <table id="q01Table">
           <thead>
             <tr>
@@ -484,18 +403,18 @@
               <td>ดินปกติ</td>
             </tr>
             <tr>
+              <td class="center">1.2</td>
+              <td>ทรายหยาบรองพื้นฐานราก</td>
+              <td class="center">ลบ.ม.</td>
+              <td class="num">0.40</td>
+              <td>บดอัดแน่น</td>
+            </tr>
+            <tr>
               <td class="center">1.3</td>
               <td>คอนกรีตโครงสร้าง (ฐานราก เสา คาน พื้น)</td>
               <td class="center">ลบ.ม.</td>
               <td class="num">9.80</td>
               <td>240 ksc</td>
-            </tr>
-            <tr>
-              <td class="center">1.4</td>
-              <td>งานเทพื้นคอนกรีตด้านหน้าอาคาร (2.00×6.00 ม., หนา 10 ซม.)</td>
-              <td class="center">ลบ.ม.</td>
-              <td class="num">1.20</td>
-              <td>พื้นที่ 12.00 ตร.ม.</td>
             </tr>
             <tr>
               <td class="center">1.9</td>
@@ -530,12 +449,74 @@
   </div>
 
   <script>
+    const projectData = {
+      dept: 'กองช่าง',
+      projectName: 'ก่อสร้างอาคารพักอาศัย 6x6 ม.',
+      drafterName: '_________________',
+      engName: '_________________',
+      checkerName: '_________________',
+      endorseName: '_________________',
+      approveName: '_________________'
+    };
+    const locateState = { scale: '1:500', lat: 14.9799, lng: 102.0977, radiusM: 50, showCircle: true, shapes: [] };
+
     function showSheet(id) {
       document.querySelectorAll('.workspace .sheet').forEach((s) => {
         s.classList.toggle('hidden', id !== 'all' && s.id !== id);
       });
     }
+
     document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
+
+    // Export PNG (adjusted Title Block font sizes so text stays inside frame)
+    document.getElementById('btnExportPng').addEventListener('click', () => {
+      const sheet = document.querySelector('.workspace .sheet:not(.hidden)') || document.getElementById('sheet-l01');
+      const sheetNo = sheet.dataset.sheetNo || 'L-01';
+      const tbTitle = sheet.dataset.title || 'แบบก่อสร้าง';
+      const outW = 1600, outH = 1131, tbX = 1240;
+      const off = document.createElement('canvas');
+      off.width = outW; off.height = outH;
+      const ctx = off.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(20, 20, outW - 40, outH - 40);
+      ctx.strokeRect(tbX, 20, outW - tbX - 20, outH - 40);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 14px Sarabun, sans-serif';
+      ctx.fillText(tbTitle.slice(0, 26), tbX + 12, outH - 150);
+      ctx.font = '700 26px Sarabun, sans-serif';
+      ctx.fillText(`${sheetNo} / 08`, tbX + 60, outH - 65);
+      const a = document.createElement('a');
+      a.href = off.toDataURL('image/png');
+      a.download = `Construction_Drawing_${sheetNo}.png`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+
+    // Export DXF (adjusted font heights so text fits inside 58mm Title Block)
+    document.getElementById('btnLocExportDxf').addEventListener('click', () => {
+      const entities = [];
+      const line = (x1, y1, x2, y2, layer = 'TITLEBLOCK') => entities.push(`0\nLINE\n8\n${layer}\n10\n${x1.toFixed(2)}\n20\n${y1.toFixed(2)}\n30\n0.0\n11\n${x2.toFixed(2)}\n21\n${y2.toFixed(2)}\n31\n0.0\n`);
+      const rect = (x, y, w, h, layer = 'TITLEBLOCK') => { line(x, y, x + w, y, layer); line(x + w, y, x + w, y + h, layer); line(x + w, y + h, x, y + h, layer); line(x, y + h, x, y, layer); };
+      const text = (x, y, str, h = 2.2, layer = 'TEXT') => String(str).split('\n').forEach((ln, idx) => entities.push(`0\nTEXT\n8\n${layer}\n7\nTHAI_STYLE\n10\n${x.toFixed(2)}\n20\n${(y - idx * h * 1.45).toFixed(2)}\n30\n0.0\n40\n${h.toFixed(2)}\n1\n${ln}\n`));
+      rect(12, 6, 279, 198); rect(13.5, 7.5, 276, 195); rect(231.5, 7.5, 58, 195);
+      [184, 162, 140, 116, 92, 68, 44, 26].forEach((yd) => line(231.5, yd, 289.5, yd));
+      text(233.5, 195, (projectData.dept || 'กองช่าง').slice(0, 20), 2.3);
+      text(233.5, 178, (projectData.projectName || '').slice(0, 24), 1.8);
+      text(233.5, 156, 'เขียนแบบ: ' + (projectData.drafterName || '_________'), 1.8);
+      text(233.5, 134, 'วิศวกร: ' + (projectData.engName || '_________'), 1.8);
+      text(233.5, 110, 'ตรวจสอบ: ' + (projectData.checkerName || '_________'), 1.8);
+      text(233.5, 86, 'อนุมัติ: ' + (projectData.approveName || '_________'), 1.8);
+      text(233.5, 60, 'ผังบริเวณและแผนที่สังเขป', 2.0);
+      text(233.5, 36, `Scale: ${locateState.scale}`, 2.0);
+      text(237, 14, 'L-01 / 08 (A4)', 3.0);
+      const out = '0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n' + entities.join('') + '0\nENDSEC\n0\nEOF\n';
+      const blob = new Blob([out], { type: 'application/dxf;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'Site_Map_L01_TH.dxf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    });
   </script>
 </body>
 </html>
