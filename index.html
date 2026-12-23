@@ -4804,6 +4804,7 @@
       tileLoadFailed: false,
       zoomLevel: null,
       hasConfirmedSite: false,
+      locked: false,
       osm: {
         visible: true,
         showLabels: true,
@@ -8554,7 +8555,28 @@
 
       function setPickerLocked(isLocked) {
         pickerState.locked = !!isLocked;
-        if (pickerState.locked) pickerState.dragging = false;
+        locateState.locked = pickerState.locked;
+        if (pickerState.locked) {
+          pickerState.dragging = false;
+          if (pickerState.hasCenter) {
+            locateState.lat = pickerState.centerLat;
+            locateState.lng = pickerState.centerLng;
+            locateState.radiusM = pickerState.radiusM;
+            locateState.hasConfirmedSite = true;
+            const locLatEl = document.getElementById('locLat');
+            const locLngEl = document.getElementById('locLng');
+            const locRadEl = document.getElementById('locRadius');
+            if (locLatEl) locLatEl.value = locateState.lat.toFixed(6);
+            if (locLngEl) locLngEl.value = locateState.lng.toFixed(6);
+            if (locRadEl) locRadEl.value = String(locateState.radiusM);
+            updateUtmInputsFromLatLng(locateState.lat, locateState.lng);
+          }
+          if (pickerState.points && pickerState.points.length > 0) {
+            locateState.sitePoints = pickerState.points.map((pt) => ({ ...pt }));
+            updateCalloutPointOptions();
+          }
+          loadLocateTiles();
+        }
 
         if (btnPickerLock) {
           btnPickerLock.classList.toggle('is-locked', pickerState.locked);
@@ -8571,9 +8593,11 @@
         // Lock controls that alter map view, radius, or points (keep Save & Cancel & Basemap active)
         [
           'btnPickerZoomIn', 'btnPickerZoomOut',
-          'btnPickerUseGps', 'btnPickerApplyCoord',
+          'btnPickerUseGps', 'btnPickerGpsQuick', 'btnPickerApplyCoord',
           'pickerCoordInput', 'pickerMode', 'pickerRadius',
-          'btnPickerClearCenter', 'btnPickerClearPoints'
+          'btnPickerClearCenter', 'btnPickerClearPoints',
+          'locLat', 'locLng', 'locUtmN', 'locUtmE', 'locUtmZone',
+          'btnLocApplyUtm', 'btnLocUpdate', 'btnLocResetCenter', 'btnLocUseGps'
         ].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.disabled = pickerState.locked;
@@ -11437,6 +11461,7 @@ ${res.html}</body></html>`;
         let panLastY = 0;
 
         locCanvas.addEventListener('mousedown', (e) => {
+          if (locateState.locked) return;
           if (locateState.tool !== 'select') return;
           if (locateState.draggingCallout || locateState.draggingIdx >= 0) return;
           isPanningMap = true;
