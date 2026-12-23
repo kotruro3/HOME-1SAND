@@ -2924,6 +2924,8 @@
           <button type="button" class="mode-pill-btn active" id="btnModeNoPrice">📋 ไม่รวมราคา (ยื่นขออนุญาตฯ)</button>
         </div>
         <div class="boq-mode-group">
+          <button type="button" class="loc-btn" id="btnExportPermitPdf" style="background:#b91c1c;border-color:#991b1b;color:#ffffff;" title="พิมพ์หรือบันทึกแบบก่อสร้างทั้งหมดเป็น PDF (ไม่มีราคาวัสดุ)">📕 Export PDF (ยื่นขออนุญาตฯ)</button>
+          <button type="button" class="loc-btn" id="btnExportPermitJpeg" style="background:#d97706;border-color:#b45309;color:#ffffff;" title="ส่งออกแผ่นแบบก่อสร้างที่กำลังแสดงเป็นไฟล์ภาพ JPEG (ไม่มีราคาวัสดุ)">🖼️ Export JPEG (ยื่นขออนุญาตฯ)</button>
           <span class="boq-status-chip" id="drawingsBudgetChip">กำลังโหลดฐานราคา...</span>
           <button type="button" class="loc-btn primary" id="btnJumpPriceDb">แก้ไขฐานราคา (Tab ④) →</button>
         </div>
@@ -6625,7 +6627,7 @@
       return visible[0] || document.getElementById('sheet-a01');
     }
 
-    document.getElementById('btnExportPng').addEventListener('click', async () => {
+    async function exportActiveSheetAsImage(mime = 'image/png', ext = 'png', suffix = '') {
       const sheet = getActiveExportSheet();
       if (!sheet) return;
       const sheetNo = sheet.dataset.sheet || 'SHEET';
@@ -6797,12 +6799,38 @@
       ctx.fillText(`${sheetNo} / 08`, tbX + 75, outH - 65);
 
       const a = document.createElement('a');
-      a.href = off.toDataURL('image/png');
-      a.download = `Construction_Drawing_${sheetNo}.png`;
+      a.href = off.toDataURL(mime, 0.92);
+      a.download = `Construction_Drawing_${sheetNo}${suffix}.${ext}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+    }
+
+    document.getElementById('btnExportPng').addEventListener('click', () => {
+      exportActiveSheetAsImage('image/png', 'png', '');
     });
+
+    const btnPermitPdf = document.getElementById('btnExportPermitPdf');
+    if (btnPermitPdf) {
+      btnPermitPdf.addEventListener('click', () => {
+        if (typeof priceDbState !== 'undefined') {
+          priceDbState.showPricesInSheets = false;
+          if (typeof renderBoqSheets === 'function') renderBoqSheets();
+        }
+        window.print();
+      });
+    }
+
+    const btnPermitJpeg = document.getElementById('btnExportPermitJpeg');
+    if (btnPermitJpeg) {
+      btnPermitJpeg.addEventListener('click', () => {
+        if (typeof priceDbState !== 'undefined') {
+          priceDbState.showPricesInSheets = false;
+          if (typeof renderBoqSheets === 'function') renderBoqSheets();
+        }
+        exportActiveSheetAsImage('image/jpeg', 'jpg', '_NoPrice');
+      });
+    }
 
     // =========================================================================
     // 4. Client-Side Thai UTF-8 AutoCAD 2007+ (AC1021) DXF Generator (L-01..Q-02)
