@@ -3123,6 +3123,51 @@
           </div>
         </div>
 
+        <!-- 📐 ตารางถอดปริมาณงานโครงสร้าง (Quantity Takeoff: คอนกรีต, ไม้แบบ, เหล็กเสริม, เหล็กโครงหลังคา) -->
+        <div class="pdb-panel-box" id="pdbQtoPanel" style="background:#f8fafc;border:1.5px solid #94a3b8;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <h3 style="color:#0f172a;margin:0;">📐 ตารางถอดปริมาณงานโครงสร้าง (Quantity Takeoff — คอนกรีต, ไม้แบบ, เหล็กเสริม, เหล็กโครงหลังคา)</h3>
+              <div style="font-size:12.5px;color:#475569;">แสดงที่มา ความกว้าง ความยาว ความสูง/หนา สมการคำนวณ และสรุปจำนวนวัสดุก่อสร้างเชื่อมโยงเข้าตารางประมาณการ Tab ④</div>
+            </div>
+            <button type="button" class="loc-btn" onclick="var b=document.getElementById('pdbQtoBody');b.style.display=b.style.display==='none'?'block':'none';">ซ่อน / แสดงตารางถอดปริมาณ</button>
+          </div>
+          <div id="pdbQtoBody" class="pdb-table-scroll" style="border-color:#cbd5e1;">
+            <table class="pdb-table" style="min-width:900px;font-size:12.5px;">
+              <thead>
+                <tr style="background:#1e293b;">
+                  <th style="width:150px;background:#1e293b;text-align:left;">ประเภทงาน / องค์ประกอบ</th>
+                  <th style="width:190px;background:#1e293b;text-align:left;">มิติ (กว้าง × ยาว × สูง/หนา)</th>
+                  <th style="background:#1e293b;text-align:left;">หลักการคิดคำนวณ / สมการที่ใช้</th>
+                  <th style="width:120px;background:#1e293b;text-align:right;">ปริมาณสุทธิ</th>
+                  <th style="width:190px;background:#1e293b;text-align:left;">สรุปเป็นวัสดุใน Tab ④</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="sec-row"><td colspan="5">1. งานคอนกรีตโครงสร้าง (f'c ≥ 210 ksc | ส่วนผสม 1 : 2 : 4)</td></tr>
+                <tr><td>ฐานรากแผ่ F1 (9 ฐาน)</td><td>0.80 × 0.80 × 0.25 ม.</td><td>9 × (0.80 × 0.80 × 0.25)</td><td style="text-align:right;font-weight:700;">1.44 ลบ.ม.</td><td rowspan="6" style="background:#eff6ff;vertical-align:top;">• ปูนซีเมนต์ (1.1): <strong>50 ถุง</strong><br>(7.56 × 1.05 × 6.4 ≈ 50 ถุง)<br>• ทรายหยาบ (1.2): <strong>6 ลบ.ม.</strong><br>(คอนกรีต 3.57 + รองพื้น 2.43)<br>• หิน 1-2 (1.3): <strong>7 ลบ.ม.</strong><br>(7.56 × 1.05 × 0.90 ≈ 7)</td></tr>
+                <tr><td>ตอม่อเสา C1 (9 ต้น)</td><td>0.15 × 0.15 × 0.55 ม.</td><td>9 × (0.15 × 0.15 × 0.55)</td><td style="text-align:right;font-weight:700;">0.11 ลบ.ม.</td></tr>
+                <tr><td>คานคอดิน B1 (12 ช่วง)</td><td>0.15 × 2.85 × 0.30 ม.</td><td>12 × 2.85 × (0.15 × 0.30)</td><td style="text-align:right;font-weight:700;">1.54 ลบ.ม.</td></tr>
+                <tr><td>เสา C1 บน (หน้า 3.0 / กลาง 2.8 / หลัง 2.6 ม.)</td><td>0.15 × 0.15 × 25.20 ม.</td><td>3×(3.0+2.8+2.6) × (0.15×0.15)</td><td style="text-align:right;font-weight:700;">0.57 ลบ.ม.</td></tr>
+                <tr><td>พื้นวางบนดิน S1</td><td>6.00 × 6.00 × 0.10 ม.</td><td>6.00 × 6.00 × 0.10</td><td style="text-align:right;font-weight:700;">3.60 ลบ.ม.</td></tr>
+                <tr><td>เอ็น-ทับหลัง คสล. (รวม Line A:3-2)</td><td>0.10 × 30.00 × 0.10 ม.</td><td>30.00 × (0.10 × 0.10)</td><td style="text-align:right;font-weight:700;">0.30 ลบ.ม.</td></tr>
+
+                <tr class="sec-row"><td colspan="5">2. งานไม้แบบหล่อคอนกรีต</td></tr>
+                <tr><td>ไม้แบบ F1, ตอม่อ, B1, C1, ขอบ S1</td><td>พื้นที่ผิวสัมผัสคอนกรีต</td><td>F1(7.20)+ตอม่อ(2.97)+B1(20.52)+C1(15.12)+S1(2.40)</td><td style="text-align:right;font-weight:700;">48.21 ตร.ม.</td><td style="background:#eff6ff;">• ไม้แบบ (1.8): <strong>1 ชุด</strong> (หมุนเวียน 2–3 รอบ)</td></tr>
+
+                <tr class="sec-row"><td colspan="5">3. งานเหล็กเสริมคอนกรีต (DB12, RB6, Wire Mesh, ลวดผูกเหล็ก)</td></tr>
+                <tr><td>เหล็กข้ออ้อย DB12 (เส้นละ 10 ม.)</td><td>F1 + เสา C1 + คาน B1</td><td>76.5 ม. + 140.4 ม. + 151.2 ม. = 368.1 ม. ÷ 10</td><td style="text-align:right;font-weight:700;">368.1 ม.</td><td style="background:#eff6ff;">• DB12 (1.4): <strong>37 เส้น</strong></td></tr>
+                <tr><td>เหล็กเส้นกลม RB6 (เส้นละ 10 ม.)</td><td>ปลอกเสา-คาน @0.15 + เอ็น</td><td>(211×0.48 + 241×0.78)×1.05 + เอ็น 30 ม. ≈ 334 ม.</td><td style="text-align:right;font-weight:700;">334.0 ม.</td><td style="background:#eff6ff;">• RB6 (1.5): <strong>35 เส้น</strong></td></tr>
+                <tr><td>ตะแกรงเหล็ก Wire Mesh 4 มม.</td><td>@0.20×0.20 ม. (พื้น S1)</td><td>พื้นที่พื้น 6.00 × 6.00 ม. (ม้วนละ 50 ตร.ม.)</td><td style="text-align:right;font-weight:700;">36.00 ตร.ม.</td><td style="background:#eff6ff;">• Wire Mesh (1.6): <strong>1 ม้วน</strong> · ลวด (1.7): <strong>10 กก.</strong></td></tr>
+
+                <tr class="sec-row"><td colspan="5">4. งานเหล็กโครงหลังคา (เหล็กกล่องกัลวาไนซ์ เส้นละ 6.00 ม.)</td></tr>
+                <tr><td>อะเส + จันทัน 4"×2"×1.5 มม.</td><td>อะเส 3×7.60 + จันทัน 7×7.62 ม.</td><td>(22.80 + 53.34) = 76.14 ม. ÷ 6.00 ม.</td><td style="text-align:right;font-weight:700;">76.14 ม.</td><td style="background:#eff6ff;">• เหล็ก 4"×2" (1.9): <strong>13 เส้น</strong></td></tr>
+                <tr><td>แปหลังคา 2"×1"×1.2 มม. (@1.00 ม.)</td><td>8 แนว × 7.60 ม.</td><td>60.80 ม. × 1.10 (เผื่อตัดต่อ) ÷ 6.00 ม.</td><td style="text-align:right;font-weight:700;">60.80 ม.</td><td style="background:#eff6ff;">• เหล็ก 2"×1" (1.10): <strong>12 เส้น</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="pdb-panel-box">
           <h3>📊 สัดส่วนงบประมาณแยกตามหมวดงาน</h3>
           <div class="pdb-cat-bars" id="pdbCatBars"></div>
