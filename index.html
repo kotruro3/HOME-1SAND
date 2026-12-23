@@ -8814,7 +8814,7 @@
     function getDynamicSheetTitle(sheetNo, fallback) {
       if (typeof priceDbState === 'undefined' || !priceDbState) return fallback;
       const p = getActiveProfile();
-      const priced = !!priceDbState.showPricesInSheets;
+      const priced = false; // บังคับไม่แสดงราคาวัสดุและราคารวมในแผ่นแบบก่อสร้าง Q-01 / Q-02
       if (sheetNo === 'Q-01') {
         return priced
           ? `ตาราง BOQ รวมราคา ส่วนที่ 1: STR & ARC (${p.isDemo ? 'DEMO' : 'ราคาพื้นที่'})`
