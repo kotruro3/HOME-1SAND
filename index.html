@@ -2762,7 +2762,7 @@
 
           <div class="pdb-row" style="justify-content:space-between;border-top:1px dashed #cbd5e1;padding-top:10px;">
             <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#0f172a;cursor:pointer;">
-              <input type="checkbox" id="pdbShowInSheets" checked> แสดงคอลัมน์ราคาและสรุปงบประมาณบนแผ่นแบบ Q-01 และ Q-02 (รวมไฟล์ส่งออก PNG / DXF)
+              <input type="checkbox" id="pdbShowInSheets"> แสดงคอลัมน์ราคาและสรุปงบประมาณบนแผ่นแบบ Q-01 และ Q-02 (รวมไฟล์ส่งออก PNG / DXF)
             </label>
             <div class="pdb-row">
               <button type="button" class="loc-btn" id="btnPdbCsvTpl">↓ CSV Template (UTF-8)</button>
@@ -2920,8 +2920,8 @@
       <div class="boq-mode-bar" aria-label="ตัวเลือกโหมดตาราง BOQ Q-01 และ Q-02">
         <div class="boq-mode-group">
           <span style="font-size:13px;font-weight:700;color:#0f172a;">ตาราง Q-01 / Q-02:</span>
-          <button type="button" class="mode-pill-btn active" id="btnModePriced">💰 รวมราคาวัสดุ (BOQ ≤ 85,000 ฿)</button>
-          <button type="button" class="mode-pill-btn" id="btnModeNoPrice">📋 ไม่รวมราคา (ยื่นขออนุญาตฯ)</button>
+          <button type="button" class="mode-pill-btn" id="btnModePriced">💰 รวมราคาวัสดุ (BOQ ≤ 85,000 ฿)</button>
+          <button type="button" class="mode-pill-btn active" id="btnModeNoPrice">📋 ไม่รวมราคา (ยื่นขออนุญาตฯ)</button>
         </div>
         <div class="boq-mode-group">
           <span class="boq-status-chip" id="drawingsBudgetChip">กำลังโหลดฐานราคา...</span>
@@ -3511,16 +3511,46 @@
                 <text x="212" y="504" font-size="14.5" font-weight="600" text-anchor="middle" fill="#475569">มาตราส่วน 1 : 25 | แสดงแนวท่อระบายน้ำและระดับกระเบื้อง</text>
               </g>
 
-              <!-- ================= BOTTOM: SANITARY SPEC & SEPTIC TANK NOTE ================= -->
-              <g transform="translate(68, 540)">
-                <rect x="0" y="0" width="844" height="170" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-                <text x="18" y="28" font-size="17" font-weight="700" fill="#0f172a">ข้อกำหนดงานระบบห้องน้ำและสุขาภิบาล (ตามมาตรฐาน มอก. / วสท.)</text>
-                <g font-size="14" fill="#1e293b">
-                  <text x="18" y="58">1. ขนาดห้องน้ำสุทธิ: <strong>กว้าง 1.80 × ยาว 2.00 ม.</strong> (พื้นที่ใช้สอย 3.60 ตร.ม.) ลดระดับพื้นลง 0.05 ม. จากระดับพื้นโถง (+0.30 ม.)</text>
-                  <text x="18" y="84">2. พื้นและผนัง: ปูกระเบื้องเซรามิกผิวหยาบกันลื่น 40×40 ซม. ลาดเอียง 1:50 สู่ Floor Drain (FD) / ผนังฉาบขัดมันหรือปูกระเบื้องสูง 1.80 ม.</text>
-                  <text x="18" y="110">3. สุขภัณฑ์: โถสุขภัณฑ์ชักโครกประหยัดน้ำ (1 ชุด), ฝักบัว+สายชำระ+ก๊อกน้ำ (2 จุด), อ่างล้างหน้าพร้อมกระจกเงา (ถ้ามีตามงบ)</text>
-                  <text x="18" y="136">4. ระบบท่อ: ท่อน้ำดี PVC Ø1/2" ชั้น 13.5, ท่อน้ำทิ้ง PVC Ø2" ชั้น 8.5, ท่อโสโครก PVC Ø4" ชั้น 8.5 ลาดเอียง 1:100</text>
-                  <text x="18" y="160">5. บำบัดน้ำเสีย: บ่อเกรอะ-บ่อซึมวงบ่อซีเมนต์ Ø0.80 ม. จำนวน 2 บ่อ (6 วง + ฝา คสล. 2 ฝา) ตั้งห่างจากอาคารไม่น้อยกว่า 1.50 ม.</text>
+              <!-- ================= BOTTOM: SANITARY SPEC & BATHROOM MATERIAL TABLE ================= -->
+              <g transform="translate(48, 535)">
+                <rect x="0" y="0" width="420" height="190" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="12" y="22" font-size="14" font-weight="700" fill="#0f172a">ข้อกำหนดงานระบบห้องน้ำและสุขาภิบาล (มอก. / วสท.)</text>
+                <g font-size="11.5" fill="#1e293b">
+                  <text x="12" y="45">1. ขนาดสุทธิ 1.80×2.00 ม. (3.60 ตร.ม.) ลดระดับพื้น 5 ซม.</text>
+                  <text x="12" y="67">2. พื้นกระเบื้องกันลื่น 40×40 ซม. ลาด 1:50 สู่ FD / ผนังสูง 1.80 ม.</text>
+                  <text x="12" y="89">3. โถสุขภัณฑ์ 1 ชุด, อ่างล้างหน้า 1 ชุด, ฝักบัว+สายชำระ+ก๊อก</text>
+                  <text x="12" y="111">4. ท่อน้ำดี PVC Ø1/2" (13.5), น้ำทิ้ง Ø2", โสโครก Ø4" (8.5)</text>
+                  <text x="12" y="133">5. บ่อเกรอะ-ซึม Ø0.80 ม. 2 บ่อ (6 วง+ฝา 2) ห่างอาคาร ≥1.50 ม.</text>
+                  <text x="12" y="155">6. ประตู PVC 0.70×1.80 ม. กันน้ำ + บล็อกช่องลม V1 (4 ก้อน)</text>
+                  <text x="12" y="177" fill="#0369a1" font-weight="700">* หมายเหตุ: ตารางวัสดุฝั่งขวาไม่แสดงราคา (เพื่อใช้ยื่นขออนุญาตฯ)</text>
+                </g>
+              </g>
+
+              <g transform="translate(482, 535)">
+                <rect x="0" y="0" width="465" height="190" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+                <rect x="0" y="0" width="465" height="24" fill="#e2e8f0" stroke="#111827" stroke-width="1.2"/>
+                <text x="232.5" y="16" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">ตารางประมาณการวัสดุที่ใช้ (แบบขยายห้องน้ำ 1.80 × 2.00 ม.)</text>
+                <g font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">
+                  <rect x="0" y="24" width="465" height="20" fill="#f1f5f9" stroke="#111827" stroke-width="1"/>
+                  <text x="20" y="38">ที่</text>
+                  <text x="155" y="38">ชื่อรายการวัสดุ</text>
+                  <text x="295" y="38">จำนวน</text>
+                  <text x="342" y="38">หน่วย</text>
+                  <text x="415" y="38">หมายเหตุ</text>
+                </g>
+                <g font-size="10.5" fill="#1e293b">
+                  <line x1="38" y1="24" x2="38" y2="190" stroke="#94a3b8" stroke-width="1"/>
+                  <line x1="270" y1="24" x2="270" y2="190" stroke="#94a3b8" stroke-width="1"/>
+                  <line x1="320" y1="24" x2="320" y2="190" stroke="#94a3b8" stroke-width="1"/>
+                  <line x1="365" y1="24" x2="365" y2="190" stroke="#94a3b8" stroke-width="1"/>
+                  <line x1="0" y1="62" x2="465" y2="62" stroke="#cbd5e1"/><text x="19" y="57" text-anchor="middle">1</text><text x="44" y="57">โถสุขภัณฑ์ชักโครกประหยัดน้ำครบชุด</text><text x="295" y="57" text-anchor="middle">1</text><text x="342" y="57" text-anchor="middle">ชุด</text><text x="371" y="57">มอก.</text>
+                  <line x1="0" y1="80" x2="465" y2="80" stroke="#cbd5e1"/><text x="19" y="75" text-anchor="middle">2</text><text x="44" y="75">อ่างล้างหน้าพร้อมก๊อกและสะดืออ่าง</text><text x="295" y="75" text-anchor="middle">1</text><text x="342" y="75" text-anchor="middle">ชุด</text><text x="371" y="75">สูง +0.80 ม.</text>
+                  <line x1="0" y1="98" x2="465" y2="98" stroke="#cbd5e1"/><text x="19" y="93" text-anchor="middle">3</text><text x="44" y="93">ฝักบัว สายชำระ ก๊อกน้ำ ตะแกรง FD</text><text x="295" y="93" text-anchor="middle">1</text><text x="342" y="93" text-anchor="middle">ชุด</text><text x="371" y="93">สแตนเลส/มอก.</text>
+                  <line x1="0" y1="116" x2="465" y2="116" stroke="#cbd5e1"/><text x="19" y="111" text-anchor="middle">4</text><text x="44" y="111">กระเบื้องปูพื้นกันลื่น 40×40 ซม.</text><text x="295" y="111" text-anchor="middle">4</text><text x="342" y="111" text-anchor="middle">กล่อง</text><text x="371" y="111">เผื่อเศษ 10%</text>
+                  <line x1="0" y1="134" x2="465" y2="134" stroke="#cbd5e1"/><text x="19" y="129" text-anchor="middle">5</text><text x="44" y="129">กระเบื้องบุผนัง (สูง 1.80 ม.)</text><text x="295" y="129" text-anchor="middle">14</text><text x="342" y="129" text-anchor="middle">ตร.ม.</text><text x="371" y="129">เผื่อเศษ 10%</text>
+                  <line x1="0" y1="152" x2="465" y2="152" stroke="#cbd5e1"/><text x="19" y="147" text-anchor="middle">6</text><text x="44" y="147">ประตู PVC 0.70×1.80 ม. + ช่องลม V1</text><text x="295" y="147" text-anchor="middle">1</text><text x="342" y="147" text-anchor="middle">ชุด</text><text x="371" y="147">กันน้ำ+4 ก้อน</text>
+                  <line x1="0" y1="170" x2="465" y2="170" stroke="#cbd5e1"/><text x="19" y="165" text-anchor="middle">7</text><text x="44" y="165">ท่อ PVC น้ำดี-น้ำทิ้ง-โสโครก พร้อมข้อต่อ</text><text x="295" y="165" text-anchor="middle">1</text><text x="342" y="165" text-anchor="middle">ชุด</text><text x="371" y="165">ชั้น 8.5/13.5</text>
+                  <text x="19" y="184" text-anchor="middle">8</text><text x="44" y="184">บ่อเกรอะ-บ่อซึม Ø0.80 ม. (6 วง+ฝา 2)</text><text x="295" y="184" text-anchor="middle">1</text><text x="342" y="184" text-anchor="middle">ชุด</text><text x="371" y="184">บำบัด 2 บ่อ</text>
                 </g>
               </g>
             </svg>
@@ -8645,7 +8675,7 @@
     function createDefaultPriceDbState() {
       return {
         budgetCap: 85000,
-        showPricesInSheets: true,
+        showPricesInSheets: false,
         activeProfileId: 'prof_demo_budget',
         profiles: [
           {
