@@ -866,7 +866,7 @@
       align-items: start;
     }
 
-    @media (max-width: 960px) {
+    @media screen and (max-width: 960px) {
       .picker-layout-grid {
         grid-template-columns: 1fr;
       }
@@ -1358,7 +1358,7 @@
     }
 
     /* Responsive adjustments for narrower preview screens */
-    @media (max-width: 1050px) {
+    @media screen and (max-width: 1050px) {
       .sheet {
         aspect-ratio: auto;
         min-height: 680px;
@@ -1723,7 +1723,7 @@
     .loc-inp-txt { width: 100%; max-width: 210px; min-width: 130px; }
 
     /* TABLET (<= 1024px) */
-    @media (max-width: 1024px) {
+    @media screen and (max-width: 1024px) {
       .pdb-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pdb-grid-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pdb-grid-cost { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1733,7 +1733,7 @@
     }
 
     /* MOBILE (<= 640px) */
-    @media (max-width: 640px) {
+    @media screen and (max-width: 640px) {
       .toolbar { padding: 10px 12px; flex-direction: column; align-items: stretch; gap: 8px; }
       .toolbar-title { font-size: 15px; }
       .toolbar-sub { font-size: 12px; }
@@ -2164,7 +2164,7 @@
       color: #0f172a;
       box-sizing: border-box;
     }
-    @media (max-width: 1024px) {
+    @media screen and (max-width: 1024px) {
       .pr4-sheet-preview {
         aspect-ratio: auto;
         min-width: 920px;
@@ -2262,6 +2262,127 @@
       margin: 5mm auto 1mm;
       width: 72%;
       border-bottom: 0.7pt dotted #334155;
+    }
+
+
+    /* ======================================================================= */
+    /* v9: MASTER PRINT PAGINATION FIX — ZERO STRADDLING ON A4 LANDSCAPE       */
+    /* ======================================================================= */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0mm;
+      }
+      html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      /* Force block flow on all wrappers so Chromium paginates every sheet cleanly */
+      .app-panel,
+      .app-panel.active,
+      #panel-locate,
+      #panel-drawings,
+      .sheets-workspace,
+      #panel-locate > .sheets-workspace,
+      #sheetsWorkspace {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        gap: 0 !important;
+      }
+      body.print-locate-only #panel-drawings {
+        display: none !important;
+      }
+      /* 1 Sheet = 1 Exact Page (100vh adapts to physical printer margins like Brother DCP-T510W, capped at 209.6mm for Save-as-PDF) */
+      .sheet,
+      .sheet.hidden,
+      #sheet-l01,
+      #sheetsWorkspace > .sheet {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 297mm !important;
+        height: 100vh !important;
+        min-height: 0 !important;
+        max-height: 209.6mm !important;
+        aspect-ratio: auto !important;
+        margin: 0 auto !important;
+        padding: 4.5mm 5mm 4.5mm 10mm !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      /* CRITICAL: #sheet-l01 is :last-child of #panel-locate, so it MUST still break-after unless print-locate-only! */
+      body:not(.print-locate-only) #sheet-l01 {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.print-locate-only #sheet-l01,
+      #sheetsWorkspace > .sheet:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .sheet-frame {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+      }
+      .sheet-inner {
+        display: grid !important;
+        grid-template-columns: 1fr 56mm !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+      }
+      .title-block {
+        border-left: 2px solid #111827 !important;
+        border-top: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .locate-canvas-box {
+        min-height: 0 !important;
+        height: 100% !important;
+      }
+      /* BOQ / ปร.4 Book Print Mode — Strict 1 Page = 1 A4 Landscape Sheet */
+      body.print-boq-book > *:not(#boqBookPrintRoot) {
+        display: none !important;
+      }
+      body.print-boq-book #boqBookPrintRoot {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body.print-boq-book .bb-page {
+        width: 100% !important;
+        max-width: 297mm !important;
+        height: 100vh !important;
+        max-height: 209.6mm !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.print-boq-book .bb-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
     }
 
   </style>
@@ -5933,19 +6054,21 @@
       ctx.restore();
     }
 
-    function renderLocateMap(targetCanvas) {
+    function renderLocateMap(targetCanvas, forceHiddenRender = false) {
       const canvas = targetCanvas || document.getElementById('locateCanvas');
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
-      if (!targetCanvas && (rect.width < 10 || rect.height < 10)) return;
+      if (!targetCanvas && !forceHiddenRender && (rect.width < 10 || rect.height < 10)) return;
 
-      const W = targetCanvas ? canvas.width : Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 2));
-      const H = targetCanvas ? canvas.height : Math.round(rect.height * Math.min(window.devicePixelRatio || 1, 2));
+      const dpr = targetCanvas ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const effW = rect.width >= 10 ? rect.width : 1120;
+      const effH = rect.height >= 10 ? rect.height : 760;
+      const W = targetCanvas ? canvas.width : Math.round(effW * dpr);
+      const H = targetCanvas ? canvas.height : Math.round(effH * dpr);
       if (!targetCanvas) {
         canvas.width = W;
         canvas.height = H;
       }
-      const dpr = targetCanvas ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       const cw = W / dpr;
       const ch = H / dpr;
 
@@ -6682,6 +6805,7 @@
       const btnLocPrint = document.getElementById('btnLocPrintPdf');
       if (btnLocPrint) {
         btnLocPrint.addEventListener('click', () => {
+          prepareAllCanvasesBeforePrint();
           document.body.classList.add('print-locate-only');
           window.print();
           setTimeout(() => document.body.classList.remove('print-locate-only'), 600);
@@ -6730,7 +6854,7 @@
           }).join('\n');
 
           const svgDoc = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="#ffffff"/>
   <rect x="48" y="26" width="${W - 74}" height="${H - 52}" fill="none" stroke="#111827" stroke-width="4"/>
   <rect x="56" y="34" width="${W - 90}" height="${H - 68}" fill="none" stroke="#111827" stroke-width="1.5"/>
@@ -6840,7 +6964,17 @@
     // =========================================================================
     // 3. EXPORT PNG (Active Drawing Sheet or LOCATE Map Sheet) & PRINT PDF
     // =========================================================================
+    function prepareAllCanvasesBeforePrint() {
+      try {
+        if (typeof renderLocateMap === 'function') renderLocateMap(null, true);
+        if (typeof render3DModel === 'function') render3DModel(null, true);
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeprint', prepareAllCanvasesBeforePrint);
+
     document.getElementById('btnPrintPdf').addEventListener('click', () => {
+      prepareAllCanvasesBeforePrint();
       window.print();
     });
 
@@ -6850,11 +6984,23 @@
       return visible[0] || document.getElementById('sheet-a01');
     }
 
-    async function exportActiveSheetAsImage(mime = 'image/png', ext = 'png', suffix = '') {
-      const sheet = getActiveExportSheet();
-      if (!sheet) return;
+    function getTargetDrawingSheetsForBatch() {
+      if (activeMainTab === 'panel-locate') return [document.getElementById('sheet-l01')].filter(Boolean);
+      const activeNav = document.querySelector('.sub-toolbar .nav-btn.active');
+      const isAll = !activeNav || activeNav.dataset.target === 'all';
+      if (isAll) {
+        const l01 = document.getElementById('sheet-l01');
+        const allDrawings = Array.from(document.querySelectorAll('#sheetsWorkspace .sheet'));
+        return l01 ? [l01, ...allDrawings] : allDrawings;
+      }
+      const visible = Array.from(document.querySelectorAll('#sheetsWorkspace .sheet')).filter((s) => !s.classList.contains('hidden'));
+      return visible.length ? visible : [document.getElementById('sheet-a01')].filter(Boolean);
+    }
+
+    async function renderDrawingSheetToA4Canvas(sheet) {
+      if (!sheet) return null;
       const sheetNo = sheet.dataset.sheet || 'SHEET';
-      const outW = 1754, outH = 1240; // A4 Landscape 150 DPI ratio (297x210 mm)
+      const outW = 1754, outH = 1240; // Exact A4 Landscape (297 x 210 mm @ 150 DPI)
       const off = document.createElement('canvas');
       off.width = outW;
       off.height = outH;
@@ -6862,7 +7008,7 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, outW, outH);
 
-      // Double A4 Frame border (wider left binding margin)
+      // Double A4 Landscape Frame border (10mm left binding margin)
       ctx.strokeStyle = '#111827';
       ctx.lineWidth = 4;
       ctx.strokeRect(54, 28, outW - 80, outH - 56);
@@ -6874,26 +7020,91 @@
       const tbX = 62 + drawW + 12;
       const tbW = outW - 34 - tbX;
 
-      // Render Main Content (Canvas or SVG or BOQ Table text)
-      const innerCanvas = sheet.querySelector('canvas');
       const innerSvg = sheet.querySelector('svg');
 
-      if (innerCanvas) {
+      if (sheet.id === 'sheet-l01') {
+        const tmpMap = document.createElement('canvas');
+        tmpMap.width = drawW - 10;
+        tmpMap.height = drawH;
+        renderLocateMap(tmpMap);
         try {
-          ctx.drawImage(innerCanvas, 66, 44, drawW - 10, drawH);
+          tmpMap.toDataURL('image/jpeg', 0.5);
+          ctx.drawImage(tmpMap, 66, 44, drawW - 10, drawH);
         } catch (err) {
-          // If cross-origin satellite tiles taint canvas, re-render offline vector fallback cleanly
-          const tmp = document.createElement('canvas');
-          tmp.width = drawW - 10;
-          tmp.height = drawH;
+          const fallbackMap = document.createElement('canvas');
+          fallbackMap.width = drawW - 10;
+          fallbackMap.height = drawH;
           const prevBase = locateState.basemap;
           locateState.basemap = 'vector';
-          renderLocateMap(tmp);
+          renderLocateMap(fallbackMap);
           locateState.basemap = prevBase;
-          ctx.drawImage(tmp, 66, 44);
+          ctx.drawImage(fallbackMap, 66, 44, drawW - 10, drawH);
         }
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(66, 44, drawW - 10, drawH);
+      } else if (sheet.id === 'sheet-3d01') {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 23px Sarabun, sans-serif';
+        ctx.fillText('แบบจำลองอาคาร 3 มิติ (3D Architectural & Structural Model)', 74, 74);
+        ctx.font = '500 15px Sarabun, sans-serif';
+        ctx.fillStyle = '#475569';
+        ctx.fillText('บ้านพักอาศัยชั้นเดียว 6.00 × 6.00 ม. | ช่วงเสา 3.00 ม. | หลังคาเมทัลชีททรงเพิงแหงนยื่นชายคา 0.80 ม.', 74, 98);
+
+        const stgX = 74, stgY = 114, stgW = drawW - 320, stgH = drawH - 80;
+        const tmp3d = document.createElement('canvas');
+        tmp3d.width = stgW;
+        tmp3d.height = stgH;
+        render3DModel(tmp3d, true);
+        ctx.drawImage(tmp3d, stgX, stgY, stgW, stgH);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(stgX, stgY, stgW, stgH);
+
+        const lgX = stgX + stgW + 16, lgW = 280;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(lgX, stgY, lgW, stgH);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(lgX, stgY, lgW, stgH);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 17px Sarabun, sans-serif';
+        ctx.fillText('องค์ประกอบในโมเดล 3 มิติ', lgX + 14, stgY + 30);
+        const lgItems = [
+          ['#64748b', 'ฐานรากแผ่ F1 (9 หลุม ลึก -0.80 ม.)'],
+          ['#94a3b8', 'คานคอดิน B1 และพื้น S1 (+0.30 ม.)'],
+          ['#cbd5e1', 'เสา คสล. C1 (9 ต้น หน้า+3.30/หลัง+2.90)'],
+          ['#f8fafc', 'ผนังก่ออิฐบล็อกฉาบปูน & กันตก 0.90 ม.'],
+          ['#bfdbfe', 'ประตู D1, D2 และหน้าต่างบานเลื่อน W1'],
+          ['#dc2626', 'โครงหลังคาเหล็กกล่องกัลวาไนซ์'],
+          ['#475569', 'หลังคาเมทัลชีท 0.35 มม. + PE 5 มม.']
+        ];
+        lgItems.forEach(([col, txt], i) => {
+          const ly = stgY + 54 + i * 38;
+          ctx.fillStyle = col;
+          ctx.fillRect(lgX + 14, ly - 13, 18, 18);
+          ctx.strokeStyle = '#334155';
+          ctx.strokeRect(lgX + 14, ly - 13, 18, 18);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '500 13.5px Sarabun, sans-serif';
+          ctx.fillText(txt, lgX + 40, ly + 1);
+        });
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 16px Sarabun, sans-serif';
+        ctx.fillText('ข้อมูลมิติสำคัญ (A4 แนวนอน):', lgX + 14, stgY + 350);
+        ctx.font = '500 14px Sarabun, sans-serif';
+        [
+          '• ขนาดตัวบ้าน: 6.00 × 6.00 ม.',
+          '• ช่วงเสาทุกด้าน: 3.00 ม. (≤ 3.50 ม.)',
+          '• พื้นที่ใช้สอยรวม: 36.00 ตร.ม.',
+          '• ยกพื้นสูงจากดินเดิม: +0.30 ม.',
+          '• ยื่นชายคารอบด้าน: 0.80 ม.'
+        ].forEach((mTxt, idx) => ctx.fillText(mTxt, lgX + 14, stgY + 382 + idx * 30));
       } else if (innerSvg) {
-        const xml = new XMLSerializer().serializeToString(innerSvg);
+        const cloneSvg = innerSvg.cloneNode(true);
+        cloneSvg.setAttribute('width', String(drawW - 10));
+        cloneSvg.setAttribute('height', String(drawH));
+        const xml = new XMLSerializer().serializeToString(cloneSvg);
         const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(svgBlob);
         await new Promise((resolve) => {
@@ -6907,7 +7118,7 @@
           img.src = url;
         });
       } else {
-        // BOQ Sheet Q-01 / Q-02 crisp bordered table export to A4 canvas
+        // BOQ Sheet Q-01 / Q-02 crisp bordered table export to A4 Landscape canvas
         const tblX = 74;
         const tblW = drawW - 26;
         ctx.fillStyle = '#0f172a';
@@ -6992,38 +7203,121 @@
         }
       }
 
-      // Draw Title Block on the right
+      // Draw Standardized Title Block on the right
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(tbX, 34, tbW, outH - 68);
       ctx.strokeStyle = '#111827';
       ctx.lineWidth = 2.5;
       ctx.strokeRect(tbX, 34, tbW, outH - 68);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(tbX + 2, 36, tbW - 4, 84);
+      ctx.fillRect(tbX + 2, outH - 118, tbW - 4, 82);
+      [120, 220, 315, 410, 495, 585, outH - 195, outH - 120].forEach((yy) => {
+        ctx.beginPath(); ctx.moveTo(tbX, yy); ctx.lineTo(tbX + tbW, yy); ctx.stroke();
+      });
+
       ctx.fillStyle = '#0f172a';
-      ctx.font = '700 20px Sarabun, sans-serif';
-      ctx.fillText(projectData.dept.slice(0, 26), tbX + 14, 78);
-      ctx.font = '600 14px Sarabun, sans-serif';
+      ctx.font = '700 18px Sarabun, sans-serif';
+      ctx.fillText((projectData.dept || '').slice(0, 26), tbX + 12, 72);
+      ctx.font = '600 13px Sarabun, sans-serif';
       ctx.fillStyle = '#334155';
-      ctx.fillText('พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522', tbX + 14, 102);
+      ctx.fillText((projectData.headerSub || 'พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522').slice(0, 32), tbX + 12, 98);
 
       const tbMeta = sheet.querySelector('.title-block');
       let tbTitle = tbMeta ? tbMeta.dataset.tbTitle : '';
       if (typeof getDynamicSheetTitle === 'function') tbTitle = getDynamicSheetTitle(sheetNo, tbTitle);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '700 16px Sarabun, sans-serif';
-      ctx.fillText('โครงการ:', tbX + 14, 150);
-      ctx.font = '500 15px Sarabun, sans-serif';
-      ctx.fillText(projectData.projectName.slice(0, 32), tbX + 14, 174);
-      ctx.fillText('เขียนแบบ: ' + (projectData.drafterName || '........................'), tbX + 14, 240);
-      ctx.fillText('วิศวกร: ' + (projectData.engName || '........................'), tbX + 14, 290);
-      ctx.fillText('ตรวจสอบ: ' + (projectData.checkerName || '........................'), tbX + 14, 340);
-      ctx.fillText('เห็นชอบ: ' + (projectData.endorseName || '........................'), tbX + 14, 390);
-      ctx.fillText('อนุมัติ: ' + (projectData.approveName || '........................'), tbX + 14, 440);
-      ctx.font = '700 17px Sarabun, sans-serif';
-      ctx.fillText(tbTitle.slice(0, 28), tbX + 14, outH - 150);
-      ctx.font = '700 32px Sarabun, sans-serif';
-      ctx.fillText(`${sheetNo} / 09`, tbX + 75, outH - 65);
+      const scaleStr = sheetNo === 'L-01' ? locateState.scale : (tbMeta ? tbMeta.dataset.tbScale : '1 : 50');
 
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 14px Sarabun, sans-serif';
+      ctx.fillText('โครงการ / ชื่องาน:', tbX + 12, 145);
+      ctx.font = '600 14px Sarabun, sans-serif';
+      ctx.fillText((projectData.projectName || '').slice(0, 30), tbX + 12, 169);
+      ctx.font = '500 13px Sarabun, sans-serif';
+      ctx.fillStyle = '#334155';
+      ctx.fillText((projectData.location || '').slice(0, 32), tbX + 12, 196);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '600 14px Sarabun, sans-serif';
+      ctx.fillText('เขียนแบบ: ' + (projectData.drafterName || '........................'), tbX + 12, 262);
+      ctx.fillText('ตำแหน่ง: ' + (projectData.drafterPos || '........................'), tbX + 12, 290);
+      ctx.fillText('วิศวกร: ' + (projectData.engName || '........................'), tbX + 12, 355);
+      ctx.fillText('ตำแหน่ง: ' + (projectData.engPos || '........................'), tbX + 12, 383);
+      ctx.fillText('ตรวจสอบ: ' + (projectData.checkerName || '........................'), tbX + 12, 445);
+      ctx.fillText('เห็นชอบ: ' + (projectData.endorseName || '........................'), tbX + 12, 473);
+      ctx.fillText('อนุมัติ: ' + (projectData.approveName || '........................'), tbX + 12, 535);
+      ctx.fillText('ตำแหน่ง: ' + (projectData.approvePos || '........................'), tbX + 12, 563);
+
+      ctx.font = '700 16px Sarabun, sans-serif';
+      ctx.fillText(tbTitle.slice(0, 28), tbX + 12, outH - 245);
+      if (tbTitle.length > 28) ctx.fillText(tbTitle.slice(28, 56), tbX + 12, outH - 220);
+      ctx.font = '700 15px Sarabun, sans-serif';
+      ctx.fillText(`มาตราส่วน: ${scaleStr}`, tbX + 12, outH - 162);
+      ctx.font = '500 13px Sarabun, sans-serif';
+      ctx.fillText((projectData.rev || ''), tbX + 12, outH - 138);
+      ctx.font = '700 32px Sarabun, sans-serif';
+      ctx.fillText(`${sheetNo} / 09`, tbX + 72, outH - 60);
+
+      return off;
+    }
+
+    function buildDirectA4LandscapePdfBlob(canvases) {
+      const jpegPages = canvases.map((canvas) => {
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        const bin = atob(dataUrl.split(',')[1]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return { bytes, w: canvas.width, h: canvas.height };
+      });
+
+      const enc = new TextEncoder();
+      const chunks = [], offsets = [0];
+      let pos = 0;
+      const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
+      const pushBytes = (b) => { chunks.push(b); pos += b.length; };
+
+      pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+      const n = jpegPages.length;
+      const pageObjIds = [];
+      for (let i = 0; i < n; i++) pageObjIds.push(3 + i * 3);
+
+      offsets.push(pos);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      offsets.push(pos);
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => id + ' 0 R').join(' ')}] /Count ${n} >>\nendobj\n`);
+
+      for (let i = 0; i < n; i++) {
+        const pId = 3 + i * 3, imgId = pId + 1, cntId = pId + 2;
+        const jp = jpegPages[i];
+        offsets.push(pos);
+        // Exact ISO A4 Landscape MediaBox: 841.89 x 595.28 pt = 297 x 210 mm
+        pushStr(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${cntId} 0 R >>\nendobj\n`);
+        offsets.push(pos);
+        pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${jp.w} /Height ${jp.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jp.bytes.length} >>\nstream\n`);
+        pushBytes(jp.bytes);
+        pushStr('\nendstream\nendobj\n');
+        const stream = `q 841.89 0 0 595.28 0 0 cm /Im0 Do Q`;
+        offsets.push(pos);
+        pushStr(`${cntId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`);
+      }
+
+      const xrefPos = pos;
+      pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+      for (let i = 1; i < offsets.length; i++) pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    async function exportActiveSheetAsImage(mime = 'image/png', ext = 'png', suffix = '') {
+      const sheet = getActiveExportSheet();
+      if (!sheet) return;
+      const sheetNo = sheet.dataset.sheet || 'SHEET';
+      const off = await renderDrawingSheetToA4Canvas(sheet);
+      if (!off) return;
       const a = document.createElement('a');
       a.href = off.toDataURL(mime, 0.92);
-      a.download = `Construction_Drawing_${sheetNo}${suffix}.${ext}`;
+      a.download = `Construction_Drawing_${sheetNo}_A4_Landscape${suffix}.${ext}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -7035,23 +7329,67 @@
 
     const btnPermitPdf = document.getElementById('btnExportPermitPdf');
     if (btnPermitPdf) {
-      btnPermitPdf.addEventListener('click', () => {
+      btnPermitPdf.addEventListener('click', async () => {
         if (typeof priceDbState !== 'undefined') {
           priceDbState.showPricesInSheets = false;
           if (typeof renderBoqSheets === 'function') renderBoqSheets();
         }
-        window.print();
+        const origText = btnPermitPdf.textContent;
+        btnPermitPdf.disabled = true;
+        btnPermitPdf.textContent = '⏳ กำลังสร้าง PDF A4 แนวนอน...';
+        try {
+          const sheets = getTargetDrawingSheetsForBatch();
+          const canvases = [];
+          for (const s of sheets) {
+            const cv = await renderDrawingSheetToA4Canvas(s);
+            if (cv) canvases.push(cv);
+          }
+          const pdfBlob = buildDirectA4LandscapePdfBlob(canvases);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(pdfBlob);
+          a.download = `Construction_Drawings_A4_Landscape_${canvases.length}Sheets_NoPrice.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        } catch (err) {
+          prepareAllCanvasesBeforePrint();
+          window.print();
+        } finally {
+          btnPermitPdf.disabled = false;
+          btnPermitPdf.textContent = origText;
+        }
       });
     }
 
     const btnPermitJpeg = document.getElementById('btnExportPermitJpeg');
     if (btnPermitJpeg) {
-      btnPermitJpeg.addEventListener('click', () => {
+      btnPermitJpeg.addEventListener('click', async () => {
         if (typeof priceDbState !== 'undefined') {
           priceDbState.showPricesInSheets = false;
           if (typeof renderBoqSheets === 'function') renderBoqSheets();
         }
-        exportActiveSheetAsImage('image/jpeg', 'jpg', '_NoPrice');
+        const origText = btnPermitJpeg.textContent;
+        btnPermitJpeg.disabled = true;
+        btnPermitJpeg.textContent = '⏳ กำลังส่งออก JPEG A4 แนวนอน...';
+        try {
+          const sheets = getTargetDrawingSheetsForBatch();
+          for (const s of sheets) {
+            const sheetNo = s.dataset.sheet || 'SHEET';
+            const cv = await renderDrawingSheetToA4Canvas(s);
+            if (!cv) continue;
+            const a = document.createElement('a');
+            a.href = cv.toDataURL('image/jpeg', 0.92);
+            a.download = `Construction_Drawing_${sheetNo}_A4_Landscape_NoPrice.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            await new Promise((r) => setTimeout(r, 120));
+          }
+        } finally {
+          btnPermitJpeg.disabled = false;
+          btnPermitJpeg.textContent = origText;
+        }
       });
     }
 
@@ -7166,6 +7504,18 @@
       rect(412, 42, 6 * sc2, 0.3 * sc2, 'STRUCT_BEAM');
       rect(412 - 0.8 * sc2, 42 + 3.0 * sc2, 7.6 * sc2, 0.18 * sc2, 'STRUCT_ROOF');
       text(420, 24, 'รูปตัด A-A (1 : 75 | A4)', 3.0);
+
+      // Sheet A-03: Bathroom Detail Plan & Section B-B (dx = -660)
+      drawTB(-660, 'A-03', 'แบบขยายห้องน้ำ 1.80×2.00ม.\nแปลนขยายและรูปตัด B-B', '1:25');
+      rect(-660 + 32, 82, 54, 60, 'WALL');
+      rect(-660 + 32, 112, 27, 30, 'DOOR_WIN');
+      circle(-660 + 72, 130, 5, 'DOOR_WIN');
+      rect(-660 + 34, 88, 9, 13, 'DOOR_WIN');
+      text(-660 + 35, 72, 'แปลนขยายห้องน้ำ 1.80×2.00 ม. (1 : 25 | A4)', 2.7);
+      rect(-660 + 118, 82, 62, 6, 'STRUCT_BEAM');
+      rect(-660 + 118, 88, 62, 58, 'WALL');
+      rect(-660 + 114, 146, 70, 3.5, 'STRUCT_ROOF');
+      text(-660 + 118, 72, 'รูปตัดขยายห้องน้ำ B-B (1 : 25 | A4)', 2.7);
 
       // Sheet S-01 (dx = 660)
       drawTB(660, 'S-01', 'แปลนโครงสร้าง คสล.\nฐานราก เสา คาน พื้น', '1:50');
@@ -7440,21 +7790,26 @@
       return faces;
     }
 
-    function render3DModel() {
-      const canvas = document.getElementById('model3dCanvas');
+    function render3DModel(targetCanvas, forceHiddenRender = false) {
+      const isCanvasArg = targetCanvas && typeof targetCanvas.getContext === 'function';
+      const canvas = isCanvasArg ? targetCanvas : document.getElementById('model3dCanvas');
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return;
+      if (!isCanvasArg && !forceHiddenRender && (rect.width < 10 || rect.height < 10)) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
+      const dpr = isCanvasArg ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const W = isCanvasArg ? canvas.width : (rect.width >= 10 ? rect.width : 920);
+      const H = isCanvasArg ? canvas.height : (rect.height >= 10 ? rect.height : 680);
+      if (!isCanvasArg) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
 
       const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-      const W = rect.width;
-      const H = rect.height;
-      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      if (!isCanvasArg) ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, W, H);
 
       const cosY = Math.cos(m3dState.yaw), sinY = Math.sin(m3dState.yaw);
       const cosP = Math.cos(m3dState.pitch), sinP = Math.sin(m3dState.pitch);
@@ -7524,6 +7879,7 @@
       ctx.fillText('ด้านหน้าบ้าน (กริด 3)', lblFront.x, lblFront.y);
       ctx.fillStyle = '#475569';
       ctx.fillText('ด้านหลังบ้าน (กริด 1)', lblRear.x, lblRear.y);
+      ctx.restore();
     }
 
     // Bind 3D Mouse/Touch Controls & View Buttons
@@ -8812,26 +9168,26 @@
     body { margin: 0; padding: 16px; background: #e5e9f0; font-family: 'Sarabun', Tahoma, sans-serif; color: #0f172a; }
     .bar { max-width: 1200px; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .btn { font-family: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border: none; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; }
-    .sheet { max-width: 1200px; margin: 0 auto; background: #fff; border: 2px solid #111827; padding: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
-    .inner { border: 1px solid #111827; display: grid; grid-template-columns: 1fr 270px; min-height: 700px; }
-    .map-col { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .map-col img { width: 100%; height: auto; border: 1.5px solid #111827; display: block; }
-    .tb { border-left: 2px solid #111827; display: flex; flex-direction: column; font-size: 13px; }
-    .tb > div { border-bottom: 1px solid #111827; padding: 8px 10px; }
+    .sheet { width: 297mm; height: 210mm; max-width: 100%; margin: 0 auto; background: #fff; border: 2px solid #111827; padding: 5mm 5mm 5mm 10mm; box-shadow: 0 8px 24px rgba(0,0,0,0.14); display: flex; flex-direction: column; }
+    .inner { flex: 1; min-height: 0; border: 1px solid #111827; display: grid; grid-template-columns: 1fr 58mm; overflow: hidden; }
+    .map-col { padding: 6px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden; }
+    .map-col img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border: 1.5px solid #111827; display: block; }
+    .tb { border-left: 2px solid #111827; display: flex; flex-direction: column; font-size: 11px; }
+    .tb > div { border-bottom: 1px solid #111827; padding: 4px 6px; }
     .tb > div:last-child { border-bottom: none; }
     .tb-head { background: #f1f5f9; text-align: center; }
-    .tb-lbl { font-size: 11px; font-weight: 700; color: #475569; }
-    .tb-val { font-size: 13.5px; font-weight: 700; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid #94a3b8; padding: 5px 8px; }
+    .tb-lbl { font-size: 9.5px; font-weight: 700; color: #475569; }
+    .tb-val { font-size: 11px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    th, td { border: 1px solid #94a3b8; padding: 3px 6px; }
     th { background: #f1f5f9; }
     @media print {
-      @page { size: A4 landscape; margin: 5mm; }
-      body { background: #fff; padding: 0; }
-      .bar { display: none; }
-      .sheet { box-shadow: none; max-width: none; }
+      @page { size: A4 landscape; margin: 0mm; }
+      html, body { width: 297mm; margin: 0; padding: 0; background: #fff; }
+      .bar { display: none !important; }
+      .sheet { width: 100% !important; max-width: 297mm !important; height: 100vh !important; max-height: 209.5mm !important; box-shadow: none !important; overflow: hidden !important; page-break-inside: avoid !important; break-inside: avoid !important; }
     }
-    @media (max-width: 860px) {
+    @media screen and (max-width: 860px) {
       .inner { grid-template-columns: 1fr; }
       .tb { border-left: none; border-top: 2px solid #111827; }
     }
@@ -10575,12 +10931,13 @@ ${res.html}</body></html>`;
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, W, H);
-            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-              <foreignObject width="100%" height="100%">
-                <div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;overflow:hidden;font-family:Sarabun,sans-serif;background:#fff;">
+            const baseW = 1123, baseH = 794; // Exact 297mm x 210mm at 96 CSS DPI, scaled crisply to 1754x1240 (150 DPI)
+            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${baseW} ${baseH}">
+              <foreignObject x="0" y="0" width="${baseW}" height="${baseH}">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="width:${baseW}px;height:${baseH}px;overflow:hidden;font-family:Sarabun,Tahoma,sans-serif;background:#ffffff;">
                   <style>
-                    .bb-page{width:100%!important;height:100%!important;box-sizing:border-box;}
                     ${document.querySelector('style') ? document.querySelector('style').textContent : ''}
+                    .bb-page{width:${baseW}px!important;height:${baseH}px!important;box-sizing:border-box!important;margin:0!important;}
                   </style>
                   ${el.outerHTML}
                 </div>
