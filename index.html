@@ -1057,13 +1057,14 @@
       border-left: 2px solid var(--line-dark);
       display: flex;
       flex-direction: column;
-      font-size: 13px;
+      font-size: 11.5px;
       background: #ffffff;
+      overflow: hidden;
     }
 
     .tb-cell {
       border-bottom: 1.2px solid var(--line-dark);
-      padding: 7px 10px;
+      padding: 5px 8px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1076,50 +1077,70 @@
     .tb-header {
       background: #f1f5f9;
       text-align: center;
-      padding: 10px 8px;
+      padding: 7px 6px;
     }
 
     .tb-header .main-t {
-      font-size: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--line-dark);
+      line-height: 1.2;
+    }
+
+    .tb-header .sub-t {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .tb-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 1px;
+    }
+
+    .tb-val {
+      font-size: 11.8px;
       font-weight: 700;
       color: var(--line-dark);
       line-height: 1.25;
     }
 
-    .tb-header .sub-t {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #334155;
-      margin-top: 2px;
-    }
-
-    .tb-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #475569;
-      margin-bottom: 2px;
-    }
-
-    .tb-val {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--line-dark);
-      line-height: 1.3;
-    }
-
     .tb-sign-line {
-      font-size: 12.5px;
+      font-size: 11px;
       color: #1e293b;
-      margin-top: 4px;
+      margin-top: 3px;
       display: flex;
-      justify-content: space-between;
+      align-items: baseline;
       gap: 4px;
     }
 
-    .tb-sign-line .dots {
+    .tb-sign-line .sig-lbl {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tb-sign-line .sig-slot {
       flex: 1;
+      min-width: 0;
       border-bottom: 1px dotted #475569;
-      margin-bottom: 3px;
+      text-align: center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 14px;
+      padding: 0 2px 1px;
+    }
+
+    .tb-sign-line .sig-val {
+      white-space: nowrap;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.15;
     }
 
     .tb-sheet-title {
@@ -1129,7 +1150,7 @@
     }
 
     .tb-sheet-title .tb-val {
-      font-size: 15.5px;
+      font-size: 13px;
       color: #0f172a;
     }
 
@@ -4016,36 +4037,36 @@
 
               <!-- Right Panel: RC Schedule + Cross Sections + Structural Notes -->
               <g transform="translate(642, 40)">
-                <text x="0" y="18" font-size="19" font-weight="700" fill="#0f172a">ตารางรายละเอียดโครงสร้าง คสล.</text>
+                <text x="0" y="18" font-size="18" font-weight="700" fill="#0f172a">ตารางรายละเอียดโครงสร้าง คสล.</text>
                 <!-- Table -->
-                <rect x="0" y="30" width="325" height="32" fill="#e2e8f0" stroke="#111827" stroke-width="1.4"/>
-                <line x1="48" y1="30" x2="48" y2="198" stroke="#111827" stroke-width="1.2"/>
-                <line x1="138" y1="30" x2="138" y2="198" stroke="#111827" stroke-width="1.2"/>
-                <g font-size="14" font-weight="700" text-anchor="middle">
-                  <text x="24" y="51">รหัส</text>
-                  <text x="93" y="51">ขนาด (ม.)</text>
-                  <text x="231" y="51">เหล็กเสริม / รายละเอียด</text>
+                <rect x="0" y="30" width="332" height="32" fill="#e2e8f0" stroke="#111827" stroke-width="1.4"/>
+                <line x1="42" y1="30" x2="42" y2="198" stroke="#111827" stroke-width="1.2"/>
+                <line x1="132" y1="30" x2="132" y2="198" stroke="#111827" stroke-width="1.2"/>
+                <g font-size="12.5" font-weight="700" text-anchor="middle">
+                  <text x="21" y="51">รหัส</text>
+                  <text x="87" y="51">ขนาด (ม.)</text>
+                  <text x="232" y="51">เหล็กเสริม / รายละเอียด</text>
                 </g>
-                <g font-size="13.5" fill="#1e293b">
-                  <rect x="0" y="62" width="325" height="34" fill="none" stroke="#111827"/>
-                  <text x="24" y="84" text-anchor="middle" font-weight="700">F1</text>
-                  <text x="93" y="84" text-anchor="middle">0.80×0.80×0.25</text>
-                  <text x="145" y="84">5-DB12 ตะแกรง 2 ทาง ลึก -0.80ม.</text>
+                <g font-size="11.5" fill="#1e293b">
+                  <rect x="0" y="62" width="332" height="34" fill="none" stroke="#111827"/>
+                  <text x="21" y="83" text-anchor="middle" font-weight="700">F1</text>
+                  <text x="87" y="83" text-anchor="middle">0.80×0.80×0.25</text>
+                  <text x="137" y="83">5-DB12 ตะแกรง 2 ทาง ลึก -0.80ม.</text>
 
-                  <rect x="0" y="96" width="325" height="34" fill="none" stroke="#111827"/>
-                  <text x="24" y="118" text-anchor="middle" font-weight="700">C1</text>
-                  <text x="93" y="118" text-anchor="middle">0.15 × 0.15</text>
-                  <text x="145" y="118">เหล็กยืน 4-DB12 ปลอก RB6@0.15</text>
+                  <rect x="0" y="96" width="332" height="34" fill="none" stroke="#111827"/>
+                  <text x="21" y="117" text-anchor="middle" font-weight="700">C1</text>
+                  <text x="87" y="117" text-anchor="middle">0.15 × 0.15</text>
+                  <text x="137" y="117">เหล็กยืน 4-DB12 ปลอก RB6@0.15</text>
 
-                  <rect x="0" y="130" width="325" height="34" fill="none" stroke="#111827"/>
-                  <text x="24" y="152" text-anchor="middle" font-weight="700">B1</text>
-                  <text x="93" y="152" text-anchor="middle">0.15 × 0.30</text>
-                  <text x="145" y="152">บน 2-DB12 ล่าง 2-DB12 ปลอก RB6</text>
+                  <rect x="0" y="130" width="332" height="34" fill="none" stroke="#111827"/>
+                  <text x="21" y="151" text-anchor="middle" font-weight="700">B1</text>
+                  <text x="87" y="151" text-anchor="middle">0.15 × 0.30</text>
+                  <text x="137" y="151">บน 2-DB12 ล่าง 2-DB12 ปลอก RB6</text>
 
-                  <rect x="0" y="164" width="325" height="34" fill="none" stroke="#111827"/>
-                  <text x="24" y="186" text-anchor="middle" font-weight="700">S1</text>
-                  <text x="93" y="186" text-anchor="middle">หนา 0.10 ม.</text>
-                  <text x="145" y="186">Wire Mesh 4มม.@0.20 + ทราย 10ซม.</text>
+                  <rect x="0" y="164" width="332" height="34" fill="none" stroke="#111827"/>
+                  <text x="21" y="185" text-anchor="middle" font-weight="700">S1</text>
+                  <text x="87" y="185" text-anchor="middle">หนา 0.10 ม.</text>
+                  <text x="137" y="185">Wire Mesh 4มม.@0.20 + ทราย 10ซม.</text>
                 </g>
 
                 <!-- Typical Cross Section Details C1 & B1 -->
@@ -4446,10 +4467,24 @@
     }
 
     function sigLine(label, val) {
-      if (val && val.trim()) {
-        return `<div class="tb-sign-line"><span>${label}:</span><span style="font-weight:700;color:#0f172a;">${escapeHtml(val)}</span></div>`;
-      }
-      return `<div class="tb-sign-line"><span>${label}:</span><span class="dots"></span></div>`;
+      const cleanVal = (val && val.trim()) ? escapeHtml(val.trim()) : '';
+      return `<div class="tb-sign-line"><span class="sig-lbl">${label}:</span><span class="sig-slot"><span class="sig-val">${cleanVal}</span></span></div>`;
+    }
+
+    function fitTitleBlockSignatures() {
+      document.querySelectorAll('.title-block .sig-slot').forEach((slot) => {
+        const valEl = slot.querySelector('.sig-val');
+        if (!valEl || !valEl.textContent) return;
+        let fs = 11;
+        valEl.style.fontSize = fs + 'px';
+        const maxW = slot.clientWidth;
+        if (maxW > 10) {
+          while (valEl.scrollWidth > maxW && fs > 6.5) {
+            fs -= 0.5;
+            valEl.style.fontSize = fs + 'px';
+          }
+        }
+      });
     }
 
     // 1. Populate & Live-Update Standardized Thai Title Block on All 8 Sheets
@@ -4518,6 +4553,7 @@
           </div>
         `;
       });
+      requestAnimationFrame(fitTitleBlockSignatures);
     }
 
     // Bind TAB 1: DATA PROJECT Inputs
