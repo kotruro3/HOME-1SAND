@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>HOME-85K_v14+ | ระบบสร้างแบบก่อสร้าง (เพิ่มแบบขยายห้องน้ำ A-03 & มิติอาคาร กว้าง×ยาว×สูง) ≤ 85,000 ฿</title>
+  <title>HOME-85K_v15 | ระบบสร้างแบบก่อสร้าง & ประมาณการ ปร.4 (ปรับผนังระเบียง Line A สูง 1.80 ม. & รายละเอียดโครงการ) ≤ 85,000 ฿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1219,9 +1219,9 @@
     .compliance-box {
       border: 1.5px solid #334155;
       background: #f8fafc;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      line-height: 1.5;
+      padding: 8px 12px;
+      font-size: 11.6px;
+      line-height: 1.36;
     }
 
     .compliance-box h3 {
@@ -2459,7 +2459,7 @@
             </div>
             <div class="field-group">
               <label for="dpHeaderSub">หัวข้อชุดแบบ</label>
-              <input type="text" id="dpHeaderSub" value="แบบยื่นขออนุญาตก่อสร้าง (พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)">
+              <input type="text" id="dpHeaderSub" value="แบบก่อสร้างและประมาณการ อาคารพักอาศัยชั้นเดียว 6.00 × 6.00 ม.">
             </div>
             <div class="field-group">
               <label for="dpProjectName">ชื่อโครงการ / ชื่องาน</label>
@@ -3075,7 +3075,7 @@
               <label>โหมดราคา:
                 <select id="bbModeSelect">
                   <option value="priced" selected>แสดงค่าวัสดุ + ค่าดำเนินการ (BOQ ปร.4)</option>
-                  <option value="unpriced">ไม่แสดงราคา (ยื่นขออนุญาตฯ)</option>
+                  <option value="unpriced">ไม่แสดงราคา (ชุดแบบก่อสร้าง)</option>
                 </select>
               </label>
               <label>จำนวนแถว/แผ่น A4:
@@ -3264,11 +3264,11 @@
         <div class="boq-mode-group">
           <span style="font-size:13px;font-weight:700;color:#0f172a;">ตาราง Q-01 / Q-02:</span>
           <button type="button" class="mode-pill-btn" id="btnModePriced">💰 รวมราคาวัสดุ (BOQ ≤ 85,000 ฿)</button>
-          <button type="button" class="mode-pill-btn active" id="btnModeNoPrice">📋 ไม่รวมราคา (ยื่นขออนุญาตฯ)</button>
+          <button type="button" class="mode-pill-btn active" id="btnModeNoPrice">📋 ไม่รวมราคา (ชุดแบบก่อสร้าง)</button>
         </div>
         <div class="boq-mode-group">
-          <button type="button" class="loc-btn" id="btnExportPermitPdf" style="background:#b91c1c;border-color:#991b1b;color:#ffffff;" title="พิมพ์หรือบันทึกแบบก่อสร้างทั้งหมดเป็น PDF (ไม่มีราคาวัสดุ)">📕 Export PDF (ยื่นขออนุญาตฯ)</button>
-          <button type="button" class="loc-btn" id="btnExportPermitJpeg" style="background:#d97706;border-color:#b45309;color:#ffffff;" title="ส่งออกแผ่นแบบก่อสร้างที่กำลังแสดงเป็นไฟล์ภาพ JPEG (ไม่มีราคาวัสดุ)">🖼️ Export JPEG (ยื่นขออนุญาตฯ)</button>
+          <button type="button" class="loc-btn" id="btnExportPermitPdf" style="background:#b91c1c;border-color:#991b1b;color:#ffffff;" title="พิมพ์หรือบันทึกแบบก่อสร้างทั้งหมดเป็น PDF (ไม่มีราคาวัสดุ)">📕 Export PDF (ชุดแบบ A4)</button>
+          <button type="button" class="loc-btn" id="btnExportPermitJpeg" style="background:#d97706;border-color:#b45309;color:#ffffff;" title="ส่งออกแผ่นแบบก่อสร้างที่กำลังแสดงเป็นไฟล์ภาพ JPEG (ไม่มีราคาวัสดุ)">🖼️ Export JPEG (ชุดแบบ A4)</button>
           <span class="boq-status-chip" id="drawingsBudgetChip">กำลังโหลดฐานราคา...</span>
           <button type="button" class="loc-btn primary" id="btnJumpPriceDb">แก้ไขฐานราคา (Tab ④) →</button>
         </div>
@@ -3352,11 +3352,15 @@
                 <line x1="262.4" y1="130" x2="262.4" y2="266"/> <!-- Bath Right -->
               </g>
 
-              <!-- Low Parapet Wall (H=0.90m) for Terrace & Utility -->
-              <g stroke="#334155" stroke-width="3">
-                <line x1="140" y1="538" x2="344" y2="538"/>
-                <line x1="140" y1="266" x2="140" y2="538"/>
-              </g>
+              <!-- Open Terrace Front Edge on Line 3 (A-B): NO WALL -->
+              <line x1="140" y1="538" x2="344" y2="538" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6,4"/>
+              <line x1="242" y1="560" x2="242" y2="522" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"/>
+              <text x="242" y="512" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">ด้านหน้าเปิดโล่ง (ไม่มีผนัง A-B)</text>
+
+              <!-- Raised Side Wall on Line A (3-2): H = 1.80m + Utility Parapet Line A (2-Bath): H = 0.90m -->
+              <line x1="140" y1="334" x2="140" y2="538" stroke="#111827" stroke-width="5.2" stroke-linecap="square"/>
+              <text x="157" y="436" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle" transform="rotate(-90 157 436)">ผนัง Line A (3-2) สูง 1.80 ม.</text>
+              <line x1="140" y1="266" x2="140" y2="334" stroke="#334155" stroke-width="3"/>
               <line x1="140" y1="334" x2="344" y2="334" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
 
               <!-- 9 RC Columns (0.15x0.15m => 12x12px) -->
@@ -3406,8 +3410,8 @@
 
               <!-- Room Labels (Large & Crisp Thai) -->
               <g font-family="Sarabun, sans-serif" text-anchor="middle" fill="#0f172a">
-                <text x="242" y="420" font-size="18" font-weight="700">ระเบียงหน้าบ้าน</text>
-                <text x="242" y="443" font-size="15" font-weight="600">9.00 ตร.ม. | ระดับ +0.25</text>
+                <text x="250" y="420" font-size="18" font-weight="700">ระเบียงหน้าบ้าน</text>
+                <text x="250" y="443" font-size="15" font-weight="600">9.00 ตร.ม. | ระดับ +0.25</text>
 
                 <text x="446" y="420" font-size="18" font-weight="700">โถงอเนกประสงค์</text>
                 <text x="446" y="443" font-size="15" font-weight="600">9.00 ตร.ม. | ระดับ +0.30</text>
@@ -3520,8 +3524,8 @@
                   <text x="16" y="328">ฉาบปูนเรียบ 2 ด้าน ทาสีน้ำอะคริลิก</text>
                   <text x="0" y="354">4. พื้นภายใน: ปูกระเบื้อง 40×40 ซม.</text>
                   <text x="16" y="376">(ห้องน้ำใช้กระเบื้องผิวหยาบกันลื่น)</text>
-                  <text x="0" y="402">5. ระเบียง/ซักล้าง: พื้นปูนขัดหยาบกันลื่น</text>
-                  <text x="16" y="424">ก่อผนังกันตกสูง 0.90 ม.</text>
+                  <text x="0" y="402">5. ระเบียง: หน้า (Line 3:A-B) เปิดโล่งไม่มีผนัง</text>
+                  <text x="16" y="424">ข้าง (Line A:3-2) สูง 1.80 ม. / ซักล้าง 0.90 ม.</text>
                   <text x="0" y="450">6. หลังคา: เมทัลชีท 0.35 มม. + ฉนวน PE</text>
                   <text x="16" y="472">ทรงเพิงแหงนลาดจากหน้าไปหลัง</text>
                   <text x="0" y="498">7. ยกพื้นสูง +0.30 ม. จากดินเดิม (±0.00)</text>
@@ -3555,8 +3559,11 @@
                 <line x1="40" y1="290" x2="430" y2="290" stroke="#111827" stroke-width="3"/>
                 <!-- Plinth 0.30m (13.8px) -->
                 <rect x="95" y="276.2" width="276" height="13.8" fill="#cbd5e1" stroke="#111827" stroke-width="1.5"/>
-                <!-- Left Terrace Parapet 0.90m (41.4px) -->
-                <rect x="95" y="234.8" width="138" height="41.4" fill="#f1f5f9" stroke="#111827" stroke-width="1.8"/>
+                <!-- Left Terrace Open Front (Line 3 A-B cancelled) + Side Wall Line A (3-2) H=1.80m (82.8px) -->
+                <rect x="99" y="138.2" width="130" height="138" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+                <rect x="95" y="193.4" width="7" height="82.8" fill="#cbd5e1" stroke="#111827" stroke-width="1.6"/>
+                <text x="168" y="252" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">ระเบียงเปิดโล่ง</text>
+                <text x="168" y="267" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">(ไม่มีผนังหน้า A-B)</text>
                 <!-- Right Living Wall 3.00m (138px) -->
                 <rect x="233" y="138.2" width="138" height="138" fill="#ffffff" stroke="#111827" stroke-width="2"/>
                 <!-- Columns A, B, C -->
@@ -3598,9 +3605,11 @@
                   <line x1="72" y1="138.2" x2="72" y2="290"/>
                   <line x1="67" y1="138.2" x2="77" y2="138.2"/><line x1="67" y1="276.2" x2="77" y2="276.2"/><line x1="67" y1="290" x2="77" y2="290"/>
                   <text x="64" y="210" text-anchor="middle" stroke="none" transform="rotate(-90 64 210)">สูง 3.00 ม. (รวม 3.30 ม.)</text>
-                  <!-- Parapet Height 0.90m -->
-                  <line x1="115" y1="234.8" x2="115" y2="276.2" stroke="#0f766e"/>
-                  <text x="122" y="260" stroke="none" fill="#0f766e" font-size="11.5">กันตก 0.90 ม.</text>
+                  <!-- Raised Side Wall Line A (3-2) Height 1.80m -->
+                  <line x1="108" y1="193.4" x2="108" y2="276.2" stroke="#1e3a8a"/>
+                  <line x1="104" y1="193.4" x2="112" y2="193.4" stroke="#1e3a8a"/>
+                  <text x="114" y="210" stroke="none" fill="#1e3a8a" font-size="11">ผนัง Line A (3-2)</text>
+                  <text x="114" y="224" stroke="none" fill="#1e3a8a" font-size="11">สูง 1.80 ม.</text>
                 </g>
                 <text x="233" y="330" font-size="20" font-weight="700" text-anchor="middle" fill="#0f172a">รูปด้านหน้า (มาตราส่วน 1 : 75)</text>
               </g>
@@ -3867,7 +3876,7 @@
                   <text x="12" y="111">4. ท่อน้ำดี PVC Ø1/2" (13.5), น้ำทิ้ง Ø2", โสโครก Ø4" (8.5)</text>
                   <text x="12" y="133">5. บ่อเกรอะ-ซึม Ø0.80 ม. 2 บ่อ (6 วง+ฝา 2) ห่างอาคาร ≥1.50 ม.</text>
                   <text x="12" y="155">6. ประตู PVC 0.70×1.80 ม. กันน้ำ + บล็อกช่องลม V1 (4 ก้อน)</text>
-                  <text x="12" y="177" fill="#0369a1" font-weight="700">* หมายเหตุ: ตารางวัสดุฝั่งขวาไม่แสดงราคา (เพื่อใช้ยื่นขออนุญาตฯ)</text>
+                  <text x="12" y="177" fill="#0369a1" font-weight="700">* หมายเหตุ: ตารางวัสดุฝั่งขวาไม่แสดงราคา (แสดงเฉพาะปริมาณวัสดุหลัก)</text>
                 </g>
               </g>
 
@@ -4251,8 +4260,8 @@
                     <tr><td class="c-center">1.10</td><td class="c-center">STR</td><td>เหล็กกล่องกัลวาไนซ์ 2"×1" หนา 1.2 มม. ยาว 6 ม. (แปหลังคา)</td><td class="c-num">12</td><td class="c-center">เส้น</td><td>ระยะห่าง @1.00 ม.</td></tr>
 
                     <tr class="sec-row"><td colspan="6">2. หมวดงานสถาปัตยกรรม (ARC) — หลังคา ผนัง พื้น ประตู-หน้าต่าง และงานสี</td></tr>
-                    <tr><td class="c-center">2.1</td><td class="c-center">ARC</td><td>อิฐบล็อกมาตรฐาน ขนาด 7×19×39 ซม. (พื้นที่ก่อสุทธิ ~65 ตร.ม.)</td><td class="c-num">880</td><td class="c-center">ก้อน</td><td>เผื่อเสียหาย 5%</td></tr>
-                    <tr><td class="c-center">2.2</td><td class="c-center">ARC</td><td>ปูนซีเมนต์ผสม งานก่อ-ฉาบ (ถุง 50 กก.)</td><td class="c-num">42</td><td class="c-center">ถุง</td><td>ก่อและฉาบ 2 ด้าน</td></tr>
+                    <tr><td class="c-center">2.1</td><td class="c-center">ARC</td><td>อิฐบล็อกมาตรฐาน 7×19×39 ซม. (ยกเลิกผนังหน้า Line 3:A-B / เพิ่มผนังข้าง Line A:3-2 สูง 1.80 ม. สุทธิ ~65 ตร.ม.)</td><td class="c-num">880</td><td class="c-center">ก้อน</td><td>เผื่อเสียหาย 5%</td></tr>
+                    <tr><td class="c-center">2.2</td><td class="c-center">ARC</td><td>ปูนซีเมนต์ผสม งานก่อ-ฉาบ 2 ด้าน (รวมผนังข้างระเบียง Line A:3-2 สูง 1.80 ม. ถุง 50 กก.)</td><td class="c-num">42</td><td class="c-center">ถุง</td><td>ก่อและฉาบ 2 ด้าน</td></tr>
                     <tr><td class="c-center">2.3</td><td class="c-center">ARC</td><td>ทรายละเอียด (งานก่อและฉาบผนัง 2 ด้าน)</td><td class="c-num">5</td><td class="c-center">ลบ.ม.</td><td>ร่อนสะอาด</td></tr>
                     <tr><td class="c-center">2.4</td><td class="c-center">ARC</td><td>หลังคาเมทัลชีท 0.35 มม. ติดฉนวน PE 5 มม. (สั่งตัดยาว 7.60 ม. × 10 แผ่น)</td><td class="c-num">76</td><td class="c-center">เมตร</td><td>รีดเต็มแผ่นไร้รอยต่อ</td></tr>
                     <tr><td class="c-center">2.5</td><td class="c-center">ARC</td><td>แผ่นครอบข้างและครอบหัวจั่วเมทัลชีท ยาว 2.40 ม.</td><td class="c-num">10</td><td class="c-center">แผ่น</td><td>สีเดียวกับหลังคา</td></tr>
@@ -4283,7 +4292,7 @@
             <div class="boq-wrap">
               <div>
                 <h2 class="boq-head-title" id="q02HeadTitle">ตารางรายการประมาณการวัสดุก่อสร้าง — ส่วนที่ 2</h2>
-                <p class="boq-head-note" id="q02HeadNote">หมวดงานระบบสุขาภิบาล (SAN), งานระบบไฟฟ้า (ELE), วัสดุสิ้นเปลือง (CON) และข้อกำหนดตาม พ.ร.บ. ควบคุมอาคาร</p>
+                <p class="boq-head-note" id="q02HeadNote">หมวดงานระบบสุขาภิบาล (SAN), งานระบบไฟฟ้า (ELE), วัสดุสิ้นเปลือง (CON) และรายละเอียดโครงการก่อสร้างโดยสังเขป</p>
               </div>
               <div class="boq-table-scroll" id="q02TableWrap">
                 <table class="boq-table" id="q02Table">
@@ -4321,12 +4330,12 @@
               <div class="boq-summary-box" id="q02SummaryBox" style="display:none;"></div>
 
               <div class="compliance-box">
-                <h3>ข้อกำหนดการขออนุญาตก่อสร้างและงานก่อสร้าง (ตาม พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)</h3>
+                <h3>รายละเอียดโครงการก่อสร้างโดยสังเขป และข้อแนะนำในการก่อสร้าง</h3>
                 <ol>
-                  <li><strong>ประเภทอาคาร:</strong> อาคารพักอาศัยชั้นเดียว พื้นที่ใช้สอยรวม 36.00 ตร.ม. (ไม่เกิน 150 ตร.ม. และความสูงไม่เกิน 9.00 ม.)</li>
-                  <li><strong>ระยะร่นแนวเขตที่ดิน:</strong> ผนังทึบไม่มีช่องเปิดต้องห่างเขตที่ดินไม่น้อยกว่า 0.50 ม. (หรือชิดเขตเมื่อได้รับความยินยอม) ผนังที่มีประตู/หน้าต่างต้องห่างเขตที่ดินไม่น้อยกว่า 2.00 ม.</li>
-                  <li><strong>ความปลอดภัยทางโครงสร้าง:</strong> ช่วงเสาทุกช่วงเท่ากับ 3.00 ม. (ไม่เกิน 3.50 ม. ตามเกณฑ์) ให้ตรวจสอบการผูกเหล็ก ระดับฐานราก และรอยเชื่อมโครงหลังคาก่อนเทคอนกรีตและมุงหลังคา</li>
-                  <li id="q02ComplianceNote"><strong>รายการปริมาณวัสดุ:</strong> ตารางแสดงปริมาณวัสดุหลักและเชื่อมโยงกับฐานข้อมูลราคาแยกพื้นที่ (Tab ④) ควรใช้ราคาพาณิชย์จังหวัดประจำเดือนหรือใบเสนอราคาร้านจริงตรวจสอบก่อนสั่งซื้อ</li>
+                  <li><strong>ชนิด ประเภท และรูปทรงอาคาร:</strong> อาคารพักอาศัยชั้นเดียว โครงสร้างคอนกรีตเสริมเหล็ก (คสล.) ผสมโครงหลังคาเหล็กกล่องกัลวาไนซ์ รูปทรงสี่เหลี่ยมจัตุรัส หลังคาทรงเพิงแหงนลาดเอียงจากด้านหน้าไปด้านหลัง (มุงเมทัลชีท 0.35 มม. บุฉนวน PE 5 มม.) ผนังก่ออิฐบล็อกฉาบปูนเรียบ 2 ด้าน ทาสีน้ำอะคริลิก โดยด้านหน้าระเบียง (Line 3 ช่วง A–B) เปิดโล่ง และก่อผนังข้างระเบียง (Line A ช่วง 3–2) สูง 1.80 ม.</li>
+                  <li><strong>ขนาด มิติ และลักษณะพื้นที่ใช้สอย:</strong> ตัวอาคารกว้าง 6.00 ม. × ยาว 6.00 ม. (ช่วงเสา 3.00 ม. × 2 ช่วงทุกด้าน รวมเสา 9 ต้น) พื้นที่ใช้สอยรวม 36.00 ตร.ม. (โถงอเนกประสงค์ 9.00 ตร.ม., ห้องนอน 9.00 ตร.ม., ระเบียงหน้าบ้าน 9.00 ตร.ม., ห้องน้ำ 3.60 ตร.ม., ซักล้าง 5.40 ตร.ม.) ยกพื้นสูง +0.30 ม. (ระเบียง/ห้องน้ำ/ซักล้าง +0.25 ม.) หัวเสาหน้า +3.30 ม. หลัง +2.90 ม. ฐานรากลึก -0.80 ม. ชายคายื่นรอบด้าน 0.80 ม. (รวมหลังคา 7.60 × 7.60 ม.)</li>
+                  <li><strong>ข้อแนะนำด้านโครงสร้างและงานก่อสร้าง:</strong> บดอัดดินก้นหลุมฐานราก F1 ให้แน่นก่อนเทคอนกรีตหยาบ บ่มคอนกรีตเสา-คานอย่างน้อย 7 วัน งานก่อผนังอิฐบล็อกต้องเสียบเหล็กหนวดกุ้งยึดเสาและเทเอ็น-ทับหลัง คสล. รัดหัวผนัง (รวมหัวผนังข้างระเบียง Line A ช่วง 3–2 ที่ระดับความสูง 1.80 ม. และกรอบช่องเปิดทุกจุด) งานเชื่อมโครงหลังคาเหล็กให้เคาะสแลกและทาสีกันสนิมซิงค์เก็บทุกรอยเชื่อม</li>
+                  <li id="q02ComplianceNote"><strong>ข้อแนะนำด้านระบบประกอบอาคารและการเตรียมงาน:</strong> ปรับความลาดเอียงพื้นห้องน้ำ (≥ 1:50) ลงสู่ตะแกรงระบายน้ำ ติดตั้งเมนเบรกเกอร์กันดูด (RCBO) และสายดินให้ครบถ้วน พร้อมสำรวจระดับดินหน้างาน ทางขนส่งวัสดุ และตรวจสอบราคาวัสดุจริงในพื้นที่ก่อนดำเนินการก่อสร้าง</li>
                 </ol>
               </div>
             </div>
@@ -4368,7 +4377,7 @@
                   <div class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span><span>ฐานรากแผ่ F1 (9 หลุม ลึก -0.80 ม.)</span></div>
                   <div class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span><span>คานคอดิน B1 และพื้น S1 (+0.30 ม.)</span></div>
                   <div class="legend-item"><span class="legend-swatch" style="background:#cbd5e1;"></span><span>เสา คสล. C1 (9 ต้น หน้า +3.30 / หลัง +2.90)</span></div>
-                  <div class="legend-item"><span class="legend-swatch" style="background:#f8fafc;"></span><span>ผนังก่ออิฐบล็อกฉาบปูน & กันตก 0.90 ม.</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#f8fafc;"></span><span>ผนังก่ออิฐบล็อก (Line A:3-2 สูง 1.80 ม. / หน้า A-B เปิดโล่ง)</span></div>
                   <div class="legend-item"><span class="legend-swatch" style="background:#bfdbfe;"></span><span>ประตู D1, D2 และหน้าต่างบานเลื่อน W1</span></div>
                   <div class="legend-item"><span class="legend-swatch" style="background:#dc2626;"></span><span>โครงหลังคาเหล็กกล่องกัลวาไนซ์ (อะเส/จันทัน/แป)</span></div>
                   <div class="legend-item"><span class="legend-swatch" style="background:#475569;"></span><span>หลังคาเมทัลชีท 0.35 มม. + PE 5 มม. (7.60×7.60 ม.)</span></div>
@@ -4413,7 +4422,7 @@
     const projectData = {
       logoDataUrl: '',
       dept: 'กองช่าง / โครงการสร้างบ้านจิตอาสา',
-      headerSub: 'แบบยื่นขออนุญาตก่อสร้าง (พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)',
+      headerSub: 'แบบก่อสร้างและประมาณการ อาคารพักอาศัยชั้นเดียว 6.00 × 6.00 ม.',
       projectName: 'บ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย ชั้นเดียว 6.00 × 6.00 ม. (พื้นที่ใช้สอย 36.00 ตร.ม.)',
       location: 'หมู่ที่ ...... บ้าน .................... ต. .................... อ. .................... จ. ....................',
       owner: 'โครงการสร้างบ้านจิตอาสา',
@@ -7074,7 +7083,7 @@
           ['#64748b', 'ฐานรากแผ่ F1 (9 หลุม ลึก -0.80 ม.)'],
           ['#94a3b8', 'คานคอดิน B1 และพื้น S1 (+0.30 ม.)'],
           ['#cbd5e1', 'เสา คสล. C1 (9 ต้น หน้า+3.30/หลัง+2.90)'],
-          ['#f8fafc', 'ผนังก่ออิฐบล็อกฉาบปูน & กันตก 0.90 ม.'],
+          ['#f8fafc', 'ผนังก่ออิฐบล็อก (Line A:3-2 สูง 1.80 ม. / หน้า A-B เปิดโล่ง)'],
           ['#bfdbfe', 'ประตู D1, D2 และหน้าต่างบานเลื่อน W1'],
           ['#dc2626', 'โครงหลังคาเหล็กกล่องกัลวาไนซ์'],
           ['#475569', 'หลังคาเมทัลชีท 0.35 มม. + PE 5 มม.']
@@ -7139,8 +7148,10 @@
         const colWidths = colRatios.map((r) => Math.round(r * tblW));
         const sumBox = sheet.querySelector('.boq-summary-box');
         const hasSum = sumBox && sumBox.style.display !== 'none';
-        const availH = outH - (hasSum ? 235 : 130) - y;
-        const rowH = Math.min(34, Math.max(22, Math.floor(availH / Math.max(1, trs.length))));
+        const compBox = sheet.querySelector('.compliance-box');
+        const reserveBottom = (hasSum ? 135 : 0) + (compBox ? 255 : 0) + 64;
+        const availH = outH - reserveBottom - y;
+        const rowH = Math.min(31, Math.max(20, Math.floor(availH / Math.max(1, trs.length))));
 
         const fitText = (txt, maxW, fontStr) => {
           ctx.font = fontStr;
@@ -7196,10 +7207,44 @@
           ctx.lineWidth = 2;
           ctx.strokeRect(tblX, y, tblW, 20 + lines.length * 24);
           lines.forEach((ln, idx) => {
-            ctx.font = ln.bold ? '700 15px Sarabun, sans-serif' : '500 14px Sarabun, sans-serif';
+            ctx.font = ln.bold ? '700 14.5px Sarabun, sans-serif' : '500 13.5px Sarabun, sans-serif';
             ctx.fillStyle = ln.color || '#0f172a';
-            ctx.fillText(ln.text, tblX + 12, y + 26 + idx * 24);
+            ctx.fillText(ln.text, tblX + 12, y + 24 + idx * 22);
           });
+          y += 20 + lines.length * 22;
+        }
+
+        if (compBox) {
+          y += 10;
+          const compHead = compBox.querySelector('h3');
+          const compItems = Array.from(compBox.querySelectorAll('li'));
+          const wrappedItems = [];
+          ctx.font = '500 12.8px Sarabun, sans-serif';
+          compItems.forEach((li, idx) => {
+            const rawTxt = `${idx + 1}. ` + li.textContent.replace(/\s+/g, ' ').trim();
+            const wLines = wrapThaiCanvasLines(ctx, rawTxt, tblW - 24, 3);
+            wLines.forEach((wl) => wrappedItems.push(wl));
+          });
+          const boxH = Math.min(outH - 42 - y, 36 + wrappedItems.length * 18);
+          if (boxH > 50) {
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(tblX, y, tblW, boxH);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(tblX, y, tblW, boxH);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 15px Sarabun, sans-serif';
+            ctx.fillText(compHead ? compHead.textContent.trim() : 'รายละเอียดโครงการก่อสร้างโดยสังเขป และข้อแนะนำในการก่อสร้าง', tblX + 12, y + 23);
+            ctx.font = '500 12.6px Sarabun, sans-serif';
+            ctx.fillStyle = '#1e293b';
+            let cy = y + 43;
+            wrappedItems.forEach((wl) => {
+              if (cy <= y + boxH - 8) {
+                ctx.fillText(wl, tblX + 12, cy);
+                cy += 18;
+              }
+            });
+          }
         }
       }
 
@@ -7221,7 +7266,7 @@
       ctx.fillText((projectData.dept || '').slice(0, 26), tbX + 12, 72);
       ctx.font = '600 13px Sarabun, sans-serif';
       ctx.fillStyle = '#334155';
-      ctx.fillText((projectData.headerSub || 'พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522').slice(0, 32), tbX + 12, 98);
+      ctx.fillText((projectData.headerSub || 'อาคารพักอาศัยชั้นเดียว 6.00 × 6.00 ม.').slice(0, 32), tbX + 12, 98);
 
       const tbMeta = sheet.querySelector('.title-block');
       let tbTitle = tbMeta ? tbMeta.dataset.tbTitle : '';
@@ -7429,7 +7474,7 @@
         rect(tbx, 7.5, 58, 195, 'TITLEBLOCK');
         [184, 162, 140, 116, 92, 68, 44, 26].forEach((yd) => line(tbx, yd, tbx + 58, yd, 'TITLEBLOCK'));
         text(tbx + 2, 195, (projectData.dept || 'กองช่าง').slice(0, 22), 2.7);
-        text(tbx + 2, 189, 'พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522', 1.9);
+        text(tbx + 2, 189, 'อาคารพักอาศัยชั้นเดียว 6.00x6.00 ม.', 1.9);
         text(tbx + 2, 178, (projectData.projectName || '').slice(0, 24), 2.1);
         text(tbx + 2, 156, 'เขียนแบบ: ' + (projectData.drafterName || '_________'), 2.0);
         text(tbx + 2, 134, 'วิศวกร: ' + (projectData.engName || '_________'), 2.0);
@@ -7481,8 +7526,10 @@
       drawTB(0, 'A-01', 'แปลนพื้นสถาปัตยกรรม\nตารางประตู-หน้าต่าง', '1:50');
       drawGrids(60, 62, 16);
       rect(60 - 12.8, 62 - 12.8, 121.6, 121.6, 'GRID');
-      [[3,0,6,0],[6,0,6,6],[0,6,6,6],[0,4,0,6],[3,0,3,6],[3,3,6,3],[0,4,1.8,4],[1.8,4,1.8,6],[0,0,3,0],[0,0,0,4]].forEach(([a,b,c,d]) => line(60+a*16,62+b*16,60+c*16,62+d*16,'WALL'));
-      text(66, 86, 'ระเบียง 9.00 ตร.ม.', 2.4);
+      [[3,0,6,0],[6,0,6,6],[0,6,6,6],[0,4,0,6],[3,0,3,6],[3,3,6,3],[0,4,1.8,4],[1.8,4,1.8,6],[0,0,0,3],[0,3,0,4]].forEach(([a,b,c,d]) => line(60+a*16,62+b*16,60+c*16,62+d*16,'WALL'));
+      line(60, 62, 60 + 3 * 16, 62, 'GRID'); // Open terrace front Line 3 (A-B)
+      text(64, 88, 'ระเบียง 9.00 ตร.ม. (หน้าเปิดโล่ง)', 2.2);
+      text(62, 74, 'ผนัง Line A(3-2) สูง 1.80ม.', 2.0);
       text(114, 86, 'โถง 9.00 ตร.ม.', 2.4);
       text(114, 134, 'ห้องนอน 9.00 ตร.ม.', 2.4);
       text(63, 144, 'ห้องน้ำ 3.60 ตร.ม.', 2.2);
@@ -7748,9 +7795,13 @@
         faces.push(...createBoxFaces(-2.1, 1.60, -1.0, 1.80, 2.60, 0.10, wallCol, wallEdge));
         faces.push(...createBoxFaces(-1.2, 1.60, -2.0, 0.10, 2.60, 1.90, wallCol, wallEdge));
 
-        // Low Parapet Walls (H=0.90m) for Terrace & Utility
-        faces.push(...createBoxFaces(-1.5, 0.70, 3.0, 2.86, 0.90, 0.10, '#e2e8f0', wallEdge));
-        faces.push(...createBoxFaces(-3.0, 0.70, 1.0, 0.10, 0.90, 3.90, '#e2e8f0', wallEdge));
+        // Line 3 (A-B) front terrace wall CANCELLED (open front entry)
+        // Raised Side Wall on Line A from Grid 3 to Grid 2 (z=0..3, len=2.86m, H=1.80m from +0.25 to +2.05)
+        faces.push(...createBoxFaces(-3.0, 1.15, 1.50, 0.10, 1.80, 2.86, wallCol, wallEdge));
+        // RC Lintel / Coping band on top of Line A (3-2) 1.80m wall
+        faces.push(...createBoxFaces(-3.0, 2.08, 1.50, 0.12, 0.08, 2.86, '#cbd5e1', wallEdge));
+        // Utility Low Parapet Wall on Line A from Grid 2 to Bathroom (z=-1.0..0, len=0.92m, H=0.90m)
+        faces.push(...createBoxFaces(-3.0, 0.70, -0.46, 0.10, 0.90, 0.92, '#e2e8f0', wallEdge));
 
         // Doors D1 (Front Living & Bedroom) & D2 (Bath)
         faces.push(...createBoxFaces(0.90, 1.30, 3.06, 0.80, 2.00, 0.05, '#93c5fd', '#1e40af'));
@@ -8119,7 +8170,7 @@
           ctx.fillText((projectData.dept || 'กองช่าง').slice(0, 22), tx, mapY + Math.round(mapH * 0.055));
           ctx.font = `600 ${fs(0.0125)}px Sarabun, sans-serif`;
           ctx.fillStyle = '#334155';
-          ctx.fillText('พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522', tx, mapY + Math.round(mapH * 0.09));
+          ctx.fillText('อาคารพักอาศัยชั้นเดียว 6.00 × 6.00 ม.', tx, mapY + Math.round(mapH * 0.09));
 
           ctx.fillStyle = '#0f172a';
           ctx.font = `700 ${fs(0.013)}px Sarabun, sans-serif`;
@@ -9250,7 +9301,7 @@
     // =========================================================================
     // 7. MULTI-AREA MATERIAL PRICE DATABASE & BOQ ENGINE (v6, ≤ 85,000 THB)
     // =========================================================================
-    const BASE_BOQ_ITEMS = [{"no": "1.1", "cat": "STR", "desc": "ปูนซีเมนต์ปอร์ตแลนด์ ประเภท 1 มอก. (ถุง 50 กก.) งานฐานราก-เสา-คาน-พื้น", "qty": 50.0, "unit": "ถุง", "note": "f'c ≥ 210 ksc", "isBase": true}, {"no": "1.2", "cat": "STR", "desc": "ทรายหยาบ (ผสมคอนกรีตและปรับระดับรองพื้น)", "qty": 6.0, "unit": "ลบ.ม.", "note": "ทรายแม่น้ำสะอาด", "isBase": true}, {"no": "1.3", "cat": "STR", "desc": "หิน 1-2 ผสมคอนกรีต", "qty": 7.0, "unit": "ลบ.ม.", "note": "คละขนาด ≤ 20 มม.", "isBase": true}, {"no": "1.4", "cat": "STR", "desc": "เหล็กข้ออ้อย DB12 มอก. ยาว 10 ม. (ฐานราก F1, เสา C1, คานคอดิน B1)", "qty": 37.0, "unit": "เส้น", "note": "SD30 / SD40", "isBase": true}, {"no": "1.5", "cat": "STR", "desc": "เหล็กเส้นกลม RB6 มอก. ยาว 10 ม. (เหล็กปลอกและเอ็นทับหลัง)", "qty": 35.0, "unit": "เส้น", "note": "SR24", "isBase": true}, {"no": "1.6", "cat": "STR", "desc": "ตะแกรงเหล็กสำเร็จรูป Wire Mesh 4 มม. @20×20 ซม. (ยกม้วน 50 ตร.ม.)", "qty": 1.0, "unit": "ม้วน", "note": "เสริมพื้น S1", "isBase": true}, {"no": "1.7", "cat": "STR", "desc": "ลวดผูกเหล็ก เบอร์ 18", "qty": 10.0, "unit": "กก.", "note": "ผูกเหล็กเสริม", "isBase": true}, {"no": "1.8", "cat": "STR", "desc": "ไม้แบบหล่อคอนกรีตและไม้เคร่ายึดแบบ (หมุนเวียนงานเสา-คาน)", "qty": 1.0, "unit": "ชุด", "note": "ถอดใช้หมุนเวียน", "isBase": true}, {"no": "1.9", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 4\"×2\" หนา 1.5 มม. ยาว 6 ม. (อะเสและจันทัน)", "qty": 13.0, "unit": "เส้น", "note": "ไม่ต้องทาสีกันสนิม", "isBase": true}, {"no": "1.10", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 2\"×1\" หนา 1.2 มม. ยาว 6 ม. (แปหลังคา)", "qty": 12.0, "unit": "เส้น", "note": "ระยะห่าง @1.00 ม.", "isBase": true}, {"no": "2.1", "cat": "ARC", "desc": "อิฐบล็อกมาตรฐาน ขนาด 7×19×39 ซม. (พื้นที่ก่อสุทธิ ~65 ตร.ม.)", "qty": 880.0, "unit": "ก้อน", "note": "เผื่อเสียหาย 5%", "isBase": true}, {"no": "2.2", "cat": "ARC", "desc": "ปูนซีเมนต์ผสม งานก่อ-ฉาบ (ถุง 50 กก.)", "qty": 42.0, "unit": "ถุง", "note": "ก่อและฉาบ 2 ด้าน", "isBase": true}, {"no": "2.3", "cat": "ARC", "desc": "ทรายละเอียด (งานก่อและฉาบผนัง 2 ด้าน)", "qty": 5.0, "unit": "ลบ.ม.", "note": "ร่อนสะอาด", "isBase": true}, {"no": "2.4", "cat": "ARC", "desc": "หลังคาเมทัลชีท 0.35 มม. ติดฉนวน PE 5 มม. (สั่งตัดยาว 7.60 ม. × 10 แผ่น)", "qty": 76.0, "unit": "เมตร", "note": "รีดเต็มแผ่นไร้รอยต่อ", "isBase": true}, {"no": "2.5", "cat": "ARC", "desc": "แผ่นครอบข้างและครอบหัวจั่วเมทัลชีท ยาว 2.40 ม.", "qty": 10.0, "unit": "แผ่น", "note": "สีเดียวกับหลังคา", "isBase": true}, {"no": "2.6", "cat": "ARC", "desc": "กระเบื้องเซรามิกปูพื้น 40×40 ซม. (โถง ห้องนอน และห้องน้ำผิวกันลื่น)", "qty": 24.0, "unit": "กล่อง", "note": "1 ตร.ม./กล่อง", "isBase": true}, {"no": "2.7", "cat": "ARC", "desc": "ปูนกาวปูกระเบื้อง (5 ถุง) และกาวยาแนว (4 ถุง)", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐานงานปูพื้น", "isBase": true}, {"no": "2.8", "cat": "ARC", "desc": "ประตูบานเปิดสำเร็จรูป UPVC 0.80×2.00 ม. พร้อมวงกบและลูกบิด (D1)", "qty": 2.0, "unit": "ชุด", "note": "หน้าบ้าน / ห้องนอน", "isBase": true}, {"no": "2.9", "cat": "ARC", "desc": "ประตูห้องน้ำ PVC สำเร็จรูป 0.70×1.80 ม. พร้อมวงกบและกลอน (D2)", "qty": 1.0, "unit": "ชุด", "note": "กันน้ำ", "isBase": true}, {"no": "2.10", "cat": "ARC", "desc": "หน้าต่างบานเลื่อนอลูมิเนียมสำเร็จรูป 1.00×1.10 ม. พร้อมมุ้งลวด (W1)", "qty": 3.0, "unit": "ชุด", "note": "โถง / ห้องนอน", "isBase": true}, {"no": "2.11", "cat": "ARC", "desc": "บล็อกช่องลมห้องน้ำ (V1) และพลาสติกปูรองพื้นกันชื้นก่อนเทคอนกรีต", "qty": 1.0, "unit": "ชุด", "note": "ช่องลม 4 ก้อน", "isBase": true}, {"no": "2.12", "cat": "ARC", "desc": "สีน้ำอะคริลิกภายนอก-ภายใน (2 ถัง) และสีรองพื้นปูนใหม่ (1 ถัง) ขนาด 18 ลิตร", "qty": 1.0, "unit": "ชุด", "note": "ทา 2 เที่ยว", "isBase": true}, {"no": "3.1", "cat": "SAN", "desc": "โถสุขภัณฑ์ชักโครกประหยัดน้ำครบชุด (รองรับผู้สูงอายุ/ผู้ประสบภัย)", "qty": 1.0, "unit": "ชุด", "note": "ห้องน้ำ", "isBase": true}, {"no": "3.2", "cat": "SAN", "desc": "บ่อเกรอะ-บ่อซึมวงบ่อซีเมนต์ Ø 0.80 ม. (6 วง + ฝาปิด คสล. 2 ฝา)", "qty": 1.0, "unit": "ชุด", "note": "ระบบบำบัด 2 บ่อ", "isBase": true}, {"no": "3.3", "cat": "SAN", "desc": "ท่อประปา PVC 1/2\" (5 เส้น) และท่อน้ำทิ้ง/โสโครก PVC 2\", 4\" (5 เส้น)", "qty": 1.0, "unit": "ชุด", "note": "ชั้น 8.5 / 13.5", "isBase": true}, {"no": "3.4", "cat": "SAN", "desc": "ฝักบัว สายชำระ ก๊อกน้ำ 2 จุด วาล์ว ตะแกรงดักกลิ่น ข้อต่อและกาวทาท่อ", "qty": 1.0, "unit": "ชุด", "note": "อุปกรณ์ประปาครบชุด", "isBase": true}, {"no": "4.1", "cat": "ELE", "desc": "ตู้คอนซูเมอร์ยูนิต 4 ช่อง พร้อมเมนเบรกเกอร์กันดูด RCBO", "qty": 1.0, "unit": "ชุด", "note": "ป้องกันไฟรั่ว/ไฟดูด", "isBase": true}, {"no": "4.2", "cat": "ELE", "desc": "สายไฟ VAF 2×2.5 ตร.มม. และ 2×1.5 ตร.มม. มอก. (ม้วนละ 50 ม.)", "qty": 2.0, "unit": "ม้วน", "note": "แสงสว่างและปลั๊กไฟ", "isBase": true}, {"no": "4.3", "cat": "ELE", "desc": "โคมไฟ LED สำเร็จรูปประหยัดไฟ 18W–24W", "qty": 5.0, "unit": "ชุด", "note": "ครบทุกพื้นที่ใช้งาน", "isBase": true}, {"no": "4.4", "cat": "ELE", "desc": "สวิตช์ เต้ารับกราวด์คู่ บล็อกลอย กิ๊บตอกสาย และชุดแท่งกราวด์ดิน 1.8 ม.", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐาน วสท.", "isBase": true}, {"no": "5.1", "cat": "CON", "desc": "สกรูยิงหลังคาเมทัลชีทพร้อมแหวนยาง (300 ตัว) และลวดเชื่อม (2 กล่อง)", "qty": 1.0, "unit": "ชุด", "note": "งานมุงหลังคา/เชื่อม", "isBase": true}, {"no": "5.2", "cat": "CON", "desc": "ตะปูตอกไม้ ตะปูคอนกรีต ใบตัดเหล็ก/ปูน 4\" และเอ็นตีผัง", "qty": 1.0, "unit": "ชุด", "note": "วัสดุสิ้นเปลืองหน้างาน", "isBase": true}, {"no": "5.3", "cat": "CON", "desc": "ลูกกลิ้งทาสี แปรงทาสี กระดาษทราย และถุงมือผ้าทีมจิตอาสา (24 คู่)", "qty": 1.0, "unit": "ชุด", "note": "ความปลอดภัยจิตอาสา", "isBase": true}];
+    const BASE_BOQ_ITEMS = [{"no": "1.1", "cat": "STR", "desc": "ปูนซีเมนต์ปอร์ตแลนด์ ประเภท 1 มอก. (ถุง 50 กก.) งานฐานราก-เสา-คาน-พื้น", "qty": 50.0, "unit": "ถุง", "note": "f'c ≥ 210 ksc", "isBase": true}, {"no": "1.2", "cat": "STR", "desc": "ทรายหยาบ (ผสมคอนกรีตและปรับระดับรองพื้น)", "qty": 6.0, "unit": "ลบ.ม.", "note": "ทรายแม่น้ำสะอาด", "isBase": true}, {"no": "1.3", "cat": "STR", "desc": "หิน 1-2 ผสมคอนกรีต", "qty": 7.0, "unit": "ลบ.ม.", "note": "คละขนาด ≤ 20 มม.", "isBase": true}, {"no": "1.4", "cat": "STR", "desc": "เหล็กข้ออ้อย DB12 มอก. ยาว 10 ม. (ฐานราก F1, เสา C1, คานคอดิน B1)", "qty": 37.0, "unit": "เส้น", "note": "SD30 / SD40", "isBase": true}, {"no": "1.5", "cat": "STR", "desc": "เหล็กเส้นกลม RB6 มอก. ยาว 10 ม. (เหล็กปลอกและเอ็นทับหลัง)", "qty": 35.0, "unit": "เส้น", "note": "SR24", "isBase": true}, {"no": "1.6", "cat": "STR", "desc": "ตะแกรงเหล็กสำเร็จรูป Wire Mesh 4 มม. @20×20 ซม. (ยกม้วน 50 ตร.ม.)", "qty": 1.0, "unit": "ม้วน", "note": "เสริมพื้น S1", "isBase": true}, {"no": "1.7", "cat": "STR", "desc": "ลวดผูกเหล็ก เบอร์ 18", "qty": 10.0, "unit": "กก.", "note": "ผูกเหล็กเสริม", "isBase": true}, {"no": "1.8", "cat": "STR", "desc": "ไม้แบบหล่อคอนกรีตและไม้เคร่ายึดแบบ (หมุนเวียนงานเสา-คาน)", "qty": 1.0, "unit": "ชุด", "note": "ถอดใช้หมุนเวียน", "isBase": true}, {"no": "1.9", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 4\"×2\" หนา 1.5 มม. ยาว 6 ม. (อะเสและจันทัน)", "qty": 13.0, "unit": "เส้น", "note": "ไม่ต้องทาสีกันสนิม", "isBase": true}, {"no": "1.10", "cat": "STR", "desc": "เหล็กกล่องกัลวาไนซ์ 2\"×1\" หนา 1.2 มม. ยาว 6 ม. (แปหลังคา)", "qty": 12.0, "unit": "เส้น", "note": "ระยะห่าง @1.00 ม.", "isBase": true}, {"no": "2.1", "cat": "ARC", "desc": "อิฐบล็อกมาตรฐาน 7×19×39 ซม. (ยกเลิกผนังหน้า Line 3:A-B / เพิ่มผนังข้าง Line A:3-2 สูง 1.80 ม. สุทธิ ~65 ตร.ม.)", "qty": 880.0, "unit": "ก้อน", "note": "เผื่อเสียหาย 5%", "isBase": true}, {"no": "2.2", "cat": "ARC", "desc": "ปูนซีเมนต์ผสม งานก่อ-ฉาบ 2 ด้าน (รวมผนังข้างระเบียง Line A:3-2 สูง 1.80 ม. ถุง 50 กก.)", "qty": 42.0, "unit": "ถุง", "note": "ก่อและฉาบ 2 ด้าน", "isBase": true}, {"no": "2.3", "cat": "ARC", "desc": "ทรายละเอียด (งานก่อและฉาบผนัง 2 ด้าน)", "qty": 5.0, "unit": "ลบ.ม.", "note": "ร่อนสะอาด", "isBase": true}, {"no": "2.4", "cat": "ARC", "desc": "หลังคาเมทัลชีท 0.35 มม. ติดฉนวน PE 5 มม. (สั่งตัดยาว 7.60 ม. × 10 แผ่น)", "qty": 76.0, "unit": "เมตร", "note": "รีดเต็มแผ่นไร้รอยต่อ", "isBase": true}, {"no": "2.5", "cat": "ARC", "desc": "แผ่นครอบข้างและครอบหัวจั่วเมทัลชีท ยาว 2.40 ม.", "qty": 10.0, "unit": "แผ่น", "note": "สีเดียวกับหลังคา", "isBase": true}, {"no": "2.6", "cat": "ARC", "desc": "กระเบื้องเซรามิกปูพื้น 40×40 ซม. (โถง ห้องนอน และห้องน้ำผิวกันลื่น)", "qty": 24.0, "unit": "กล่อง", "note": "1 ตร.ม./กล่อง", "isBase": true}, {"no": "2.7", "cat": "ARC", "desc": "ปูนกาวปูกระเบื้อง (5 ถุง) และกาวยาแนว (4 ถุง)", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐานงานปูพื้น", "isBase": true}, {"no": "2.8", "cat": "ARC", "desc": "ประตูบานเปิดสำเร็จรูป UPVC 0.80×2.00 ม. พร้อมวงกบและลูกบิด (D1)", "qty": 2.0, "unit": "ชุด", "note": "หน้าบ้าน / ห้องนอน", "isBase": true}, {"no": "2.9", "cat": "ARC", "desc": "ประตูห้องน้ำ PVC สำเร็จรูป 0.70×1.80 ม. พร้อมวงกบและกลอน (D2)", "qty": 1.0, "unit": "ชุด", "note": "กันน้ำ", "isBase": true}, {"no": "2.10", "cat": "ARC", "desc": "หน้าต่างบานเลื่อนอลูมิเนียมสำเร็จรูป 1.00×1.10 ม. พร้อมมุ้งลวด (W1)", "qty": 3.0, "unit": "ชุด", "note": "โถง / ห้องนอน", "isBase": true}, {"no": "2.11", "cat": "ARC", "desc": "บล็อกช่องลมห้องน้ำ (V1) และพลาสติกปูรองพื้นกันชื้นก่อนเทคอนกรีต", "qty": 1.0, "unit": "ชุด", "note": "ช่องลม 4 ก้อน", "isBase": true}, {"no": "2.12", "cat": "ARC", "desc": "สีน้ำอะคริลิกภายนอก-ภายใน (2 ถัง) และสีรองพื้นปูนใหม่ (1 ถัง) ขนาด 18 ลิตร", "qty": 1.0, "unit": "ชุด", "note": "ทา 2 เที่ยว", "isBase": true}, {"no": "3.1", "cat": "SAN", "desc": "โถสุขภัณฑ์ชักโครกประหยัดน้ำครบชุด (รองรับผู้สูงอายุ/ผู้ประสบภัย)", "qty": 1.0, "unit": "ชุด", "note": "ห้องน้ำ", "isBase": true}, {"no": "3.2", "cat": "SAN", "desc": "บ่อเกรอะ-บ่อซึมวงบ่อซีเมนต์ Ø 0.80 ม. (6 วง + ฝาปิด คสล. 2 ฝา)", "qty": 1.0, "unit": "ชุด", "note": "ระบบบำบัด 2 บ่อ", "isBase": true}, {"no": "3.3", "cat": "SAN", "desc": "ท่อประปา PVC 1/2\" (5 เส้น) และท่อน้ำทิ้ง/โสโครก PVC 2\", 4\" (5 เส้น)", "qty": 1.0, "unit": "ชุด", "note": "ชั้น 8.5 / 13.5", "isBase": true}, {"no": "3.4", "cat": "SAN", "desc": "ฝักบัว สายชำระ ก๊อกน้ำ 2 จุด วาล์ว ตะแกรงดักกลิ่น ข้อต่อและกาวทาท่อ", "qty": 1.0, "unit": "ชุด", "note": "อุปกรณ์ประปาครบชุด", "isBase": true}, {"no": "4.1", "cat": "ELE", "desc": "ตู้คอนซูเมอร์ยูนิต 4 ช่อง พร้อมเมนเบรกเกอร์กันดูด RCBO", "qty": 1.0, "unit": "ชุด", "note": "ป้องกันไฟรั่ว/ไฟดูด", "isBase": true}, {"no": "4.2", "cat": "ELE", "desc": "สายไฟ VAF 2×2.5 ตร.มม. และ 2×1.5 ตร.มม. มอก. (ม้วนละ 50 ม.)", "qty": 2.0, "unit": "ม้วน", "note": "แสงสว่างและปลั๊กไฟ", "isBase": true}, {"no": "4.3", "cat": "ELE", "desc": "โคมไฟ LED สำเร็จรูปประหยัดไฟ 18W–24W", "qty": 5.0, "unit": "ชุด", "note": "ครบทุกพื้นที่ใช้งาน", "isBase": true}, {"no": "4.4", "cat": "ELE", "desc": "สวิตช์ เต้ารับกราวด์คู่ บล็อกลอย กิ๊บตอกสาย และชุดแท่งกราวด์ดิน 1.8 ม.", "qty": 1.0, "unit": "ชุด", "note": "มาตรฐาน วสท.", "isBase": true}, {"no": "5.1", "cat": "CON", "desc": "สกรูยิงหลังคาเมทัลชีทพร้อมแหวนยาง (300 ตัว) และลวดเชื่อม (2 กล่อง)", "qty": 1.0, "unit": "ชุด", "note": "งานมุงหลังคา/เชื่อม", "isBase": true}, {"no": "5.2", "cat": "CON", "desc": "ตะปูตอกไม้ ตะปูคอนกรีต ใบตัดเหล็ก/ปูน 4\" และเอ็นตีผัง", "qty": 1.0, "unit": "ชุด", "note": "วัสดุสิ้นเปลืองหน้างาน", "isBase": true}, {"no": "5.3", "cat": "CON", "desc": "ลูกกลิ้งทาสี แปรงทาสี กระดาษทราย และถุงมือผ้าทีมจิตอาสา (24 คู่)", "qty": 1.0, "unit": "ชุด", "note": "ความปลอดภัยจิตอาสา", "isBase": true}];
     const DEMO_BUDGET_PRICES = {"1.1": 135, "1.2": 380, "1.3": 450, "1.4": 142, "1.5": 40, "1.6": 850, "1.7": 45, "1.8": 1500, "1.9": 420, "1.10": 195, "2.1": 6.5, "2.2": 118, "2.3": 380, "2.4": 108, "2.5": 160, "2.6": 165, "2.7": 950, "2.8": 1850, "2.9": 1050, "2.10": 1550, "2.11": 550, "2.12": 3800, "3.1": 2200, "3.2": 2400, "3.3": 1100, "3.4": 950, "4.1": 1650, "4.2": 950, "4.3": 120, "4.4": 750, "5.1": 650, "5.2": 500, "5.3": 550};
     const DEMO_RETAIL_PRICES = {"1.1": 155, "1.2": 480, "1.3": 560, "1.4": 165, "1.5": 48, "1.6": 1050, "1.7": 55, "1.8": 3200, "1.9": 510, "1.10": 240, "2.1": 8.0, "2.2": 135, "2.3": 480, "2.4": 128, "2.5": 200, "2.6": 195, "2.7": 1200, "2.8": 2250, "2.9": 1300, "2.10": 1950, "2.11": 700, "2.12": 4600, "3.1": 2800, "3.2": 3000, "3.3": 1350, "3.4": 1250, "4.1": 2100, "4.2": 1150, "4.3": 160, "4.4": 950, "5.1": 800, "5.2": 650, "5.3": 700};
     const PDB_STORAGE_KEY = 'home1sand_pricedb_v6';
@@ -9345,7 +9396,20 @@
         const raw = localStorage.getItem(PDB_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) return parsed;
+          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+            // Sync updated base descriptions (e.g. cancelled Line 3 A-B & raised Line A 3-2 wall) while preserving user prices
+            parsed.profiles.forEach((prof) => {
+              if (Array.isArray(prof.items)) {
+                prof.items.forEach((it) => {
+                  if (it.isBase) {
+                    const baseDef = BASE_BOQ_ITEMS.find((b) => b.no === it.no);
+                    if (baseDef) it.desc = baseDef.desc;
+                  }
+                });
+              }
+            });
+            return parsed;
+          }
         }
       } catch (e) {}
       return createDefaultPriceDbState();
@@ -9554,8 +9618,8 @@
       }
       if (q02Note) {
         q02Note.textContent = priced
-          ? `หมวดสุขาภิบาล (SAN), ไฟฟ้า (ELE), วัสดุสิ้นเปลือง (CON) | วงเงินควบคุม ≤ ${fmtBaht(t.cap)} บาท`
-          : 'หมวดงานระบบสุขาภิบาล (SAN), งานระบบไฟฟ้า (ELE), วัสดุสิ้นเปลือง (CON) และข้อกำหนดตาม พ.ร.บ. ควบคุมอาคาร';
+          ? `หมวดสุขาภิบาล (SAN), ไฟฟ้า (ELE), วัสดุสิ้นเปลือง (CON) และรายละเอียดโครงการโดยสังเขป | วงเงินควบคุม ≤ ${fmtBaht(t.cap)} บาท`
+          : 'หมวดงานระบบสุขาภิบาล (SAN), งานระบบไฟฟ้า (ELE), วัสดุสิ้นเปลือง (CON) และรายละเอียดโครงการก่อสร้างโดยสังเขป';
       }
       if (q02Wrap) q02Wrap.innerHTML = buildTable(['SAN', 'ELE', 'CON'], 'รวมค่าวัสดุส่วนที่ 2 (แผ่น Q-02: SAN + ELE + CON)');
 
@@ -9594,8 +9658,8 @@
       }
       if (q02Comp) {
         q02Comp.innerHTML = priced
-          ? `<strong>รายการประมาณราคา (BOQ):</strong> เชื่อมโยงจากฐานราคาพื้นที่ (Tab ④) ยอดสุทธิ ${fmtBaht(t.grandTotal)} ฿ ภายใต้วงเงิน ${fmtBaht(t.cap)} ฿ · *เครื่องหมายดอกจันแสดงปริมาณที่บวกเผื่อสูญเสียแล้ว`
-          : `<strong>รายการปริมาณวัสดุ:</strong> ตารางข้างต้นแสดงเฉพาะปริมาณวัสดุหลัก (ไม่รวมราคาวัสดุและไม่รวมค่าแรง เนื่องจากใช้แรงงานจิตอาสา) ควรตรวจสอบสภาพดินและระยะหน้างานจริงก่อนสั่งซื้อ`;
+          ? `<strong>ข้อแนะนำด้านระบบประกอบอาคารและงบประมาณ:</strong> ปรับความลาดเอียงพื้นห้องน้ำ (≥ 1:50) ติดตั้งตู้กันดูด RCBO พร้อมสายดิน · ยอดประมาณการวัสดุสุทธิ ${fmtBaht(t.grandTotal)} ฿ ภายใต้วงเงิน ${fmtBaht(t.cap)} ฿ (ควรตรวจสอบราคาวัสดุและระยะขนส่งหน้างานจริงก่อนจัดซื้อ)`
+          : `<strong>ข้อแนะนำด้านระบบประกอบอาคารและการเตรียมงาน:</strong> ปรับความลาดเอียงพื้นห้องน้ำ (≥ 1:50) ลงสู่ตะแกรงระบายน้ำ ติดตั้งเมนเบรกเกอร์กันดูด (RCBO) และสายดินให้ครบถ้วน พร้อมสำรวจระดับดินหน้างาน ทางขนส่งวัสดุ และตรวจสอบปริมาณวัสดุจริงก่อนก่อสร้าง`;
       }
       renderAllTitleBlocks();
     }
@@ -10132,7 +10196,7 @@
     const DEFAULT_PR4_LABOR_ITEMS = [
       { id: 'lab_1', no: '7.1', desc: 'ค่าแรงงาน/ค่าดำเนินการ มุงหลังคาเมทัลชีท พร้อมติดตั้งแผ่นครอบและเชิงชาย', qty: 1, unit: 'งาน', laborPrice: 2500, note: 'เหมาดำเนินการ' },
       { id: 'lab_2', no: '7.2', desc: 'ค่าแรงงาน/ค่าดำเนินการ โครงสร้าง คสล. โครงหลังคาเหล็ก และติดตั้งประตู-หน้าต่าง', qty: 1, unit: 'งาน', laborPrice: 4500, note: 'เหมาดำเนินการ' },
-      { id: 'lab_3', no: '7.3', desc: 'ค่าแรงงาน/ค่าดำเนินการ ก่ออิฐบล็อกผนัง พร้อมฉาบปูนเรียบ 2 ด้าน และทาสี', qty: 1, unit: 'งาน', laborPrice: 4000, note: 'เหมาดำเนินการ' },
+      { id: 'lab_3', no: '7.3', desc: 'ค่าแรงงาน/ค่าดำเนินการ ก่ออิฐบล็อกผนัง (รวมผนังข้าง Line A:3-2 สูง 1.80 ม. ไม่รวมหน้า A-B) ฉาบเรียบ 2 ด้าน และทาสี', qty: 1, unit: 'งาน', laborPrice: 4000, note: 'เหมาดำเนินการ' },
       { id: 'lab_4', no: '7.4', desc: 'ค่าแรงงาน/ค่าดำเนินการ เทพื้นคอนกรีตปรับระดับ และปูกระเบื้องพื้น-ผนังห้องน้ำ', qty: 1, unit: 'งาน', laborPrice: 2500, note: 'เหมาดำเนินการ' },
       { id: 'lab_5', no: '7.5', desc: 'ค่าแรงงาน/ค่าดำเนินการ ติดตั้งระบบไฟฟ้า ประปา สุขภัณฑ์ และบ่อเกรอะ-บ่อซึม', qty: 1, unit: 'งาน', laborPrice: 1500, note: 'เหมาดำเนินการ' }
     ];
@@ -10767,7 +10831,7 @@
                         <div class="bb-kpi-box" style="grid-column:span 2;background:#fef3c7;border-top-color:#b45309;">
                           <div class="bb-kpi-lbl">รวมค่าวัสดุและค่าดำเนินการทั้งสิ้น</div>
                           <div class="bb-kpi-val" style="font-size:15pt;color:#78350f;">${isPriced ? fmtNum(m.grandTotal) + ' บาท' : 'โหมดไม่แสดงราคา'}</div>
-                          <div class="bb-kpi-sub">${isPriced ? '(' + escHtml(thaiBahtText(m.grandTotal)) + ')' : 'สำหรับแนบยื่นขออนุญาตก่อสร้าง'}</div>
+                          <div class="bb-kpi-sub">${isPriced ? '(' + escHtml(thaiBahtText(m.grandTotal)) + ')' : 'สำหรับชุดแบบแสดงปริมาณวัสดุ'}</div>
                         </div>
                       </div>
                     </div>
@@ -11420,7 +11484,7 @@ ${res.html}</body></html>`;
           Object.assign(projectData, {
             logoDataUrl: '',
             dept: 'กองช่าง / โครงการสร้างบ้านจิตอาสา',
-            headerSub: 'แบบยื่นขออนุญาตก่อสร้าง (พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)',
+            headerSub: 'แบบก่อสร้างและประมาณการ อาคารพักอาศัยชั้นเดียว 6.00 × 6.00 ม.',
             projectName: 'บ้านพักอาศัยผู้ยากไร้/ผู้ประสบภัย ชั้นเดียว 6.00 × 6.00 ม. (พื้นที่ใช้สอย 36.00 ตร.ม.)',
             location: 'หมู่ที่ ...... บ้าน .................... ต. .................... อ. .................... จ. ....................',
             owner: 'โครงการสร้างบ้านจิตอาสา',
